@@ -7,7 +7,7 @@ aliases:
 type: Culture
 category: culture/themes
 research_status: Comprehensive
-last_updated: 2026-10-02
+last_updated: 2026-12-09
 ---
 
 %% GLO_THEATER_THEME.0001 %%
@@ -124,6 +124,48 @@ A partial catalogue of performances documented in the diary:
 
 %% GLO_THEATER_THEME.0022 %%
 Marie did not merely attend -- she judged. Her criticism of the November 1882 revival of Hugo's *Le Roi s'amuse* at the Theatre-Francais is a sustained piece of dramatic criticism: she analyzes Got's failure as Triboulet ("ni tragique, ni drole, ni mechant"), imagines how Coquelin would have played the role, and dissects the emotional architecture of the key scenes -- the curse, the desperate cry "Je veux ma fille!" She writes with the authority of someone who understands both the text and its performance demands. Similarly, her dismissal of Mounet-Sully after seeing the Italian actor Rossi -- "le beau Mounet-Sully a recite ensuite... mais je n'en parlerai meme pas" -- deliberately places Italian theatrical tradition above French, a provocative judgment from a Russianized cosmopolitan.
+
+%% GLO_THEATER_THEME.0058 %%
+## Gaslight and the First Electric Stage
+
+%% GLO_THEATER_THEME.0059 %%
+%% [#Opera_de_Paris](../../places/theaters/OPERA_DE_PARIS.md) %%
+Marie's theater-going (1873-1884) falls exactly into the decade when European stages moved from gas to electricity. Almost every performance she describes was lit by gas. Gas-lit stages had appeared in London and Philadelphia in 1816-17 and were standard in major houses by mid-century. Gas could be dimmed and brightened from a central valve board -- at the Paris Opéra called the *jeu d'orgue* ("organ"), the ancestor of the modern lighting desk -- feeding the footlights (*la rampe*), the battens over the stage and the side wings. When the new Palais Garnier opened in January 1875, it too was a gas house, with a deep stage and tall fly tower that gave designers new scope.
+
+%% GLO_THEATER_THEME.0060 %%
+### The Lit Auditorium
+
+%% GLO_THEATER_THEME.0061 %%
+The auditorium stayed lit through the performance. Gas could be turned down but not easily turned off, because relighting hundreds of jets mid-show was impractical, and nobody much wanted darkness anyway: the house was a social room in which a play happened to be performed (see "The Social Theater" below). Everything Marie records about boxes, dresses, necks "lorgnés très fort" and who was staring at whom presupposes a bright hall. The great exception was Wagner's festival theater at Bayreuth (1876), which darkened the house to force attention onto the stage -- though Bayreuth itself was still gas-lit until 1888. The darkened auditorium became general only around 1900.
+
+%% GLO_THEATER_THEME.0062 %%
+The diary registers the physical cost of gaslight. At a Paris performance of Offenbach's *Bagatelle* in June 1874, in a second-tier box in a heat wave, Marie nearly faints: "le gaz et la chaleur me suffoquaient," and she has to step out to a window for cold air. Gas jets burned oxygen and threw off heat and fumes; upper tiers were notoriously stifling. At the charity veglione in the Teatro San Carlo in Naples (February 1877) she notes the hall "splendidement illuminée au gaz et aux bougies de cire" -- gas and wax candles still side by side.
+
+%% GLO_THEATER_THEME.0063 %%
+### Electricity as Special Effect
+
+%% GLO_THEATER_THEME.0064 %%
+Electricity was not absent -- it was a spectacular novelty. The Paris Opéra used an electric arc lamp (built by Léon Foucault and Jules Duboscq) to make a rising sun in Meyerbeer's *Le Prophète* as early as 1849, and by 1860 it had electric lightning, rainbow projections, a luminous fountain and the first true spotlight, an arc lamp with reflector, lens and shutter. Marie meets the same novelty outdoors: the electric illumination of the Cours in Nice (February 1873), a garden fête lit "par de la lumière électrique" (February 1874), an electric fountain (July 1874). In February 1879 she hears an opéra-comique in Charles Garnier's brand-new hall at Monte Carlo (opened January 1879) and admires the vestibule paintings with their "truc d'éclairage électrique" -- "Garnier *fait !*"
+
+%% GLO_THEATER_THEME.0065 %%
+### 1881: The Turning Point
+
+%% GLO_THEATER_THEME.0066 %%
+%% [#Victor_Hugo](../../people/mentioned/VICTOR_HUGO.md) %%
+Within Marie's lifetime the change became decisive. On 10 October 1881 the Savoy Theatre in London opened as the first public building lit entirely by electricity, with about 1,200 Swan incandescent lamps (the stage itself was switched over that December). In Paris the International Exposition of Electricity (Palais de l'Industrie, August-November 1881) showed Edison's lamp and Clément Ader's *théâtrophone*: telephone transmitters on the stages of the Opéra and the Comédie-Française carried live performances some two kilometres to listening rooms at the exhibition -- the first stereo transmission, and in effect the first live stream. Victor Hugo tried it in November 1881. According to the Opéra de Paris, the French premiere of *Aida* at the Opéra in 1881 was already given without gas, which was then progressively replaced. Conversion was gradual and lasted through the 1880s.
+
+%% GLO_THEATER_THEME.0067 %%
+### Why the Hurry: Fire
+
+%% GLO_THEATER_THEME.0068 %%
+%% [#Opera_de_Paris](../../places/theaters/OPERA_DE_PARIS.md) %%
+Open gas flames, painted canvas and crowded wooden tiers made theaters firetraps. The previous Paris opera house, the Salle Le Peletier, burned for 27 hours on 29-30 October 1873 -- the fire was blamed on its gas lighting -- which is why Garnier's unfinished building was rushed to completion for 1875. On 8 December 1881 the Ringtheater in Vienna caught fire before a performance of Offenbach's *Les Contes d'Hoffmann*: a stagehand lighting the upper gas battens with a long-armed igniter set the hanging cloud borders alight, staff then shut off the gas entirely, plunging the house into darkness, and the oil emergency lamps had not been filled. Officially 384 people died (estimates run much higher). In Paris the Opéra-Comique burned in May 1887, three years after Marie's death. These disasters, more than aesthetics, drove the switch to electric light, iron safety curtains and illuminated exits.
+
+%% GLO_THEATER_THEME.0069 %%
+### In Short
+
+%% GLO_THEATER_THEME.0070 %%
+Marie grew up in gas-lit theaters where the audience sat in full light and watched itself as much as the play; she died three years after the first fully electric theater opened. Her theater is the last generation of the "living room with gas lamps in which a play is also performed" -- before electric light and the darkened house turned theater into something closer to cinema, where only the stage exists.
 
 %% GLO_THEATER_THEME.0023 %%
 ## The Social Theater
@@ -311,6 +353,11 @@ The contrast between the Nice and Paris theater scenes shaped Marie's cultural d
 - [Charles Lecocq](https://en.wikipedia.org/wiki/Charles_Lecocq)
 - [The Lady of the Camellias](https://en.wikipedia.org/wiki/The_Lady_of_the_Camellias)
 - [The Italian Straw Hat](https://en.wikipedia.org/wiki/The_Italian_Straw_Hat_(play))
+- [Stage lighting](https://en.wikipedia.org/wiki/Stage_lighting)
+- [Savoy Theatre](https://en.wikipedia.org/wiki/Savoy_Theatre)
+- [Ringtheater fire](https://en.wikipedia.org/wiki/Ringtheater_fire)
+- [Théâtrophone](https://en.wikipedia.org/wiki/Th%C3%A9%C3%A2trophone)
 
 %% 2026-02-10T20:00:00 RSR: Theater references throughout the diary, both literal and metaphorical. %%
 %% 2026-05-24T12:00:00 RSR: Added historical context on theater's pre-cinema dominance, coverage of major French playwrights (Dumas fils, Sardou, Augier, Labiche, Pailleron), detailed catalogue of plays Marie attended with dates and verdicts, analysis of the social dimension (boxes, dress, intermissions, marriage market, politics), expanded Life as Theater section with direct quotes, The Stars of the Stage (Bernhardt, Mounet-Sully, Coquelin brothers, Samary) with Marie's own assessments, Nice vs Paris comparison, full venue cross-references, and Wikipedia links throughout. Sources: Wikipedia articles on all named playwrights and venues; Britannica (Sardou, Augier); EBSCO Research Starters (Sardou, Augier); Opera de Paris website (Palais Garnier history); diary entries across carnets 004-105. %%
+%% 2026-12-09T15:45:00 RSR: Added section on stage technology (gas vs. electricity), auditorium lighting and theater fires during Marie's lifetime. Diary anchors: 002/1873-02-23 (electric illumination, Nice); 017/1874-02-22 (garden lit by electric light); 021/1874-07-20 (electric fountain); 020.0369 (1874-06-20, gas and heat at Bagatelle); 068.1160-068.1161 (1877-02-10, San Carlo veglione, gas and wax candles); 084.0283-084.0284 (1879-02-23, Salle Garnier Monte Carlo, electric lighting in vestibules). Sources: Opéra national de Paris website (19th-century history; Palais Garnier and the 1881 Aida; Le Prophète arc lamp); Encyclopaedia Britannica, "Stagecraft: Electrification" (Opéra arc effects, spotlight; note: its claim that the Opéra adopted incandescent light within a year of 1879 overstates the speed); Wikipedia: Salle Le Peletier, Le Prophète, Savoy Theatre, Ringtheater fire, Théâtrophone, Bayreuth Festspielhaus; gsarchive.net (The Times, The Era, Daily News on the Savoy, Oct-Dec 1881); History Today, "The First Live-Streaming"; Goethe-Institut, "Musical Wires: The Théâtrophone"; KCL THEATRON (Bayreuth stage lighting); R. Burdekin, "Darkening the Auditorium in the Nineteenth Century British Theatre" (Project MUSE); V&A blog on the first gas-lit stages. %%
