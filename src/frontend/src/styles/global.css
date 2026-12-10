@@ -585,7 +585,7 @@ footer.site-footer {
      line break is kept, and a poem laid out one line per paragraph ID sets
      its paragraphs as lines, with no paragraph gap, so it looks the same as
      a poem in a single ID. */
-  .prose-diary > .para-kind-group.para-verse-run > .para-chain > .paragraph-container > div {
+  .prose-diary .para-kind-group.para-verse-run > .para-chain > .paragraph-container > div {
     margin-bottom: 0;
   }
 
@@ -1012,11 +1012,13 @@ footer.site-footer {
 
 /* A verse run (para-verse-run): only the first line's toolbar keeps its row
    above the text; the others float at the right of their line, so the lines
-   sit as close as in a single-ID poem. Unlayered for the reason given below. */
-.prose-diary > .para-verse-run > .para-chain + .para-chain .paragraph-toolbar-container {
+   sit as close as in a single-ID poem. Unlayered for the reason given below.
+   Descendant, not child, of .prose-diary: EntryContent is a Vue island, so an
+   <astro-island> element sits between the two. */
+.prose-diary .para-verse-run > .para-chain + .para-chain .paragraph-toolbar-container {
   position: relative;
 }
-.prose-diary > .para-verse-run > .para-chain + .para-chain .toolbar {
+.prose-diary .para-verse-run > .para-chain + .para-chain .toolbar {
   position: absolute;
   top: 0;
   right: 0;

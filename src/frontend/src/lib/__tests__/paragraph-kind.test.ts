@@ -734,3 +734,12 @@ describe('verse (issue #6): kind verse, layout="verse", group=', () => {
     expect(cz.originalHtml).toContain('Je reviens, ô chrétien,<br>De ces lieux');
   });
 });
+
+describe('verse run styles', () => {
+  it('reach into the Vue island: no child combinator between .prose-diary and the run', () => {
+    const css = fs.readFileSync(path.join(__dirname, '../../styles/global.css'), 'utf-8');
+    const verseRules = css.split('\n').filter(l => l.includes('para-verse-run') && l.includes('{'));
+    expect(verseRules.length).toBeGreaterThanOrEqual(3);
+    for (const rule of verseRules) expect(rule).not.toMatch(/\.prose-diary\s*>/);
+  });
+});
