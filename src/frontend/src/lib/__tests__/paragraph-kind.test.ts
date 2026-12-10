@@ -623,3 +623,123 @@ describe('a sentence split across the paragraphs of a run (C-36)', () => {
     expect(cz.kindJoinsPrevious).toBe(true);
   });
 });
+
+describe('verse (issue #6): kind verse, layout="verse", group=', () => {
+  it('parses verse and the layout/group attributes in any order; raye still reads as rayé', () => {
+    const want = { kind: 'letter', source: 'Lettre de Paul', layout: 'verse', group: '2' };
+    expect(parseKindLine('%% kind: letter layout="verse" source="Lettre de Paul" group="2" %%')).toEqual(want);
+    expect(parseKindLine('%% kind: letter group="2" source="Lettre de Paul" layout="verse" %%')).toEqual(want);
+    expect(parseKindLine('%% kind: letter source="Lettre de Paul" group="2" layout="verse" %%')).toEqual(want);
+    expect(parseKindLine('%% kind: verse %%')).toEqual({ kind: 'verse' });
+    expect(parseKindLine('%% kind: verse source="Chanson" %%')).toEqual({ kind: 'verse', source: 'Chanson' });
+    expect(parseKindLine('%% kind: raye layout="verse" %%')).toEqual({ kind: 'rayé', layout: 'verse' });
+    expect(parseKindLine('%% kind: letter layout="prose" %%')).toBeNull();
+    expect(parseKindLine('%% kind: letter source="a" source="b" %%')).toBeNull();
+    expect(parseKindLine('%% kind: letter page="2" %%')).toBeNull();
+  });
+
+  it('runs merge on equal kind + source + group, split on a different source or group', () => {
+    type P = { id: string; kind?: 'verse' | 'letter' | 'rayé'; kindSource?: string; kindLayout?: 'verse'; kindGroup?: string };
+    const runs = kindRuns<P>([
+      { id: 'a', kind: 'verse', kindSource: 'Chanson' },
+      { id: 'b', kind: 'verse', kindSource: 'Chanson' },
+      { id: 'c', kind: 'verse', kindSource: 'Rolla' },
+      { id: 'd', kind: 'verse', kindSource: 'Rolla', kindGroup: '2' },
+      { id: 'e', kind: 'verse', kindSource: 'Rolla', kindGroup: '2' },
+      { id: 'f', kind: 'rayé', kindLayout: 'verse' },
+      { id: 'g', kind: 'rayé', kindLayout: 'verse' },
+      { id: 'h', kind: 'rayé' },
+      { id: 'i', kind: 'rayé' },
+      { id: 'j', kind: 'letter', kindSource: 'Paul' },
+      { id: 'k', kind: 'letter', kindSource: 'Paul', kindLayout: 'verse' },
+    ]);
+    expect(runs.map(r => r.map(p => p.id).join(''))).toEqual(['ab', 'c', 'de', 'fg', 'h', 'i', 'jk']);
+  });
+
+  it('keeps every line break in verse; prose soft wraps still join with a space', async () => {
+    const { joinClusterLines } = await import('../content');
+    expect(joinClusterLines('Je reviens, ô chrétien,\nDe ces lieux', true)).toBe('Je reviens, ô chrétien,<br>\nDe ces lieux');
+    expect(joinClusterLines('un vers\n\nstrophe deux', true)).toBe('un vers<br><br>\nstrophe deux');
+    expect(joinClusterLines('Il fait beau\net nous sortons.')).toBe('Il fait beau et nous sortons.');
+    expect(wrapKindHtml('a<br>\nb', 'verse', 'Chanson', 'en')).toMatch(/^<div class="para-kind para-kind-verse" data-kind="verse">.*Verse.*<div class="para-kind-body para-verse">a<br>\nb<\/div><\/div>$/s);
+    expect(wrapKindHtml('a', 'letter', undefined, 'en', undefined, 'verse')).toMatch(/^<blockquote class="para-kind para-kind-letter para-layout-verse"/);
+  });
+
+  it('renders verse paragraphs in content.ts: lines kept, runs one block, no C-36 join', () => {
+    write('_original', '901', '1877-02-20', '', [
+      '%% 901.0050 %%',
+      '%% kind: verse %%',
+      'Je reviens, ô chrétien,',
+      'De ces lieux',
+      'Gais et radieux',
+      '',
+      '%% 901.0051 %%',
+      'Il fait beau',
+      'et nous sortons.',
+      '',
+      '%% 901.0052 %%',
+      '%% kind: verse source="Chanson" %%',
+      'Ne connaissant point',
+      '',
+      '%% 901.0053 %%',
+      '%% kind: verse source="Chanson" %%',
+      'la géographie',
+      '',
+      '%% 901.0054 %%',
+      '%% kind: verse source="Chanson" group="2" %%',
+      'Autre chanson',
+      '',
+      '%% 901.0055 %%',
+      '%% kind: letter layout="verse" source="Paul" %%',
+      '> Mon cœur soupire',
+      '> la nuit le jour',
+      '',
+      '%% 901.0056 %%',
+      '%% kind: letter source="Paul" %%',
+      '> Adieu,',
+      '',
+      '%% 901.0057 %%',
+      '%% kind: letter source="Paul" %%',
+      '> votre ami.',
+    ].join('\n'));
+    write('cz', '901', '1877-02-20', '', [
+      '%% 901.0050 %%',
+      '%% kind: verse %%',
+      '%% Je reviens, ô chrétien, %%',
+      '%% De ces lieux %%',
+      '%% Gais et radieux %%',
+      'Vracím se, ó křesťane,',
+      'z těch míst',
+      'veselých a zářivých —',
+    ].join('\n'));
+
+    const ps = getEntry('901', '1877-02-20', 'original')!.paragraphs;
+    const by = (id: string) => ps.find(p => p.id === id)!;
+    expect(by('901.0050').html).toContain('Je reviens, ô chrétien,<br>\nDe ces lieux<br>\nGais et radieux');
+    expect(by('901.0050').html).toMatch(/^<div class="para-kind para-kind-verse"/);
+    expect(by('901.0051').html).toContain('Il fait beau et nous sortons.');
+    // 0052–0053 one run (same source); 0054 another group: a block of its own
+    expect(by('901.0052').kindRun).toMatchObject({ size: 2, key: 'verse', verse: true, quoted: false });
+    expect(by('901.0053').kindJoinsPrevious).toBeUndefined(); // no C-36 join in verse
+    expect(by('901.0053').kindBodyHtml).toBe('<div class="para-kind-body para-verse">la géographie</div>');
+    expect(by('901.0054').kindRun).toBeUndefined();
+    // a letter that is a poem: breaks kept inside it, still one letter with its prose
+    expect(by('901.0055').kindRun).toMatchObject({ size: 3, key: 'letter', verse: false, quoted: true });
+    expect(by('901.0055').kindBodyHtml).toContain('Mon cœur soupire<br>\nla nuit le jour');
+    expect(by('901.0057').kindJoinsPrevious).toBe(true); // prose letter paragraphs still join (C-36)
+
+    const cz = getEntry('901', '1877-02-20', 'cz')!.paragraphs[0];
+    expect(cz.kind).toBe('verse');
+    expect(cz.html).toContain('Vracím se, ó křesťane,<br>\nz těch míst<br>\nveselých a zářivých —');
+    expect(cz.originalHtml).toContain('Je reviens, ô chrétien,<br>De ces lieux');
+  });
+});
+
+describe('verse run styles', () => {
+  it('reach into the Vue island: no child combinator between .prose-diary and the run', () => {
+    const css = fs.readFileSync(path.join(__dirname, '../../styles/global.css'), 'utf-8');
+    const verseRules = css.split('\n').filter(l => l.includes('para-verse-run') && l.includes('{'));
+    expect(verseRules.length).toBeGreaterThanOrEqual(3);
+    for (const rule of verseRules) expect(rule).not.toMatch(/\.prose-diary\s*>/);
+  });
+});

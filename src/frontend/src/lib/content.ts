@@ -36,7 +36,7 @@ import { buildGlossaryRedirectMap, readRetirementInfo, type GlossaryRetirementIn
 export { buildGlossaryRedirectMap, readRetirementInfo, type GlossaryRetirementInfo };
 import { escapeHtml, renderOriginalHtml } from './original-html';
 import {
-  findKind, inlineNoteLanguages, inlineNotes, isQuotedKind, kindBodyHtml, kindKey, kindLabelInnerHtml, kindLabelText, kindRuns,
+  findKind, isVerse, kindFields, inlineNoteLanguages, inlineNotes, isQuotedKind, kindBodyHtml, kindKey, kindLabelInnerHtml, kindLabelText, kindRuns,
   languageNoteRest, noteLanguage, noteRunLength, parseKindLine, runSentenceJoins, stripLanguageNotes, stripQuoteMarkers, wrapKindHtml, wrapMarkBlock, type ParagraphKind,
 } from './paragraph-kind';
 import { numberFootnotes } from './footnote-numbers';
@@ -86,6 +86,8 @@ export interface Paragraph {
   languages?: string[]; // Languages in original text: ['fr'], ['fr', 'en'], etc.
   kind?: ParagraphKind; // From `%% kind: … %%`: clipping, letter, rayé, margin, other
   kindSource?: string;  // The marker's source="…" (newspaper and date, letter writer)
+  kindLayout?: 'verse'; // The marker's layout="verse": verse inside another kind, line breaks kept
+  kindGroup?: string;   // The marker's group="…": splits adjacent runs of one source
   embeddedFrench?: boolean; // fr only, internal: text was promoted from the embedded `%% … %%` copy (dropped by resolveFrenchFromOriginal)
   untranslated?: boolean; // Scaffold placeholder (`TODO`) shown as the French original
   // Run of consecutive same-kind, same-source paragraphs shown as one block
@@ -103,6 +105,7 @@ export interface KindRunInfo {
   size: number;        // paragraphs in the run, this one included
   key: string;         // CSS suffix / data-kind (rayé → raye)
   quoted: boolean;     // blockquote (clipping, letter) or plain block
+  verse: boolean;      // every paragraph is verse (kind verse or layout="verse"): lines set close
   labelHtml: string;   // label content: kind name + source citation
   labelText: string;   // the same as plain text
 }
@@ -634,12 +637,12 @@ function resolveFrenchFromOriginal(
     const sp = sourceById.get(p.id);
     if (!sp) continue;
     const text = mapSourceRefs(sp.text, p.text, defined);
-    const { html, footnoteRefs } = processTextToHtml(text, 'fr');
+    const { html, footnoteRefs } = processTextToHtml(text, 'fr', { verse: isVerse(sp.kind, sp.kindLayout) });
     p.text = text;
     p.html = html;
     p.footnoteRefs = footnoteRefs.length > 0 ? footnoteRefs : undefined;
-    if (sp.kind) { p.kind = sp.kind; p.kindSource = sp.kindSource; }
-    else { delete p.kind; delete p.kindSource; }
+    delete p.kind; delete p.kindSource; delete p.kindLayout; delete p.kindGroup;
+    Object.assign(p, kindFields(sp.kind ? { kind: sp.kind, source: sp.kindSource, layout: sp.kindLayout, group: sp.kindGroup } : null));
   }
 }
 
@@ -701,7 +704,7 @@ function finishParagraphs(paragraphs: Paragraph[], language: string): void {
   for (const p of paragraphs) {
     p.html = applyTypography(p.html, typoLocale);
     if (p.originalText) {
-      p.originalHtml = applyTypography(renderOriginalHtml(p.originalText), 'fr');
+      p.originalHtml = applyTypography(renderOriginalHtml(p.originalText, { verse: isVerse(p.kind, p.kindLayout) }), 'fr');
     }
   }
 }
@@ -759,7 +762,7 @@ function applyKinds(
     if (run.length === 1 && (!kind || kind === 'rayé' || kind === 'margin')) {
       // Struck-out passage, marginal note, or a paragraph that is one such marker
       const p = run[0];
-      const block = wrapMarkBlock(p.html, kind, kindSource, language, h => applyTypography(h, typoLocale));
+      const block = wrapMarkBlock(p.html, kind, kindSource, language, h => applyTypography(h, typoLocale), p.kindLayout);
       if (block) p.html = block;
       continue;
     }
@@ -780,14 +783,16 @@ function applyKinds(
     }
     // A clipping or letter sentence split across paragraphs runs on inside
     // the block (C-36). Not in lists, programmes and covers (kind other/cover):
-    // their items end without a stop by nature.
+    // their items end without a stop by nature; not in verse, whose lines
+    // end without one too and must keep their breaks (issue #6).
+    const verseFlags = run.map(p => isVerse(p.kind, p.kindLayout));
     const joins = run.length > 1 && isQuotedKind(kind) ? runSentenceJoins(run.map(p => p.html)) : [];
     run.forEach((p, i) => {
       if (run.length > 1) {
-        p.kindBodyHtml = kindBodyHtml(p.html, kind);
-        if (joins[i]) p.kindJoinsPrevious = true;
+        p.kindBodyHtml = kindBodyHtml(p.html, kind, p.kindLayout);
+        if (joins[i] && !verseFlags[i] && !verseFlags[i - 1]) p.kindJoinsPrevious = true;
       }
-      p.html = wrapKindHtml(p.html, kind, kindSource, language, labelHtml);
+      p.html = wrapKindHtml(p.html, kind, kindSource, language, labelHtml, p.kindLayout);
     });
     for (let i = footnotes.length - 1; i >= 0; i--) {
       const fn = footnotes[i];
@@ -799,6 +804,7 @@ function applyKinds(
         size: run.length,
         key: kindKey(kind),
         quoted: isQuotedKind(kind),
+        verse: verseFlags.every(Boolean),
         labelHtml,
         labelText: applyTypography(kindLabelText(kind, kindSource, language, lang), typoLocale),
       };
@@ -923,8 +929,9 @@ function resolveUntranslated(paragraphs: Paragraph[], carnetId: string, entryId:
     }
 
     const footnoteRefs: string[] = [];
+    const verse = isVerse(p.kind, p.kindLayout);
     const html = parts.map(part => {
-      const r = processTextToHtml(part.text, language);
+      const r = processTextToHtml(part.text, language, { verse });
       for (const ref of r.footnoteRefs) if (!footnoteRefs.includes(ref)) footnoteRefs.push(ref);
       if (!part.fr) return applyTypography(r.html, typoLocale);
       return `<div class="untranslated-fallback"><span class="untranslated-note" lang="${locale}">${note}</span>` +
@@ -1020,7 +1027,9 @@ function langUrlPrefix(language: string): string {
  *   absolute glossary links `/{lang}/glossary/{id}` that survive trailing-slash
  *   (directory-format) entry URLs (audit issue L4). Defaults to 'original'.
  */
-function processTextToHtml(text: string, lang: string = 'original'): { html: string; footnoteRefs: string[] } {
+function processTextToHtml(
+  text: string, lang: string = 'original', opts: { verse?: boolean } = {},
+): { html: string; footnoteRefs: string[] } {
   const footnoteRefs: string[] = [];
   const glossaryPrefix = langUrlPrefix(lang);
 
@@ -1077,7 +1086,7 @@ function processTextToHtml(text: string, lang: string = 'original'): { html: str
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/(?<!\w)_([^_]+)_(?!\w)/g, '<em>$1</em>');
 
-  html = joinClusterLines(html);
+  html = joinClusterLines(html, opts.verse);
 
   return { html, footnoteRefs };
 }
@@ -1101,10 +1110,12 @@ function processTextToHtml(text: string, lang: string = 'original'): { html: str
  *
  * So we break on the only two unambiguous signals — a leading dialogue dash and
  * a blank-line gap — and rejoin everything else with a space (the long-standing
- * default). Verse and title-page layouts that rely on bare newlines stay merged
- * as they were before; disambiguating those needs an explicit content marker.
+ * default). Verse is told apart by its content marker (`%% kind: verse %%` or
+ * `layout="verse"`, issue #6): with `verse` set, every line break is kept and
+ * a blank line is a stanza gap. Title-page layouts that rely on bare newlines
+ * stay merged.
  */
-function joinClusterLines(html: string): string {
+export function joinClusterLines(html: string, verse = false): string {
   // Normalize CRLF/CR so the line-by-line logic below (split on \n, endsWith
   // checks, blank-line regex) is not defeated by stray "\r" — a few source
   // files (e.g. a CRLF glossary entry) are not LF-normalized.
@@ -1124,7 +1135,7 @@ function joinClusterLines(html: string): string {
     const isDialogue = first === '—' || first === '–' || /^\s*-\s/.test(line);
     if (prev.endsWith('</h2>') || prev.endsWith('</h3>') || prev.endsWith('</h4>')) {
       out += '\n' + line; // block heading manages its own spacing
-    } else if (isDialogue) {
+    } else if (isDialogue || verse) {
       out += '<br>\n' + line;
     } else {
       out += ' ' + line; // soft wrap / comment split / prose → rejoin
@@ -1284,13 +1295,13 @@ function parseParagraphs(content: string, language: string, context?: string): P
 
       if (text) {
         text = stripQuoteMarkers(text);
-        const { html, footnoteRefs } = processTextToHtml(text, language);
+        const { html, footnoteRefs } = processTextToHtml(text, language, { verse: isVerse(currentKind?.kind, currentKind?.layout) });
         const languages = extractLanguages(glossaryTags);
         paragraphs.push({
           id: currentId,
           text,
           html, // kind block added by applyKinds
-          ...(currentKind ? { kind: currentKind.kind, kindSource: currentKind.source } : {}),
+          ...kindFields(currentKind),
           ...(embeddedFrench ? { embeddedFrench } : {}),
           originalText: language === 'fr' ? undefined : currentOriginal,
           glossaryTags: glossaryTags.length > 0 ? glossaryTags : undefined,
@@ -1418,13 +1429,13 @@ function parseParagraphs(content: string, language: string, context?: string): P
       const kind = findKind(rawText.split('\n'));
 
       if (text) {
-        const { html, footnoteRefs } = processTextToHtml(text, language);
+        const { html, footnoteRefs } = processTextToHtml(text, language, { verse: isVerse(kind?.kind, kind?.layout) });
         const languages = extractLanguages(glossaryTags);
         paragraphs.push({
           id: ids[i].id,
           text,
           html, // kind block added by applyKinds
-          ...(kind ? { kind: kind.kind, kindSource: kind.source } : {}),
+          ...kindFields(kind),
           glossaryTags: glossaryTags.length > 0 ? glossaryTags : undefined,
           footnoteRefs: footnoteRefs.length > 0 ? footnoteRefs : undefined,
           languages

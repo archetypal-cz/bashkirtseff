@@ -380,7 +380,7 @@ test('new clipping / old letter: kind marker, blockquote and clipping tag in eve
     const original = loadTree(path.join(root, 'content'), '_original', '099')!;
     const issues: Issues = { errors: [], warnings: [] };
     buildMapping(bad, original, issues);
-    assert.match(issues.errors.join('\n'), /kind must be one of clipping, letter, rayé, margin, cover, editorial, other \(got "poster"\)/);
+    assert.match(issues.errors.join('\n'), /kind must be one of clipping, letter, rayé, margin, cover, editorial, verse, other \(got "poster"\)/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

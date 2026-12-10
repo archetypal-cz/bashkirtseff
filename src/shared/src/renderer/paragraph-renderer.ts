@@ -208,7 +208,7 @@ export class ParagraphRenderer {
             lines.push(this.formatComment(para.id, options.commentStyle));
           }
           // The kind marker travels with the ID line, whatever the element order
-          if (para.kind) lines.push(formatKindMarker(para.kind, para.kindSource));
+          if (para.kind) lines.push(formatKindMarker(para.kind, para.kindSource, { layout: para.kindLayout, group: para.kindGroup }));
           break;
 
         case 'glossary_links':
@@ -376,7 +376,7 @@ export class ParagraphRenderer {
         lines.push(formatParagraphId(para.id, entry.idStyle));
       }
       // Kind marker (clipping, letter…) directly under the ID in every tree
-      if (para.kind) lines.push(formatKindMarker(para.kind, para.kindSource));
+      if (para.kind) lines.push(formatKindMarker(para.kind, para.kindSource, { layout: para.kindLayout, group: para.kindGroup }));
 
       if (para.isHeader) {
         const headerPrefix = '#'.repeat(para.headerLevel);
@@ -448,7 +448,7 @@ export class ParagraphRenderer {
         lines.push(formatParagraphId(para.id, entry.idStyle));
       }
       // Kind marker (clipping, letter…) directly under the ID in every tree
-      if (para.kind) lines.push(formatKindMarker(para.kind, para.kindSource));
+      if (para.kind) lines.push(formatKindMarker(para.kind, para.kindSource, { layout: para.kindLayout, group: para.kindGroup }));
 
       if (para.isHeader) {
         const headerPrefix = '#'.repeat(para.headerLevel);

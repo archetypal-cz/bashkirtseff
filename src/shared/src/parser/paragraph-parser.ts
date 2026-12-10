@@ -351,6 +351,8 @@ export class ParagraphParser {
         if (kindMarker) {
           para.kind = kindMarker.kind;
           if (kindMarker.source) para.kindSource = kindMarker.source;
+          if (kindMarker.layout) para.kindLayout = kindMarker.layout;
+          if (kindMarker.group) para.kindGroup = kindMarker.group;
           idx++;
           continue;
         }

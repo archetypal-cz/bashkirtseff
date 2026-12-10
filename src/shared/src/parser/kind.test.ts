@@ -7,7 +7,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 
 import { ParagraphParser } from './paragraph-parser.js';
-import { parseKindMarker, formatKindMarker } from './patterns.js';
+import { parseKindMarker, formatKindMarker, KIND_LINE_PATTERN } from './patterns.js';
 import { TranslationScaffold, createDefaultScaffoldOptions } from '../utils/scaffold.js';
 import { EntrySync, createDefaultSyncOptions } from '../utils/sync.js';
 
@@ -43,6 +43,65 @@ test('kind marker parses and formats; raye is read as rayé', () => {
   assert.deepEqual(parseKindMarker('kind: raye'), { kind: 'rayé' });
   assert.equal(parseKindMarker('kind: poster'), null);
   assert.equal(formatKindMarker('letter', 'Lettre de Multedo'), '%% kind: letter source="Lettre de Multedo" %%');
+});
+
+test('verse kind and layout/group attributes parse in any order and format canonically', () => {
+  assert.deepEqual(parseKindMarker('kind: verse'), { kind: 'verse' });
+  assert.deepEqual(parseKindMarker('kind: verse source="Musset"'), { kind: 'verse', source: 'Musset' });
+  const want = { kind: 'letter', source: 'Lettre de Paul', layout: 'verse', group: '2' };
+  assert.deepEqual(parseKindMarker('kind: letter layout="verse" source="Lettre de Paul" group="2"'), want);
+  assert.deepEqual(parseKindMarker('kind: letter group="2" source="Lettre de Paul" layout="verse"'), want);
+  assert.deepEqual(parseKindMarker('kind: letter source="Lettre de Paul" group="2" layout="verse"'), want);
+  assert.deepEqual(parseKindMarker('kind: raye layout="verse"'), { kind: 'rayé', layout: 'verse' });
+  // not markers: unknown layout, unknown attribute, a repeated attribute
+  assert.equal(parseKindMarker('kind: letter layout="prose"'), null);
+  assert.equal(parseKindMarker('kind: letter page="3"'), null);
+  assert.equal(parseKindMarker('kind: letter source="a" source="b"'), null);
+  assert.ok(KIND_LINE_PATTERN.test('%% kind: rayé layout="verse" %%'));
+  assert.ok(KIND_LINE_PATTERN.test('%% kind: verse group="b" source="Chanson" %%'));
+  assert.equal(formatKindMarker('verse', 'Musset'), '%% kind: verse source="Musset" %%');
+  assert.equal(formatKindMarker('letter', 'Lettre de Paul', { group: '2', layout: 'verse' }), '%% kind: letter layout="verse" source="Lettre de Paul" group="2" %%');
+  assert.equal(formatKindMarker('rayé', undefined, { layout: 'verse' }), '%% kind: rayé layout="verse" %%');
+});
+
+test('the parser carries layout and group; sync copies the whole marker line', () => {
+  const orig = ORIGINAL.replace('%% kind: clipping source="Le Figaro, 12 février 1877" %%', '%% kind: letter group="b" layout="verse" source="Lettre" %%');
+  const t = tmp({
+    'content/_original/068/1877-02-12.md': orig,
+    'content/en/068/1877-02-12.md': [
+      '%% 068.0001 %%',
+      '# Monday, 12 February 1877',
+      "%% Je colle ici l'article. %%",
+      'I paste the article here.',
+      '',
+      '%% 068.0002 %%',
+      '%% kind: letter source="Lettre" %%',
+      "%% > Hier soir, à l'Opéra, on remarquait %%",
+      '%% > Mlle Marie Bashkirtseff. %%',
+      '> Last night at the Opera one noticed',
+      '> Mlle Marie Bashkirtseff.',
+      '',
+    ].join('\n'),
+  });
+  try {
+    const o = new ParagraphParser().parseFile(t.p('content/_original/068/1877-02-12.md'));
+    const p2 = o.paragraphs.find((p) => p.id === '068.0002')!;
+    assert.equal(p2.kind, 'letter');
+    assert.equal(p2.kindLayout, 'verse');
+    assert.equal(p2.kindGroup, 'b');
+    assert.equal(p2.kindSource, 'Lettre');
+    const sync = new EntrySync();
+    const r = sync.syncEntryFile(t.p('content/_original/068/1877-02-12.md'), t.p('content/en/068/1877-02-12.md'), createDefaultSyncOptions());
+    assert.equal(r.error, undefined);
+    assert.ok(r.changes.some((ch) => ch.type === 'kind_updated'));
+    const out = fs.readFileSync(t.p('content/en/068/1877-02-12.md'), 'utf-8');
+    assert.match(out, /%% 068\.0002 %%\n%% kind: letter group="b" layout="verse" source="Lettre" %%\n/);
+    assert.equal((out.match(/kind: letter/g) ?? []).length, 1);
+    const again = sync.syncEntryFile(t.p('content/_original/068/1877-02-12.md'), t.p('content/en/068/1877-02-12.md'), createDefaultSyncOptions());
+    assert.deepEqual(again.changes.filter((ch) => ch.type === 'kind_updated'), []);
+  } finally {
+    fs.rmSync(t.dir, { recursive: true, force: true });
+  }
 });
 
 test('the parser sets kind and never mistakes the marker for embedded French or a note', () => {

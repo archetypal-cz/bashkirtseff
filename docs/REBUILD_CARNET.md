@@ -237,7 +237,7 @@ Validation fails loudly (nothing is written) unless:
 - every old entry file without any paragraph ID (`empty_in_source` stubs) is
   carried with `body_from` or listed in `drop_files`;
 - new paragraphs have French text and an `rsr` note, and nothing contains the comment marker;
-- `kind` is one of `clipping letter rayé margin cover editorial other`, and `source` is one line without a double quote;
+- `kind` is one of `clipping letter rayé margin cover editorial verse other`; `source` and `group` are one line without a double quote; `layout`, when given, is `"verse"`;
 - entries are listed in file-name order (the reading order below), and a cover entry comes first;
 - each `redirect_from` names an old `_original` file that is no longer an entry, once.
 - no translation tree holds an ID that `_original` lacks, and no tree has duplicate IDs.
@@ -308,6 +308,7 @@ that does not move is written back byte for byte.
   embedded copy and a plain `TODO`. `kind` on an `old` paragraph sets or
   replaces its marker in every tree without touching text or approval flags
   (quote its French with `set_french` if it should become a blockquote).
+  Optional `layout` (`"verse"`) and `group` go into the marker with `kind`.
 
 ## Headings
 
@@ -491,15 +492,34 @@ and in a translation:
 | `margin` | marginal text | plain text |
 | `cover` | text on the notebook's cover or front pages; only in the carnet's cover entry | plain text, often with a heading |
 | `editorial` | a bracketed note by the edition's editors about the physical manuscript, e.g. `[Marie est passée de la page 184 à 185…]` | plain text, brackets kept; rendered small and muted, label for screen readers only |
+| `verse` | a poem or song Marie copied or wrote | plain text, one verse line per line (or one line per paragraph ID); every line break is kept on the page |
 | `other` | any other inserted item (card, menu, pressed flower note…) | plain text; say what it is in `source` |
 
-- Syntax: `%% kind: <kind> %%` or `%% kind: <kind> source="<free text>" %%`, alone
-  on its line, right after the ID line. `source` has no double quote; the
-  newspaper and date for a clipping, the writer and date for a letter. `raye`
-  is accepted for `rayé`. Regex: `KIND_CONTENT_PATTERN` in
+- Syntax: `%% kind: <kind>[ layout="verse"][ source="<free text>"][ group="<free text>"] %%`,
+  alone on its line, right after the ID line. The attributes are optional, may
+  come in any order (the order shown is the canonical one the tools write) and
+  each at most once; values have no double quote. `source`: the newspaper and
+  date for a clipping, the writer and date for a letter, the author or title of
+  a poem. `raye` is accepted for `rayé`. Regex: `KIND_CONTENT_PATTERN` in
   `src/shared/src/parser/patterns.ts` (the frontend mirror is
   `src/frontend/src/lib/paragraph-kind.ts`).
-- The marker is metadata: the shared parser (`Paragraph.kind`, `kindSource`), the
+- Verse (issue #6, owner ruling 2026-12-09): in a `verse` paragraph, or a
+  paragraph of another kind with `layout="verse"` (a letter or struck passage
+  that is a poem: `%% kind: letter layout="verse" source="…" %%`,
+  `%% kind: rayé layout="verse" %%`), every line break is kept; elsewhere bare
+  line breaks are still soft wraps and rejoin with a space. The kind stays one
+  per paragraph.
+- Blocks: consecutive paragraphs of `clipping`, `letter`, `cover`, `verse` or
+  `other` (and of any kind with `layout="verse"`) render as one labelled block
+  when kind, `source` and `group` are all equal (unset = equal). Primary
+  splitting is by `source`; `group="…"` only splits two adjacent poems or
+  letters that share one. A verse block sets its paragraphs as lines without a
+  paragraph gap, each keeping its anchor and toolbar, so a poem laid out one
+  line per ID (022.0080–0116, 050.0381–0417) looks like one in a single ID
+  (068.0404). The C-36 sentence join of clipping/letter runs never applies to
+  verse.
+- The marker is metadata: the shared parser (`Paragraph.kind`, `kindSource`,
+  `kindLayout`, `kindGroup`), the
   frontend and `resync-french` never take it for embedded French or a note;
   `just sync` / `just scaffold` copy it from `_original` into translations and
   keep it directly under the ID; `tag-sync` inserts tags below it. It is a normal

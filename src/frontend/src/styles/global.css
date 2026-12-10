@@ -581,6 +581,23 @@ footer.site-footer {
     margin-bottom: 0;
   }
 
+  /* Verse (kind verse, or layout="verse" on another kind; issue #6): every
+     line break is kept, and a poem laid out one line per paragraph ID sets
+     its paragraphs as lines, with no paragraph gap, so it looks the same as
+     a poem in a single ID. */
+  .prose-diary .para-kind-group.para-verse-run > .para-chain > .paragraph-container > div {
+    margin-bottom: 0;
+  }
+
+  .para-verse {
+    text-align: left;
+    hyphens: manual;
+  }
+
+  .para-kind-verse {
+    padding-left: 1.5rem;
+  }
+
 
   .para-kind-source {
     font-style: italic;
@@ -991,6 +1008,21 @@ footer.site-footer {
   @page {
     margin: 22mm 20mm 25mm;
   }
+}
+
+/* A verse run (para-verse-run): only the first line's toolbar keeps its row
+   above the text; the others float at the right of their line, so the lines
+   sit as close as in a single-ID poem. Unlayered for the reason given below.
+   Descendant, not child, of .prose-diary: EntryContent is a Vue island, so an
+   <astro-island> element sits between the two. */
+.prose-diary .para-verse-run > .para-chain + .para-chain .paragraph-toolbar-container {
+  position: relative;
+}
+.prose-diary .para-verse-run > .para-chain + .para-chain .toolbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
 }
 
 /* A sentence split across paragraph IDs inside a run (open item C-36,
