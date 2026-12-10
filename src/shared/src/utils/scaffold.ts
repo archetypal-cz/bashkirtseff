@@ -192,6 +192,8 @@ export class TranslationScaffold {
         preserved.originalText = origPara.originalText;
         preserved.kind = origPara.kind;
         preserved.kindSource = origPara.kindSource;
+        preserved.kindLayout = origPara.kindLayout;
+        preserved.kindGroup = origPara.kindGroup;
 
         // A paragraph that gained source text still needs its TODO marker.
         if (!preserved.translatedText?.trim() && origPara.originalText?.trim()) {
@@ -207,6 +209,8 @@ export class TranslationScaffold {
         newPara.originalText = origPara.originalText;
         newPara.kind = origPara.kind;
         newPara.kindSource = origPara.kindSource;
+        newPara.kindLayout = origPara.kindLayout;
+        newPara.kindGroup = origPara.kindGroup;
         newPara.languages = [...origPara.languages];
         newPara.glossaryLinks = origPara.glossaryLinks.map(l => ({
           ...l,
@@ -402,7 +406,7 @@ export class TranslationScaffold {
 
       // 1. Paragraph ID (MUST come first), then the kind marker if any
       lines.push(`%% ${para.id} %%`);
-      if (para.kind) lines.push(formatKindMarker(para.kind, para.kindSource));
+      if (para.kind) lines.push(formatKindMarker(para.kind, para.kindSource, { layout: para.kindLayout, group: para.kindGroup }));
 
       // 2. French original in comment, one `%% … %%` block per physical line
       if (para.originalText) {
@@ -576,6 +580,8 @@ export class TranslationScaffold {
     cloned.languages = [...para.languages];
     cloned.kind = para.kind;
     cloned.kindSource = para.kindSource;
+    cloned.kindLayout = para.kindLayout;
+    cloned.kindGroup = para.kindGroup;
     return cloned;
   }
 }

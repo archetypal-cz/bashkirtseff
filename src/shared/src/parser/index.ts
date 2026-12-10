@@ -29,6 +29,7 @@ export {
   KIND_CONTENT_PATTERN,
   KIND_LINE_PATTERN,
   parseKindMarker,
+  parseKindAttributes,
   formatKindMarker,
   isCommentLine,
   stripCommentMarkers,
@@ -38,7 +39,7 @@ export {
   isTimestampedNote,
   hasGlossaryLinks,
 } from './patterns.js';
-export type { ParagraphKind } from './patterns.js';
+export type { ParagraphKind, ParagraphKindLayout, KindMarker } from './patterns.js';
 
 // Comment scanner
 export type { CommentSegment, ScannedLine, CommentScanResult } from './comment-scanner.js';

@@ -76,30 +76,75 @@ export const EMBEDDED_ROLE_NOTE_PATTERN = new RegExp(
  * inside a paragraph stay inline as `[Rayé: …]`), margin (marginal text),
  * cover (what Marie wrote on the notebook's cover or front pages; lives in the
  * carnet's cover entry `<first-entry-date>-cover.md`), editorial (a bracketed
- * note by the edition's editors about the physical manuscript), other. `source` is optional and holds no double quote.
+ * note by the edition's editors about the physical manuscript), verse (a poem
+ * or song: every line break of the paragraph is kept), other.
+ *
+ * Attributes, all optional, in any order, each at most once, values without
+ * a double quote (canonical order, as formatKindMarker writes them:
+ * layout, source, group):
+ *   source="…"     newspaper and date, letter writer, author of a poem…
+ *   layout="verse" verse inside another kind (a letter or struck passage that
+ *                  is a poem): line breaks kept, the kind stays what it is
+ *   group="…"      splits two adjacent runs that share kind and source
+ *                  (consecutive paragraphs form one block when kind, source
+ *                  and group are all equal)
+ *
+ *   %% kind: verse source="Musset, « Rolla »" %%
+ *   %% kind: letter layout="verse" source="Lettre de Paul" group="2" %%
  */
-export const PARAGRAPH_KINDS = ['clipping', 'letter', 'rayé', 'margin', 'cover', 'editorial', 'other'] as const;
+export const PARAGRAPH_KINDS = ['clipping', 'letter', 'rayé', 'margin', 'cover', 'editorial', 'verse', 'other'] as const;
 export type ParagraphKind = (typeof PARAGRAPH_KINDS)[number];
+export type ParagraphKindLayout = 'verse';
 
-/** The marker's body, comment wrapper stripped */
-export const KIND_CONTENT_PATTERN =
-  /^kind:\s*(clipping|letter|rayé|raye|margin|cover|editorial|other)(?:\s+source="([^"]*)")?\s*$/;
+// Shared pieces of the two patterns below. An attribute name repeated on the
+// line makes it no marker (lookaheads; a value cannot hold a double quote, so
+// ` source="` inside a value is impossible).
+const KIND_NAMES = 'clipping|letter|rayé|raye|margin|cover|editorial|verse|other';
+const KIND_NO_DUPES = '(?!.*\\ssource=".*\\ssource=")(?!.*\\slayout=".*\\slayout=")(?!.*\\sgroup=".*\\sgroup=")';
+const KIND_ATTRS = '((?:\\s+(?:source="[^"]*"|group="[^"]*"|layout="verse"))*)';
 
-/** The whole marker line */
-export const KIND_LINE_PATTERN =
-  /^\s*%%\s*kind:\s*(clipping|letter|rayé|raye|margin|cover|editorial|other)(?:\s+source="([^"]*)")?\s*%%\s*$/;
+/** The marker's body, comment wrapper stripped: group 1 = kind, group 2 = attributes */
+export const KIND_CONTENT_PATTERN = new RegExp(`^kind:\\s*(${KIND_NAMES})${KIND_NO_DUPES}${KIND_ATTRS}\\s*$`);
+
+/** The whole marker line: group 1 = kind, group 2 = attributes */
+export const KIND_LINE_PATTERN = new RegExp(`^\\s*%%\\s*kind:\\s*(${KIND_NAMES})${KIND_NO_DUPES}${KIND_ATTRS}\\s*%%\\s*$`);
+
+export interface KindMarker {
+  kind: ParagraphKind;
+  source?: string;
+  layout?: ParagraphKindLayout;
+  group?: string;
+}
+
+/** Read the attribute string (group 2 of the patterns) of a marker */
+export function parseKindAttributes(attrs: string): Omit<KindMarker, 'kind'> {
+  const out: Omit<KindMarker, 'kind'> = {};
+  for (const m of attrs.matchAll(/(source|layout|group)="([^"]*)"/g)) {
+    const value = m[2].trim();
+    if (!value) continue;
+    if (m[1] === 'layout') out.layout = value as ParagraphKindLayout;
+    else out[m[1] as 'source' | 'group'] = value;
+  }
+  return out;
+}
 
 /** Parse a marker body (`kind: clipping source="…"`); `raye` is read as `rayé`. */
-export function parseKindMarker(content: string): { kind: ParagraphKind; source?: string } | null {
+export function parseKindMarker(content: string): KindMarker | null {
   const m = content.trim().match(KIND_CONTENT_PATTERN);
   if (!m) return null;
   const kind = (m[1] === 'raye' ? 'rayé' : m[1]) as ParagraphKind;
-  return m[2] !== undefined && m[2].trim() ? { kind, source: m[2].trim() } : { kind };
+  return { kind, ...parseKindAttributes(m[2] ?? '') };
 }
 
-/** Render the marker line for a kind (and optional source) */
-export function formatKindMarker(kind: ParagraphKind, source?: string): string {
-  return source ? `%% kind: ${kind} source="${source}" %%` : `%% kind: ${kind} %%`;
+/** Render the marker line for a kind, its source and other attributes (canonical order) */
+export function formatKindMarker(
+  kind: ParagraphKind, source?: string, attrs: { layout?: ParagraphKindLayout; group?: string } = {},
+): string {
+  const parts = [`kind: ${kind}`];
+  if (attrs.layout) parts.push(`layout="${attrs.layout}"`);
+  if (source) parts.push(`source="${source}"`);
+  if (attrs.group) parts.push(`group="${attrs.group}"`);
+  return `%% ${parts.join(' ')} %%`;
 }
 
 /** Old comment format: [//]: # ( comment content ) */

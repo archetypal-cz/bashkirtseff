@@ -54,6 +54,10 @@ export interface PlanNewParagraph {
   kind?: ParagraphKind;
   /** Optional source of a clipping/letter: newspaper and date, writer… (no double quote) */
   source?: string;
+  /** Optional layout of the kind: "verse" keeps every line break (a letter that is a poem) */
+  layout?: 'verse';
+  /** Optional group: splits two adjacent runs of the same kind and source */
+  group?: string;
 }
 
 export interface PlanParagraph {
@@ -65,6 +69,10 @@ export interface PlanParagraph {
   kind?: ParagraphKind;
   /** With `old` + `kind`: the marker's source */
   source?: string;
+  /** With `old` + `kind`: the marker's layout ("verse") */
+  layout?: 'verse';
+  /** With `old` + `kind`: the marker's group */
+  group?: string;
   /**
    * With `old`: the paragraph ends with the NEXT day's heading (an extraction
    * artefact). The trailing heading line — and in translations the translated
@@ -276,8 +284,8 @@ export function buildMapping(plan: Plan, original: CarnetTree, issues: Issues): 
           if (typeof p.set_french !== 'string' || !p.set_french.trim() || p.set_french.includes('%%')) err(`${where}: set_french for ${old} must be non-empty text without the comment marker`);
           planParaOfNewId.set(newId, p);
         }
-        if (p.kind !== undefined || p.source !== undefined) {
-          checkKind(p.kind, p.source, `${where} ${old}`, err);
+        if (p.kind !== undefined || p.source !== undefined || p.layout !== undefined || p.group !== undefined) {
+          checkKind(p, `${where} ${old}`, err);
           planParaOfNewId.set(newId, p);
         }
         if (p.heading_to_next !== undefined) {
@@ -295,7 +303,7 @@ export function buildMapping(plan: Plan, original: CarnetTree, issues: Issues): 
         for (const t of np.tags ?? []) {
           if (!/^\[#[^\]]+\]\(\.\.\/_glossary\/[^)]+\.md\)$/.test(t)) err(`${where}: tag must look like [#Name](../_glossary/…/X.md): ${t}`);
         }
-        if (np.kind !== undefined || np.source !== undefined) checkKind(np.kind, np.source, `${where} new paragraph`, err);
+        if (np.kind !== undefined || np.source !== undefined || np.layout !== undefined || np.group !== undefined) checkKind(np, `${where} new paragraph`, err);
         planParaOfNewId.set(newId, p);
       }
       ids.push(newId);
@@ -361,9 +369,18 @@ export function buildMapping(plan: Plan, original: CarnetTree, issues: Issues): 
   return { carnet, idMap, dropped, fileOfNewId, planParaOfNewId, newFileIds, fileMap, removedFiles, addedFiles };
 }
 
-function checkKind(kind: unknown, source: unknown, where: string, err: (m: string) => void): void {
-  if (!PARAGRAPH_KINDS.includes(kind as ParagraphKind)) err(`${where}: kind must be one of ${PARAGRAPH_KINDS.join(', ')} (got ${JSON.stringify(kind)})`);
-  if (source !== undefined && (typeof source !== 'string' || !source.trim() || /["\n]|%%/.test(source))) err(`${where}: source must be one line without double quotes or the comment marker`);
+function checkKind(p: { kind?: unknown; source?: unknown; layout?: unknown; group?: unknown }, where: string, err: (m: string) => void): void {
+  if (!PARAGRAPH_KINDS.includes(p.kind as ParagraphKind)) err(`${where}: kind must be one of ${PARAGRAPH_KINDS.join(', ')} (got ${JSON.stringify(p.kind)})`);
+  for (const name of ['source', 'group'] as const) {
+    const v = p[name];
+    if (v !== undefined && (typeof v !== 'string' || !v.trim() || /["\n]|%%/.test(v))) err(`${where}: ${name} must be one line without double quotes or the comment marker`);
+  }
+  if (p.layout !== undefined && p.layout !== 'verse') err(`${where}: layout must be "verse" (got ${JSON.stringify(p.layout)})`);
+}
+
+/** The marker line of a plan paragraph's kind */
+function planKindLine(p: { kind?: ParagraphKind; source?: string; layout?: 'verse'; group?: string }): string {
+  return formatKindMarker(p.kind!, p.source?.trim(), { layout: p.layout, group: p.group?.trim() });
 }
 
 // --- multi-carnet runs ----------------------------------------------------------------
@@ -851,7 +868,7 @@ function withKind(np: PlanNewParagraph): PlanNewParagraph & { kindLine: string |
   }
   const tags = [...(np.tags ?? [])];
   if (np.kind === 'clipping' && !tags.includes(CLIPPING_TAG)) tags.push(CLIPPING_TAG);
-  return { ...np, french, tags, kindLine: formatKindMarker(np.kind, np.source?.trim()) };
+  return { ...np, french, tags, kindLine: planKindLine(np) };
 }
 
 function newOriginalCluster(newId: string, raw: PlanNewParagraph, ts: string): string[] {
@@ -1008,7 +1025,7 @@ export function rebuildTree(tree: CarnetTree, ctx: RebuildContext): TreeResult {
       }
       let lines = src.map((l) => rewrite(l).text);
       if (pp?.set_french !== undefined) lines = applySetFrench(lines, oldId, newId, pp.set_french, isOrig, original, ts, label, tree.lang, warnings, result.errors);
-      if (pp?.kind) lines = setKindLine(lines, formatKindMarker(pp.kind, pp.source?.trim()));
+      if (pp?.kind) lines = setKindLine(lines, planKindLine(pp));
       if (pp?.heading_to_next) {
         const fr = trailingHeadingIdx(origClusterOf.get(oldId) ?? []).map((i) => origClusterOf.get(oldId)![i].trim());
         const next = nextOf.get(newId);
