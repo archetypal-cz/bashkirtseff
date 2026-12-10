@@ -28,6 +28,7 @@ interface ProcessedParagraph {
   kind?: string;
   kindBodyHtml?: string; // body without label, for a paragraph inside a kind run
   kindRun?: KindRunInfo; // first paragraph of a run of same-kind, same-source paragraphs
+  kindJoinsPrevious?: boolean; // inside a run: carries on the previous paragraph's unfinished sentence
   drawings?: EntryDrawing[]; // notebook drawings shown right after this paragraph
 }
 
@@ -107,9 +108,26 @@ function paragraphMatches(para: ProcessedParagraph): boolean {
   return para.glossaryTags.some(tag => activeEntityTagIds.value.has(tag.id.toLowerCase()));
 }
 
+/**
+ * A run's paragraphs in chains: a paragraph that carries on the previous one's
+ * unfinished sentence (kindJoinsPrevious, open item C-36) joins its chain, and
+ * a chain of two or more flows as one paragraph (global.css .para-join). A
+ * drawing after a paragraph ends its chain: the figure sits between the two.
+ */
+function sentenceChains(paragraphs: ProcessedParagraph[]): ProcessedParagraph[][] {
+  const chains: ProcessedParagraph[][] = [];
+  for (const p of paragraphs) {
+    const chain = chains[chains.length - 1];
+    const prev = chain?.[chain.length - 1];
+    if (prev && p.kindJoinsPrevious && !prev.drawings?.length) chain.push(p);
+    else chains.push([p]);
+  }
+  return chains;
+}
+
 type RenderItem =
   | { type: 'paragraph'; paragraph: ProcessedParagraph }
-  | { type: 'kindRun'; run: KindRunInfo; paragraphs: ProcessedParagraph[] }
+  | { type: 'kindRun'; run: KindRunInfo; chains: ProcessedParagraph[][] }
   | { type: 'gap'; paragraphs: ProcessedParagraph[]; count: number };
 
 /** Build the render list: matching paragraphs + gap groups */
@@ -124,7 +142,7 @@ const renderItems = computed<RenderItem[]>(() => {
     for (let i = 0; i < paras.length; i++) {
       const run = paras[i].kindRun;
       if (run && run.size > 1) {
-        items.push({ type: 'kindRun', run, paragraphs: paras.slice(i, i + run.size) });
+        items.push({ type: 'kindRun', run, chains: sentenceChains(paras.slice(i, i + run.size)) });
         i += run.size - 1;
       } else {
         items.push({ type: 'paragraph', paragraph: paras[i] });
@@ -209,13 +227,21 @@ const renderItems = computed<RenderItem[]>(() => {
       :aria-label="item.run.labelText"
     >
       <span class="para-kind-label" aria-hidden="true" v-html="item.run.labelHtml" />
-      <template v-for="p in item.paragraphs" :key="p.id">
+      <!-- A chain of paragraphs that split one sentence flows as one
+           paragraph (para-join); each keeps its own container, anchor and toolbar -->
+      <div
+        v-for="chain in item.chains"
+        :key="chain[0].id"
+        class="para-chain"
+        :class="{ 'para-join': chain.length > 1 }"
+      >
+      <template v-for="(p, ci) in chain" :key="p.id">
         <div
           :id="p.htmlId"
           class="paragraph-container scroll-mt-24"
-          :class="{ 'is-starred': isStarredPara(p.id) }"
+          :class="{ 'is-starred': isStarredPara(p.id), 'para-join-cont': ci > 0 }"
           :data-paragraph-id="p.id"
-          :style="isTranslation ? 'perspective: 1000px;' : undefined"
+          :style="[isTranslation ? 'perspective: 1000px;' : '', ci > 0 ? `--join-index: ${ci};` : ''].filter(Boolean).join(' ') || undefined"
         >
           <span v-if="isStarredPara(p.id)" class="star-marker" aria-hidden="true">&#9733;</span>
           <ParagraphToolbar
@@ -238,6 +264,7 @@ const renderItems = computed<RenderItem[]>(() => {
           </figcaption>
         </figure>
       </template>
+      </div>
     </component>
 
     <!-- Gap: consecutive non-matching paragraphs -->
