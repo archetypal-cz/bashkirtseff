@@ -37,7 +37,7 @@ export { buildGlossaryRedirectMap, readRetirementInfo, type GlossaryRetirementIn
 import { escapeHtml, renderOriginalHtml } from './original-html';
 import {
   findKind, inlineNoteLanguages, inlineNotes, isQuotedKind, kindBodyHtml, kindKey, kindLabelInnerHtml, kindLabelText, kindRuns,
-  languageNoteRest, noteLanguage, noteRunLength, parseKindLine, stripLanguageNotes, stripQuoteMarkers, wrapKindHtml, wrapMarkBlock, type ParagraphKind,
+  languageNoteRest, noteLanguage, noteRunLength, parseKindLine, runSentenceJoins, stripLanguageNotes, stripQuoteMarkers, wrapKindHtml, wrapMarkBlock, type ParagraphKind,
 } from './paragraph-kind';
 import { numberFootnotes } from './footnote-numbers';
 import { marksToPlainText, renderMarks } from './text-markers';
@@ -93,6 +93,10 @@ export interface Paragraph {
   // block; inside the run the reading view shows `kindBodyHtml` instead.
   kindBodyHtml?: string;
   kindRun?: KindRunInfo; // on the run's first paragraph only
+  // Inside a run: this paragraph carries on the sentence the previous one
+  // leaves unfinished (paragraph-kind.ts continuesSentence, open item C-36),
+  // so the reading view runs it on without a paragraph break.
+  kindJoinsPrevious?: boolean;
 }
 
 export interface KindRunInfo {
@@ -773,9 +777,18 @@ function applyKinds(
           p.footnoteRefs = refs.length > 0 ? refs : undefined;
         }
       }
-      if (run.length > 1) p.kindBodyHtml = kindBodyHtml(p.html, kind);
-      p.html = wrapKindHtml(p.html, kind, kindSource, language, labelHtml);
     }
+    // A clipping or letter sentence split across paragraphs runs on inside
+    // the block (C-36). Not in lists, programmes and covers (kind other/cover):
+    // their items end without a stop by nature.
+    const joins = run.length > 1 && isQuotedKind(kind) ? runSentenceJoins(run.map(p => p.html)) : [];
+    run.forEach((p, i) => {
+      if (run.length > 1) {
+        p.kindBodyHtml = kindBodyHtml(p.html, kind);
+        if (joins[i]) p.kindJoinsPrevious = true;
+      }
+      p.html = wrapKindHtml(p.html, kind, kindSource, language, labelHtml);
+    });
     for (let i = footnotes.length - 1; i >= 0; i--) {
       const fn = footnotes[i];
       if (noteIds.has(fn.id)) footnotes.splice(i, 1);
