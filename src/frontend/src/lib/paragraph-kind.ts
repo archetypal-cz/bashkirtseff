@@ -234,6 +234,67 @@ export function stripLanguageNotes(html: string, footnoteIds: Set<string>): stri
   return out.trim();
 }
 
+// Characters that close a sentence or a block of text: stops, colon and
+// semicolon, closing (and stray opening) quotes and brackets, dashes. A
+// paragraph that ends on anything else (a letter, a digit, a comma) leaves its
+// sentence open.
+const SENTENCE_CLOSERS = new Set([...'.!?…:;»«"”“„’‘›‹)]}–—―-']);
+
+// Elements that make a paragraph a block of its own (headings, lists, tables):
+// such a paragraph never flows into its neighbour.
+const BLOCK_HTML = /<(?:h[1-6]|p|div|ul|ol|li|table|blockquote|figure|hr)\b/i;
+
+const HTML_ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+/**
+ * The text a reader sees in a paragraph's rendered HTML, trimmed: footnote
+ * refs (`<sup>…</sup>`) and inline notes (`^[…]`) dropped, tags stripped,
+ * entities decoded.
+ */
+export function visibleParagraphText(html: string): string {
+  return html
+    .replace(/<sup\b[^>]*>.*?<\/sup>/gs, '')
+    .replace(INLINE_NOTE_HTML, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name: string) => {
+      if (name[0] === '#') {
+        const code = name[1] === 'x' || name[1] === 'X' ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+        return Number.isFinite(code) ? String.fromCodePoint(code) : whole;
+      }
+      return HTML_ENTITIES[name.toLowerCase()] ?? whole;
+    })
+    .replace(/^[\s   ]+|[\s   ]+$/g, '');
+}
+
+/**
+ * Whether paragraph `next` carries on the sentence that paragraph `prev`
+ * leaves unfinished (open item C-36: a clipping or letter split mid-sentence
+ * across paragraph IDs, 014.0061→0062 «…the Hon. G. Fitzwilliam, / the Hon.
+ * A. Bourke…»). Both are rendered paragraph bodies, in any language. True only
+ * when `prev` ends without a sentence closer (no stop, colon, closing quote,
+ * bracket or dash after its last word, footnote refs and inline notes aside)
+ * AND `next` opens with a lowercase letter: a headline, salutation, signature
+ * or dateline also ends without a stop, but what follows it starts a new
+ * sentence with a capital, so it keeps its break.
+ */
+export function continuesSentence(prevHtml: string, nextHtml: string): boolean {
+  if (BLOCK_HTML.test(prevHtml) || BLOCK_HTML.test(nextHtml)) return false;
+  const prev = visibleParagraphText(prevHtml);
+  const next = visibleParagraphText(nextHtml);
+  if (!prev || !next) return false;
+  const last = [...prev].pop()!;
+  if (SENTENCE_CLOSERS.has(last)) return false;
+  return /^\p{Ll}/u.test(next);
+}
+
+/**
+ * For each paragraph of a kind run (rendered bodies, in order), whether it
+ * continues the previous one's sentence; the first never does.
+ */
+export function runSentenceJoins(bodies: string[]): boolean[] {
+  return bodies.map((html, i) => i > 0 && continuesSentence(bodies[i - 1], html));
+}
+
 /** The paragraph's own text inside a kind block (struck through for rayé) */
 export function kindBodyHtml(html: string, kind: ParagraphKind): string {
   return kind === 'rayé' ? `<del class="para-kind-body">${html}</del>` : `<div class="para-kind-body">${html}</div>`;

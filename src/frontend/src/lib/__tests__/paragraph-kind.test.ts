@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { kindRuns, languageNoteRest, noteLanguage, noteRunLength, parseKindLine, stripQuoteMarkers, wrapKindHtml } from '../paragraph-kind';
+import { continuesSentence, kindRuns, languageNoteRest, runSentenceJoins, visibleParagraphText, noteLanguage, noteRunLength, parseKindLine, stripQuoteMarkers, wrapKindHtml } from '../paragraph-kind';
 import { normalizeDrawings, placeDrawings } from '../drawings';
 
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'bk-kind-'));
@@ -496,5 +496,130 @@ describe('manuscript markers (owner ruling 2026-10-03)', () => {
     const html = para('902.0007').html;
     expect(html).toContain('<del class="para-kind-body para-kind-body-struck">A vracím se k sobě, ztracený konec</del>');
     expect(html).not.toContain('Škrtnuto:');
+  });
+});
+
+describe('a sentence split across the paragraphs of a run (C-36)', () => {
+  it('joins when the first paragraph ends unfinished and the next opens in lowercase, in any script', () => {
+    // 014.0061→0062 en/fr, cz, uk; 080.0422→0423 with its footnote ref
+    expect(continuesSentence('the Earl of Gosford, the Hon. G. Fitzwilliam,', 'the Hon. A. Bourke, Colonel Steele.')).toBe(true);
+    expect(continuesSentence('lorda Ossulstona, ctihodného G. Fitzwilliama,', 'ctihodného A. Bourkea, plukovníka Steela.')).toBe(true);
+    expect(continuesSentence('<span class="foreign-text">високоповажного Дж. Фіцвільяма,</span>', '<span class="foreign-text">високоповажного А. Бурка.</span>')).toBe(true);
+    expect(continuesSentence(
+      'demande à la Chambre de vouloir<sup><a href="#fn-080.0422.1" id="fnref-080.0422.1" class="footnote-ref">1</a></sup>',
+      'bien fixer à samedi la discussion du rapport.',
+    )).toBe(true);
+    // markup around the seam, an inline language note after it, entities
+    expect(continuesSentence('<em>žádá sněmovnu, aby ráčila</em>', '<em>stanovit na sobotu</em>')).toBe(true);
+    expect(continuesSentence('the Hon. G. Fitzwilliam,<br> ^[In English in the original.]', 'the Hon. A. Bourke.')).toBe(true);
+    expect(continuesSentence('il fait&nbsp;', '&nbsp;beau.')).toBe(true);
+  });
+
+  it('keeps the break after a finished sentence or a closing quote, bracket or dash', () => {
+    for (const end of ['.', '!', '?', '…', ':', ';', '»', '"', '”', ')', ']', ' —', '-']) {
+      expect(continuesSentence(`Il fait beau${end}`, 'et nous sortons.'), end).toBe(false);
+    }
+    expect(continuesSentence('Il fait beau.<sup><a href="#fn-1" class="footnote-ref">1</a></sup>', 'et nous sortons.')).toBe(false);
+    expect(continuesSentence('« Il fait beau » ^[Note.]', 'et nous sortons.')).toBe(false);
+  });
+
+  it('keeps the break before a capital: headlines, salutations, signatures, datelines', () => {
+    expect(continuesSentence('MARRIAGE OF THE DUKE OF HAMILTON', 'The marriage of the Duke of Hamilton…')).toBe(false);
+    expect(continuesSentence('Mon cher Périvier', 'A propos de l\'incident…')).toBe(false);
+    expect(continuesSentence('Poignée de mains,', 'Paul de Cassagnac')).toBe(false);
+    expect(continuesSentence('del 25 Marzo 1877', 'PARTE PRIMA')).toBe(false);
+    expect(continuesSentence('of the Duke and Duchess of Manchester', 'The ceremony takes place…')).toBe(false);
+    expect(continuesSentence('a cena,', '25 minutes past.')).toBe(false);
+    expect(continuesSentence('a cena,', '« et puis »')).toBe(false);
+  });
+
+  it('never joins block paragraphs or empty ones', () => {
+    expect(continuesSentence('<h3 class="entry-section-heading">Titre</h3>', 'et puis.')).toBe(false);
+    expect(continuesSentence('il dit', '<ul><li>et puis</li></ul>')).toBe(false);
+    expect(continuesSentence('', 'et puis.')).toBe(false);
+    expect(continuesSentence('<sup><a class="footnote-ref">1</a></sup>', 'et puis.')).toBe(false);
+  });
+
+  it('visible text drops refs, inline notes and tags; runSentenceJoins never joins the first', () => {
+    expect(visibleParagraphText(' <em>a</em> b<sup><a>2</a></sup> ^[Note.] ')).toBe('a b');
+    expect(runSentenceJoins(['un,', 'deux,', 'Trois,', 'quatre.', 'cinq'])).toEqual([false, true, false, true, false]);
+  });
+
+  it('marks the continuation in content.ts only inside a same-kind, same-source run', () => {
+    const body = [
+      '%% 901.0030 %%',
+      '# Jeudi 15 février 1877',
+      '',
+      '%% 901.0031 %%',
+      '%% kind: clipping source="Morning Post" %%',
+      '> The bridegroom entered, accompanied by the Earl of Sandwich,',
+      '',
+      '%% 901.0032 %%',
+      '%% kind: clipping source="Morning Post" %%',
+      '> the Hon. A. Bourke and Colonel Steele.',
+      '',
+      '%% 901.0033 %%',
+      '%% kind: clipping source="Morning Post" %%',
+      '> MARRIAGE OF THE DUKE',
+      '',
+      '%% 901.0034 %%',
+      '%% kind: clipping source="Morning Post" %%',
+      '> The marriage took place,',
+      '',
+      '%% 901.0035 %%',
+      '%% kind: clipping source="Times" %%',
+      '> and other papers say so,',
+      '',
+      '%% 901.0036 %%',
+      '%% kind: letter source="Times" %%',
+      '> and a letter too,',
+      '',
+      '%% 901.0037 %%',
+      'and Marie writes on,',
+      '',
+      '%% 901.0040 %%',
+      '%% kind: other source="Liste" %%',
+      'gants 10',
+      '',
+      '%% 901.0041 %%',
+      '%% kind: other source="Liste" %%',
+      'porte-monnaie 22',
+      '',
+      '%% 901.0038 %%',
+      'and on.',
+    ].join('\n');
+    write('_original', '901', '1877-02-15', '', body);
+    write('cz', '901', '1877-02-15', '', [
+      '%% 901.0031 %%',
+      '%% kind: clipping source="Morning Post" %%',
+      '> Ženich vstoupil v doprovodu hraběte ze Sandwiche,',
+      '',
+      '%% 901.0032 %%',
+      '%% kind: clipping source="Morning Post" %%',
+      '> ctihodného A. Bourkea a plukovníka Steela.',
+    ].join('\n'));
+
+    const ps = getEntry('901', '1877-02-15', 'original')!.paragraphs;
+    const joins = Object.fromEntries(ps.map(p => [p.id, p.kindJoinsPrevious ?? false]));
+    expect(joins).toEqual({
+      '901.0030': false,
+      '901.0031': false,
+      '901.0032': true,   // unfinished sentence + lowercase: runs on
+      '901.0033': false,  // after a full stop
+      '901.0034': false,  // after a headline
+      '901.0035': false,  // other source: a different block
+      '901.0036': false,  // other kind
+      '901.0037': false,  // plain diary text is never joined
+      '901.0040': false,
+      '901.0041': false,  // a list (kind other): its items never join
+      '901.0038': false,
+    });
+    // the continuation keeps its own paragraph, body and standalone block
+    const cont = ps.find(p => p.id === '901.0032')!;
+    expect(cont.kindBodyHtml).toMatch(/^<div class="para-kind-body">the Hon\./);
+    expect(cont.html).toMatch(/^<blockquote class="para-kind para-kind-clipping"/);
+
+    const cz = getEntry('901', '1877-02-15', 'cz')!.paragraphs.find(p => p.id === '901.0032')!;
+    expect(cz.kindJoinsPrevious).toBe(true);
   });
 });

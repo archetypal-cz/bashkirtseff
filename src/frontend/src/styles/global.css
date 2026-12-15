@@ -323,7 +323,7 @@
 
   .prose-diary p,
   .prose-diary > .paragraph-container > div,
-  .prose-diary > .para-kind-group > .paragraph-container > div {
+  .prose-diary > .para-kind-group > .para-chain > .paragraph-container > div {
     margin-bottom: 1.25rem;
     /* Full scale effect: base * scale */
     font-size: calc(var(--base-font-size) * var(--reading-font-scale));
@@ -577,9 +577,10 @@ footer.site-footer {
   /* A run of same-kind, same-source paragraphs is one block (EntryContent
      kindRun): the frame wraps the run, the label opens it once, and the last
      paragraph's bottom margin would only pad the frame. */
-  .prose-diary > .para-kind-group > .paragraph-container:last-child > div {
+  .prose-diary > .para-kind-group > .para-chain:last-child > .paragraph-container:last-child > div {
     margin-bottom: 0;
   }
+
 
   .para-kind-source {
     font-style: italic;
@@ -990,4 +991,64 @@ footer.site-footer {
   @page {
     margin: 22mm 20mm 25mm;
   }
+}
+
+/* A sentence split across paragraph IDs inside a run (open item C-36,
+   lib/paragraph-kind.ts continuesSentence): the chain flows as one
+   paragraph. Each part keeps its own container (anchor, data-paragraph-id),
+   toolbar and flip card; the parts just go inline. The first part's toolbar
+   keeps its row above the text, the others sit beside it in that row
+   (--join-index steps them leftwards). While any part is flipped to the
+   French, the chain falls back to separate blocks (a 3-D flip needs a
+   block), as it does where :has() is unsupported.
+   Unlayered on purpose: it overrides ParagraphToolbar's and EntryContent's
+   scoped (unlayered) rules, which beat anything inside @layer base. */
+.prose-diary .para-join {
+  position: relative;
+}
+.prose-diary > .para-kind-group > .para-join:not(:has(.is-flipped)) {
+  margin-bottom: 1.25rem;
+  font-size: calc(var(--base-font-size) * var(--reading-font-scale));
+  line-height: 1.8;
+}
+.prose-diary > .para-kind-group > .para-join:not(:has(.is-flipped)):last-child {
+  margin-bottom: 0;
+}
+.prose-diary > .para-kind-clipping > .para-join:not(:has(.is-flipped)) {
+  line-height: 1.6;
+  text-align: justify;
+}
+.prose-diary .para-join:not(:has(.is-flipped)) .paragraph-text {
+  line-height: inherit;
+}
+.prose-diary .para-join:not(:has(.is-flipped)) .paragraph-container,
+.prose-diary .para-join:not(:has(.is-flipped)) .paragraph-toolbar-container,
+.prose-diary .para-join:not(:has(.is-flipped)) .flip-card,
+.prose-diary .para-join:not(:has(.is-flipped)) .card-front,
+.prose-diary .para-join:not(:has(.is-flipped)) .paragraph-text,
+.prose-diary .para-join:not(:has(.is-flipped)) .para-kind-body {
+  display: inline;
+  margin: 0;
+}
+.prose-diary .para-join:not(:has(.is-flipped)) .card-back {
+  display: none;
+}
+/* the word space the seam stands for */
+.prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont::before {
+  content: " ";
+}
+.prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont .paragraph-toolbar-container,
+.prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont.is-starred {
+  position: static;
+}
+.prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont .toolbar {
+  position: absolute;
+  top: 0;
+  right: calc(var(--join-index, 1) * 4.5rem);
+}
+.prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont .star-marker {
+  position: static;
+  margin-right: 0.15em;
+  font-size: 0.7em;
+  vertical-align: super;
 }
