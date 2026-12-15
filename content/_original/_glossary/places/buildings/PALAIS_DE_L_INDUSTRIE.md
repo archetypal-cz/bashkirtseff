@@ -8,7 +8,7 @@ aliases:
 type: Place
 category: places/buildings
 research_status: Basic
-last_updated: 2026-03-06
+last_updated: 2026-12-10
 ---
 # Palais de l Industrie
 
@@ -19,7 +19,7 @@ last_updated: 2026-03-06
 
 ## Overview
 
-[Research needed]
+The Palais de l'Industrie on the Champs-Élysées (built for the Exposition universelle of 1855, demolished 1897) housed the annual Salon, which is why Marie went there (e.g. 091/1881-03-20). From August to mid-November 1881 it also held the Exposition internationale d'électricité, with Edison's and Swan's lamps and Ader's two-channel telephone relay from the Opéra and the Théâtre-Français (P. Carré, *Bulletin d'histoire de l'électricité* 2, 1983). Marie, in Paris for much of that time, does not mention it. See [Theatre & Opera](../../culture/themes/THEATER_THEME.md) ("1881: A Turning Point She Did Not Record").
 
 This entry was mentioned 1 time in Book 13 of Marie's diary (1879).
 

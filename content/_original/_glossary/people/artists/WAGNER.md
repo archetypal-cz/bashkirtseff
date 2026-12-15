@@ -6,7 +6,7 @@ aliases:
 type: Person
 category: people/artists
 research_status: Moderate
-last_updated: 2026-10-22
+last_updated: 2026-12-10
 wikipedia:
   - https://en.wikipedia.org/wiki/Richard_Wagner
 ---
@@ -24,6 +24,10 @@ Richard Wagner (1813-1883), the German composer (Wikipedia, «Richard Wagner»; 
 - 1884-02-03 (103), margin: «je connais pas même Wagner»; 1884-02-12 (103), in a list of music; 1884-07-30 (105): «parler de Wagner».
 
 The 1875 mention of Wagner in an RSR note on 046/1875-10-05 concerns Ludwig II of Bavaria, not a diary passage.
+
+## Bayreuth
+
+His Festspielhaus at Bayreuth (1876) had no boxes, a hidden orchestra and a darkened hall: the reverse of the lit, looked-at houses Marie knew. She never mentions Bayreuth. See [Theatre & Opera](../../culture/themes/THEATER_THEME.md) ("The Opposite Model: Bayreuth and the Dark House").
 
 ## Sources
 

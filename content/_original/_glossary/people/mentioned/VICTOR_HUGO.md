@@ -7,7 +7,7 @@ aliases:
 type: Person
 category: people/mentioned
 research_status: Moderate
-last_updated: 2026-02-10
+last_updated: 2026-12-10
 ---
 
 %% GLO_VICTOR_HUGO.0001 %%
@@ -32,6 +32,10 @@ During the period of Marie's diary (1873-1884), Hugo was at the height of his fa
 
 %% GLO_VICTOR_HUGO.0006 %%
 Marie references Hugo as part of the literary and cultural landscape of her time. As an intellectually ambitious young woman who read voraciously and aspired to fame, Hugo represented the pinnacle of French cultural achievement. His political engagement (republicanism) would have intersected with Marie's own evolving political views, though her Bonapartist sympathies (through Cassagnac) complicated this.
+
+%% GLO_VICTOR_HUGO.0009 %%
+%% [#Theater_theme](../../culture/themes/THEATER_THEME.md) %%
+On 11 November 1881 Hugo, with his grandchildren, listened to Clément Ader's telephone relay from the Opéra, the Théâtre-Français and the Opéra-Comique at the Minister of Posts' residence: "Les enfants étaient charmés et moi aussi" (*Choses vues*, ed. H. Juin, Gallimard, 1974). Marie does not mention the invention. See [Theatre & Opera](../../culture/themes/THEATER_THEME.md) ("1881: A Turning Point She Did Not Record").
 
 %% GLO_VICTOR_HUGO.0007 %%
 ## Related Entries

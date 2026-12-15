@@ -7,7 +7,7 @@ aliases:
 type: Place
 category: places/theaters
 research_status: Basic
-last_updated: 2026-03-06
+last_updated: 2026-12-10
 ---
 # Monte-Carlo
 
@@ -30,6 +30,10 @@ In the 1870s, Monte-Carlo was establishing itself as one of Europe's premier gam
 The Monte-Carlo Casino was not just a gambling establishment but a complex that included a theater (the Salle Garnier, opened in 1879), restaurants, and other entertainment facilities. It attracted visitors from across Europe, particularly during the winter season when the wealthy fled the cold northern climates for the Mediterranean.
 
 Monaco did not charge income tax to its residents, making it an attractive place for the wealthy. This tax advantage, combined with the gambling facilities and luxurious amenities, helped establish Monte-Carlo's reputation as a playground for the rich.
+
+## The Salle Garnier
+
+Charles Garnier's new hall at the casino opened on 25 January 1879. On 22 February 1879 Marie heard an opéra-comique there (very probably Flotow's *L'Ombre*), wrote "Garnier *fait !*" (084.0283), and noted the vestibule paintings lit by a "truc d'éclairage électrique" (084.0284). The hall itself was gas-lit until 1889. See [Theatre & Opera](../../culture/themes/THEATER_THEME.md) ("Electricity as Spectacle").
 
 ## Social Significance
 
