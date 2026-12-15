@@ -44,9 +44,13 @@ export interface Paragraph {
 
   // Kind of material (clipping, letter, rayé, margin, other); undefined = diary text
   /** From the `%% kind: … %%` marker line (see KIND_CONTENT_PATTERN) */
-  kind?: 'clipping' | 'letter' | 'rayé' | 'margin' | 'cover' | 'editorial' | 'other';
+  kind?: 'clipping' | 'letter' | 'rayé' | 'margin' | 'cover' | 'editorial' | 'verse' | 'other';
   /** The marker's optional source="…" (newspaper and date, letter writer…) */
   kindSource?: string;
+  /** The marker's optional layout="verse" (verse inside another kind) */
+  kindLayout?: 'verse';
+  /** The marker's optional group="…" (splits adjacent runs of one source) */
+  kindGroup?: string;
 
   // Header handling
   /** Whether this is a header paragraph */

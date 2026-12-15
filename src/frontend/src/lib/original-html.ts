@@ -19,7 +19,8 @@
  *                                  (lib/text-markers.ts)
  *   dialogue lines (— / – / "- ")→ line break before each turn
  *   blank line                   → paragraph gap
- *   other line breaks            → a space (soft wraps)
+ *   other line breaks            → a space (soft wraps), or kept as they
+ *                                  are in verse (`verse: true`, issue #6)
  */
 
 import { markSentinels, sentinelsToHtml } from './text-markers';
@@ -50,7 +51,7 @@ function renderInline(text: string): string {
     .trim();
 }
 
-export function renderOriginalHtml(markdown: string): string {
+export function renderOriginalHtml(markdown: string, opts: { verse?: boolean } = {}): string {
   const blocks = markSentinels(markdown)
     .replace(/\r\n?/g, '\n')
     .split(/\n[ \t]*\n+/)
@@ -71,7 +72,7 @@ export function renderOriginalHtml(markdown: string): string {
           continue;
         }
         const isDialogue = /^[—–]/.test(line) || /^-\s/.test(line);
-        html += (atStart ? '' : isDialogue ? '<br>' : ' ') + renderInline(line);
+        html += (atStart ? '' : isDialogue || opts.verse ? '<br>' : ' ') + renderInline(line);
         atStart = false;
       }
       return html;

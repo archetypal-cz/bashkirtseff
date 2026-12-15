@@ -11,29 +11,67 @@
  *
  * Clippings and letters are block quotations (`> ` lines). The page shows each
  * kind as its own block with a small label in the reading language.
+ * Optional attributes, in any order: source="…", layout="verse" (verse inside
+ * another kind: a letter or struck passage that is a poem), group="…" (splits
+ * two adjacent runs of the same kind and source). In a `verse` paragraph, or
+ * one with layout="verse", every line break is kept (issue #6).
  * Parsing mirrors KIND_CONTENT_PATTERN in src/shared/src/parser/patterns.ts.
  */
 import { createT, contentPathToLocale } from '../i18n/astro';
 import { escapeHtml } from './original-html';
 import { markLabel, unclosedOpening, unwrapWholeMark, type MarkType } from './text-markers';
 
-export type ParagraphKind = 'clipping' | 'letter' | 'rayé' | 'margin' | 'cover' | 'editorial' | 'other';
+export type ParagraphKind = 'clipping' | 'letter' | 'rayé' | 'margin' | 'cover' | 'editorial' | 'verse' | 'other';
+export type ParagraphKindLayout = 'verse';
 
-/** The whole marker line, `%%` wrapper included */
+export interface KindMarker {
+  kind: ParagraphKind;
+  source?: string;
+  layout?: ParagraphKindLayout;
+  group?: string;
+}
+
+/**
+ * The whole marker line, `%%` wrapper included: group 1 = kind, group 2 = the
+ * attributes (source/layout/group in any order, each at most once).
+ */
 export const KIND_LINE_PATTERN =
-  /^\s*%%\s*kind:\s*(clipping|letter|rayé|raye|margin|cover|editorial|other)(?:\s+source="([^"]*)")?\s*%%\s*$/;
+  /^\s*%%\s*kind:\s*(clipping|letter|rayé|raye|margin|cover|editorial|verse|other)(?!.*\ssource=".*\ssource=")(?!.*\slayout=".*\slayout=")(?!.*\sgroup=".*\sgroup=")((?:\s+(?:source="[^"]*"|group="[^"]*"|layout="verse"))*)\s*%%\s*$/;
 
 /** Read a kind marker line; `raye` is accepted for `rayé`. */
-export function parseKindLine(line: string): { kind: ParagraphKind; source?: string } | null {
+export function parseKindLine(line: string): KindMarker | null {
   const m = line.match(KIND_LINE_PATTERN);
   if (!m) return null;
-  const kind = (m[1] === 'raye' ? 'rayé' : m[1]) as ParagraphKind;
-  const source = m[2]?.trim();
-  return source ? { kind, source } : { kind };
+  const out: KindMarker = { kind: (m[1] === 'raye' ? 'rayé' : m[1]) as ParagraphKind };
+  for (const a of (m[2] ?? '').matchAll(/(source|layout|group)="([^"]*)"/g)) {
+    const value = a[2].trim();
+    if (!value) continue;
+    if (a[1] === 'layout') out.layout = value as ParagraphKindLayout;
+    else out[a[1] as 'source' | 'group'] = value;
+  }
+  return out;
+}
+
+/** The Paragraph fields of a marker (kind, kindSource, kindLayout, kindGroup), unset ones left out */
+export function kindFields(k: KindMarker | null): {
+  kind?: ParagraphKind; kindSource?: string; kindLayout?: ParagraphKindLayout; kindGroup?: string;
+} {
+  if (!k) return {};
+  return {
+    kind: k.kind,
+    ...(k.source ? { kindSource: k.source } : {}),
+    ...(k.layout ? { kindLayout: k.layout } : {}),
+    ...(k.group ? { kindGroup: k.group } : {}),
+  };
+}
+
+/** Whether a paragraph keeps every line break: kind verse, or layout="verse" */
+export function isVerse(kind: ParagraphKind | undefined, layout?: ParagraphKindLayout): boolean {
+  return kind === 'verse' || layout === 'verse';
 }
 
 /** First kind marker among a cluster's lines, if any */
-export function findKind(lines: string[]): { kind: ParagraphKind; source?: string } | null {
+export function findKind(lines: string[]): KindMarker | null {
   for (const line of lines) {
     const k = parseKindLine(line);
     if (k) return k;
@@ -57,6 +95,7 @@ const KEY: Record<ParagraphKind, string> = {
   margin: 'margin',
   cover: 'cover',
   editorial: 'editorial',
+  verse: 'verse',
   other: 'other',
 };
 
@@ -68,11 +107,12 @@ function labelLocale(contentPath: string) {
 
 /**
  * Kinds whose consecutive paragraphs from the same source form one block: a
- * clipping or letter pasted or copied over several paragraphs is one document.
- * Struck-out passages, marginal notes and editors' notes each belong to their
- * own spot in the text, so they stay per paragraph.
+ * clipping or letter pasted or copied over several paragraphs is one document,
+ * a poem laid out one line per paragraph is one poem. Struck-out passages,
+ * marginal notes and editors' notes each belong to their own spot in the
+ * text, so they stay per paragraph, unless they are verse (layout="verse").
  */
-const GROUPED_KINDS = new Set<ParagraphKind>(['clipping', 'letter', 'cover', 'other']);
+const GROUPED_KINDS = new Set<ParagraphKind>(['clipping', 'letter', 'cover', 'verse', 'other']);
 
 /** The block's label (kind name, the source as a citation, the language of a
  * foreign run: "Coupure de presse · Le Figaro · en anglais"), without its outer span */
@@ -295,9 +335,10 @@ export function runSentenceJoins(bodies: string[]): boolean[] {
   return bodies.map((html, i) => i > 0 && continuesSentence(bodies[i - 1], html));
 }
 
-/** The paragraph's own text inside a kind block (struck through for rayé) */
-export function kindBodyHtml(html: string, kind: ParagraphKind): string {
-  return kind === 'rayé' ? `<del class="para-kind-body">${html}</del>` : `<div class="para-kind-body">${html}</div>`;
+/** The paragraph's own text inside a kind block (struck through for rayé; verse lines kept) */
+export function kindBodyHtml(html: string, kind: ParagraphKind, layout?: ParagraphKindLayout): string {
+  const cls = isVerse(kind, layout) ? 'para-kind-body para-verse' : 'para-kind-body';
+  return kind === 'rayé' ? `<del class="${cls}">${html}</del>` : `<div class="${cls}">${html}</div>`;
 }
 
 /** CSS class suffix / data-kind value of a kind (rayé → raye) */
@@ -312,15 +353,20 @@ export function isQuotedKind(kind: ParagraphKind): boolean {
 
 /**
  * Split paragraphs into runs that render as one block: consecutive paragraphs
- * of the same grouped kind and the same source (both unset counts as the same).
- * Everything else, including a lone kind paragraph, is a run of one.
+ * of the same grouped kind (or verse layout), the same source and the same
+ * group (both unset counts as the same). Everything else, including a lone
+ * kind paragraph, is a run of one.
  */
-export function kindRuns<T extends { kind?: ParagraphKind; kindSource?: string }>(paragraphs: T[]): T[][] {
+export function kindRuns<T extends {
+  kind?: ParagraphKind; kindSource?: string; kindLayout?: ParagraphKindLayout; kindGroup?: string;
+}>(paragraphs: T[]): T[][] {
+  const groups = (p: T) => !!p.kind && (GROUPED_KINDS.has(p.kind) || p.kindLayout === 'verse');
   const runs: T[][] = [];
   for (const p of paragraphs) {
     const run = runs[runs.length - 1];
     const prev = run?.[run.length - 1];
-    if (prev && p.kind && GROUPED_KINDS.has(p.kind) && prev.kind === p.kind && prev.kindSource === p.kindSource) {
+    if (prev && groups(p) && groups(prev) && prev.kind === p.kind && prev.kindSource === p.kindSource
+      && prev.kindGroup === p.kindGroup) {
       run.push(p);
     } else {
       runs.push([p]);
@@ -338,13 +384,15 @@ export function kindRuns<T extends { kind?: ParagraphKind; kindSource?: string }
 export function wrapKindHtml(
   html: string, kind: ParagraphKind, source: string | undefined, contentPath: string,
   labelInner: string = kindLabelInnerHtml(kind, source, contentPath),
+  layout?: ParagraphKindLayout,
 ): string {
   const key = KEY[kind];
   // An editors' note is already bracketed in the text; its label is for screen readers only.
   const labelClass = kind === 'editorial' ? 'para-kind-label sr-only' : 'para-kind-label';
   const head = `<span class="${labelClass}">${labelInner}</span>`;
   const tag = isQuotedKind(kind) ? 'blockquote' : 'div';
-  return `<${tag} class="para-kind para-kind-${key}" data-kind="${key}">${head}${kindBodyHtml(html, kind)}</${tag}>`;
+  const verse = layout === 'verse' ? ' para-layout-verse' : '';
+  return `<${tag} class="para-kind para-kind-${key}${verse}" data-kind="${key}">${head}${kindBodyHtml(html, kind, layout)}</${tag}>`;
 }
 
 /** Up to this many words on one line, a struck passage is just struck: no label at all */
@@ -372,7 +420,7 @@ export function isShortMarkBody(html: string): boolean {
  */
 export function wrapMarkBlock(
   html: string, kind: ParagraphKind | undefined, source: string | undefined, contentPath: string,
-  typo: (html: string) => string = h => h,
+  typo: (html: string) => string = h => h, layout?: ParagraphKindLayout,
 ): string | null {
   if (kind && kind !== 'rayé' && kind !== 'margin') return null;
   const whole = unwrapWholeMark(html);
@@ -388,9 +436,11 @@ export function wrapMarkBlock(
   const cite = source ? `${sep}<cite class="para-kind-source">${escapeHtml(source)}</cite>` : '';
   const labelClass = short ? 'para-kind-label sr-only' : 'para-kind-label para-kind-label-mini';
   const label = `<span class="${labelClass}">${typo(`<span class="para-kind-name">${escapeHtml(markLabel(type, contentPath))}</span>${cite}`)}</span>`;
+  const verse = layout === 'verse' ? ' para-verse' : '';
   const body = struck
-    ? `<del class="para-kind-body para-kind-body-${type}">${inner}</del>`
-    : `<div class="para-kind-body">${inner}</div>`;
+    ? `<del class="para-kind-body para-kind-body-${type}${verse}">${inner}</del>`
+    : `<div class="para-kind-body${verse}">${inner}</div>`;
   const classes = ['para-kind', `para-kind-${key}`, 'para-kind-compact', `para-kind-mark-${type}`];
+  if (verse) classes.push('para-layout-verse');
   return `<div class="${classes.join(' ')}" data-kind="${key}">${label}${body}${whole?.rest ?? ''}</div>`;
 }

@@ -37,6 +37,7 @@ interface KindRunInfo {
   size: number;
   key: string;
   quoted: boolean;
+  verse: boolean; // a poem: its paragraphs are its lines, set without paragraph gaps
   labelHtml: string;
   labelText: string;
 }
@@ -221,7 +222,7 @@ const renderItems = computed<RenderItem[]>(() => {
     <component
       v-else-if="item.type === 'kindRun'"
       :is="item.run.quoted ? 'blockquote' : 'div'"
-      :class="['para-kind', 'para-kind-group', `para-kind-${item.run.key}`]"
+      :class="['para-kind', 'para-kind-group', `para-kind-${item.run.key}`, { 'para-verse-run': item.run.verse }]"
       :data-kind="item.run.key"
       role="group"
       :aria-label="item.run.labelText"

@@ -227,7 +227,8 @@ export class EntrySync {
       }
 
       // The kind marker (clipping, letter…) always follows the source
-      if ((origPara.kind ?? null) !== (transPara.kind ?? null) || (origPara.kindSource ?? null) !== (transPara.kindSource ?? null)) {
+      if ((origPara.kind ?? null) !== (transPara.kind ?? null) || (origPara.kindSource ?? null) !== (transPara.kindSource ?? null)
+        || (origPara.kindLayout ?? null) !== (transPara.kindLayout ?? null) || (origPara.kindGroup ?? null) !== (transPara.kindGroup ?? null)) {
         changes.push({
           type: 'kind_updated',
           paragraphId: origPara.id,
@@ -683,6 +684,8 @@ export class EntrySync {
       syncedPara.languages = [...origPara.languages];
       syncedPara.kind = origPara.kind;
       syncedPara.kindSource = origPara.kindSource;
+      syncedPara.kindLayout = origPara.kindLayout;
+      syncedPara.kindGroup = origPara.kindGroup;
     }
 
     // Order paragraphs as the source orders them, not by number: after a
@@ -1008,6 +1011,8 @@ export class EntrySync {
       clonedPara.languages = [...para.languages];
       clonedPara.kind = para.kind;
       clonedPara.kindSource = para.kindSource;
+      clonedPara.kindLayout = para.kindLayout;
+      clonedPara.kindGroup = para.kindGroup;
       return clonedPara;
     });
 
