@@ -4,10 +4,10 @@ name: M. Tormosoff
 aliases:
   - M. Tormosoff
   - Tormosoff
-type: Culture
-category: culture/theater
+type: Person
+category: people/mentioned
 research_status: Basic
-last_updated: 2026-03-06
+last_updated: 2026-12-27
 ---
 # M. Tormosoff
 
@@ -26,3 +26,6 @@ Russian gentleman in Nice society.
 ## Context
 - Part of Russian social circle in Nice
 - Associates with Markoff and Gagarine
+
+## Solominka
+In the winter of 1873–1874 he is constantly with [Mme Markevitch](SOLOMINKA.md) (014.0137). In January 1876 Marie's mother recalls that he left her for «l'Américaine» and that she would not take him back (051.0342).
