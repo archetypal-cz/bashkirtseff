@@ -1,30 +1,29 @@
 ---
 id: SERAPHINE
-name: Séraphine de Toulouse-Lautrec
+name: Séraphine de Toulouse-Lautrec, marquise Montecuculi de Merano
 aliases:
-  - Seraphine
   - Séraphine
+  - Seraphine
+  - marquise Montecuculi de Merano
+  - Montecuculi de Merano
 type: Person
 category: people/mentioned
-research_status: Basic
-last_updated: 2026-10-21
+research_status: Moderate
+last_updated: 2026-12-27
 ---
-# Séraphine de Toulouse-Lautrec
 
+%% GLO_SERAPHINE.0001 %%
 ## Overview
-Daughter of the comte de Toulouse-Lautrec, whom the family calls «diadia» in Nice in late 1873, and mother of a young marquis who has just inherited a fortune. Tome02 name index: «Toulouse-Lautrec (Séraphine de) fille, 186, 197, 203-206, 215, 255, 262»; «Toulouse-Lautrec (marquis de) (fils de Séraphine), 186, 194»; «Diadia (oncle en russe): Toulouse-Lautrec». The index's «fille» makes her the comte's daughter, but her son is indexed as «marquis de Toulouse-Lautrec», so she may be his daughter-in-law (0.6 daughter). A girlhood friend of Marie's mother: «C'est my mother's friend, - friends of girlhood» (013.0141).
 
-## Relevance to Marie
-Announced on 20 November 1873, when the comte is to come «avec son petit-fils, le fils de Séraphine, qui vient d'hériter une fortune de quatorze millions et du titre de marquis» (012.0298). Marie, expecting an elegant woman, is let down at the first visit (013.0139: «une tête énorme comme un paquet de foin … elle me fait l'effet d'une petite détestation») and softens a little the same afternoon (013.0141, «je m'habituerai à ses singeries»).
+%% GLO_SERAPHINE.0002 %%
+%% 2026-12-27T12:35:06 RSR: Merged with MONTECUCULI_DE_MERANO (B-42). Mon Journal t.13 index: «Montecuculi de Merano (Séraphine, marquise) : 94» = 086.0251, where she is the count's surviving daughter; t.2 «Toulouse-Lautrec (Séraphine de) fille», t.4 «Toulouse-Lautrec (Séraphine de), fille, 345». This settles the earlier doubt whether she was his daughter or his daughter-in-law. Daughter of the comte de Toulouse-Lautrec whom the family calls [«l'oncle Lautrec»](ONCLE_LAUTREC.md), and sister of [Alexandre](ALEXANDRE_LAUTREC.md). By marriage she is the marquise Montecuculi de Merano (086.0251). Her mother was a sister of Marie's grandfather Babanine, which makes her a first cousin of Marie's mother and also «friends of girlhood», as Marie puts it in English (013.0141). %%
+## In Marie's diary
 
-## References in Diary
-- 1873-11-20 (012.0298)
-- 1873-11-28 (013.0124)
-- 1873-11-29 (013.0129)
-- 1873-11-30 (013.0139, 013.0141)
-- 1873-12-06 (013.0222)
-- 1875-03-21 (030.0266), probably the same woman (0.7, not checked against the tome 4 index)
+%% GLO_SERAPHINE.0003 %%
+**Nice, November–December 1873.** She is announced on 20 November, when the count is to come «avec son petit-fils, le fils de Séraphine, qui vient d'hériter une fortune de quatorze millions et du titre de marquis» (012.0298); this is «le petit Merano» of the next day (013.0004). Marie, who expected an elegant woman, is let down by the first visit (013.0139) and softens a little the same afternoon: «je m'habituerai à ses singeries» (013.0141). By the end of December the families are on bad terms: Séraphine «ne vient jamais et ne veut pas nous connaître» (014.0226), and Marie's aunt has abused her (014.0281).
 
-## Research Notes
-- Created 2026-01-06 as an auto-generated stub.
-- 2026-10-21 RSR: identified from the tome02 name index. Her married name and the marquis's first name are not given there. The 073/1877-07-16 tag was not checked.
+%% GLO_SERAPHINE.0004 %%
+**Nice, 21 March 1875.** They sit side by side at the concert, and she talks to Marie the whole time (030.0266).
+
+%% GLO_SERAPHINE.0005 %%
+**September 1879.** Speaking of the count, Marie explains that his daughter «a une foule d'enfants» and is very rich, «ayant hérité d'un vieux parent, le marquis de Merano» (086.0251).

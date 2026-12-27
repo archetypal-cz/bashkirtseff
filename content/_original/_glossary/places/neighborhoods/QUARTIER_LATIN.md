@@ -4,19 +4,21 @@ name: Quartier latin
 aliases:
   - Quartier latin
   - Quartier Latin
+  - quartier latin
 type: Place
 category: places/neighborhoods
 research_status: Basic
-last_updated: 2026-03-06
+last_updated: 2026-12-27
 ---
-# Quartier latin
 
-## Basic Information
-- Type: people - mentioned
-- Status: Stub entry (automatically generated)
+%% GLO_QUARTIER_LATIN.0001 %%
+## Overview
 
-## Description
-[No description available - stub entry created from diary references]
+%% GLO_QUARTIER_LATIN.0002 %%
+%% 2026-12-27T12:33:36 RSR: Stub replaced (B-42); the entry was moved here from people/mentioned in October 2026. The student quarter of Paris on the left bank, around the Sorbonne and the School of Medicine. %%
+## In Marie's diary
 
-## References in Diary
-[Multiple references found - needs research]
+%% GLO_QUARTIER_LATIN.0003 %%
+- 14 November 1877: Marie sees its narrow streets full of students and instrument-makers' shops (076.0147), says she has understood «la magie [...] du Quartier latin» (076.0148), and adds that there «je me réconcilie avec Paris, on se croit loin presque en Italie» (076.0150).
+- 7 December 1877: she remembers the outing as happiness: «nous étions des étudiants... qui n'étudient pas» (076.0338).
+- 30 December 1878: her brother Paul and Antoine Gavini «cascadent» there (083.0514).
