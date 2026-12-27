@@ -80,6 +80,21 @@ The pre-paint script in `BaseLayout.astro` reads `?brand=<name>`, persists it to
 localStorage `reading-brand`, and applies `data-brand`; `?brand=default`/empty/
 unknown clears it. No attribute = the default identity, unchanged.
 
+**Depth-effect prototype (`?parallax=`):** an experiment, off by default. The
+pre-paint script in `BaseLayout.astro` reads `?parallax=1` (or `=layers` /
+`=warp` to force one method), persists it to localStorage `reading-parallax`,
+sets `data-parallax` and injects `/parallax/parallax.js`; `?parallax=off` (any
+other value) clears it. Without the flag nothing is requested and no markup
+changes. The runtime lays a stage over the page's own `<img>` for the pictures
+listed in `public/parallax/manifest.json` and moves parts of them by ≤1.2 % of
+their height with scroll; at the neutral position, under
+`prefers-reduced-motion`, in print and via the on-picture "show flat" button the
+untouched `<img>` is what shows. Assets live in `public/images/parallax/<slug>/`
+and are built by `src/scripts/parallax/` (README there has the integrity rules
+and numbers); `/parallax-lab/` (noindex, not in the sitemap) shows both methods
+side by side. `parallax/**` and `images/parallax/**` are excluded from the
+service-worker precache.
+
 ---
 
 ## Project Structure

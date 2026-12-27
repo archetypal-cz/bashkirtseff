@@ -201,6 +201,29 @@ const resolvedAlternates = (alternates ?? []).map(a => ({
         } catch (e) {}
         var b = localStorage.getItem('reading-brand');
         if (b && brands.indexOf(b) !== -1) document.documentElement.setAttribute('data-brand', b);
+        // Depth-effect prototype: ?parallax=1 (or =layers / =warp to force one
+        // method) persists to 'reading-parallax', sets data-parallax and loads
+        // /parallax/parallax.js; ?parallax=off (or any other value) clears it.
+        // Without the flag nothing is loaded and no markup changes. The
+        // parameter is removed from the address afterwards (same convention as
+        // the ?design= preview).
+        try {
+          var pq = new URLSearchParams(location.search), pv = pq.get('parallax'), pmodes = ['1', 'layers', 'warp'];
+          if (pv !== null) {
+            if (pmodes.indexOf(pv) !== -1) localStorage.setItem('reading-parallax', pv);
+            else localStorage.removeItem('reading-parallax');
+            pq.delete('parallax');
+            var pqs = pq.toString();
+            history.replaceState(history.state, '', location.pathname + (pqs ? '?' + pqs : '') + location.hash);
+          }
+          var px = localStorage.getItem('reading-parallax');
+          if (px && pmodes.indexOf(px) !== -1) {
+            document.documentElement.setAttribute('data-parallax', px);
+            var ps = document.createElement('script');
+            ps.src = '/parallax/parallax.js'; ps.defer = true;
+            document.head.appendChild(ps);
+          }
+        } catch (e) {}
         // M2: only sync document lang to the UI-language preference on pages
         // that did NOT declare a fixed content language (data-lock-lang). Diary,
         // glossary and about/marie/privacy pages lock their lang so screen

@@ -1,0 +1,9 @@
+{
+  "base": "/images/parallax/",
+  "images": {
+    "/images/marie/works/un-meeting.jpg": { "dir": "un-meeting", "mode": "warp", "amp": 0.012 },
+    "/images/marie/self-portrait.jpg": { "dir": "self-portrait", "mode": "warp", "amp": 0.012 },
+    "/images/marie/works/autoportrait-a-la-palette.jpg": { "dir": "autoportrait-a-la-palette", "mode": "warp", "amp": 0.012 },
+    "/images/parallax/photo-marie/original.jpg": { "dir": "photo-marie", "mode": "layers", "amp": 0.012 }
+  }
+}

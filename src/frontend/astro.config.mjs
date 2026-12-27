@@ -214,6 +214,7 @@ export default defineConfig({
         // entry's edition text is finished (diarySeoLinks), so only its finished
         // entries are sitemap URLs.
         if (path === '/fr' || path.startsWith('/fr/')) return FR_EDITION_COMPLETE.has(path.slice(4));
+        if (path === '/parallax-lab') return false; // prototype page, noindex
         const glossaryId = path.match(/\/glossary\/([^/]+)$/)?.[1];
         if (glossaryId && RETIRED_GLOSSARY.has(glossaryId)) return false;
         const excluded = ['', '/about', '/marie', '/privacy', '/offline', '/404', '/admin'];
@@ -271,7 +272,8 @@ export default defineConfig({
         // installing visitor would download); the browser fetches manifest
         // icons itself when it needs them. includeManifestIcons: false below
         // stops vite-pwa from adding them back.
-        globIgnores: ['**/node_modules/**/*', 'icons/icon-512.png', 'icons/icon-maskable-512.png'],
+        // parallax/: opt-in prototype (?parallax=1) — must cost nothing when off.
+        globIgnores: ['**/node_modules/**/*', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'parallax/**', 'images/parallax/**'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
