@@ -32,7 +32,7 @@ import {
 } from '@bashkirtseff/shared';
 
 import { THEME_SUBCATEGORIES } from './glossary-categories';
-import { compareGlossaryNames, groupByIndexLetter, sortByGlossaryName } from './glossary-index';
+import { compareGlossaryNames, glossaryLetterSlug, groupByIndexLetter, sortByGlossaryName } from './glossary-index';
 import { buildGlossaryRedirectMap, readRetirementInfo, type GlossaryRetirementInfo } from './glossary-retirement';
 export { buildGlossaryRedirectMap, readRetirementInfo, type GlossaryRetirementInfo };
 import { escapeHtml, renderOriginalHtml } from './original-html';
@@ -2971,6 +2971,15 @@ function parseGlossaryParagraph(id: string, content: string, language: string = 
  */
 export function getGlossaryByLetter(language: string = 'original'): Map<string, GlossaryEntry[]> {
   return groupByIndexLetter(getMergedGlossaryEntries(language));
+}
+
+/** getStaticPaths() of the letter pages: one page per index letter and language. */
+export function getGlossaryLetterPaths() {
+  return DIARY_LANGUAGES.flatMap(lang =>
+    [...getGlossaryByLetter(lang.contentPath)].map(([letter, entries]) => ({
+      params: { lang: lang.urlPath, letter: glossaryLetterSlug(letter) },
+      props: { lang, letter, entries },
+    })));
 }
 
 /**

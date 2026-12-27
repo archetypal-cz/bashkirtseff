@@ -443,6 +443,10 @@ test-rebuild-carnet:
 round-trip-test *ARGS:
     npx tsx src/scripts/round-trip-test.ts {{ARGS}}
 
+# Run the frontend unit tests (vitest). One file: just test-frontend glossary-index-data
+test-frontend *ARGS:
+    cd src/frontend && npx vitest run {{ARGS}}
+
 # Run the @bashkirtseff/shared unit tests (parser, renderer, sync)
 test-shared:
     npx tsx --test 'src/shared/src/**/*.test.ts'
@@ -763,8 +767,10 @@ verify-carnet-all lang=default_lang *FLAGS:
 # Repo-wide broken glossary-link scan across ALL six trees (_original, cz, en, uk, fr, es).
 # Applies correct path-depth per tree, prints per-tree counts + broken targets, and
 # EXITS NON-ZERO if any link is broken (CI-usable). Use this, NOT `just sync`, for link health.
+# Then checks that every glossary name files under a real A–Z index letter (also a hard failure).
 check-links-repo *FLAGS:
     uv run src/scripts/check_links_repo.py {{FLAGS}}
+    npx --yes tsx src/scripts/check-glossary-index.ts
 
 # Suggest existing glossary entries that might be the same entity as a missing/broken
 # target (REMAP candidate suggester). Matches filename + aliases:/name: + fuzzy/substring.

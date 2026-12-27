@@ -1,25 +1,14 @@
 ---
 import ReadingLayout from '../../../layouts/ReadingLayout.astro';
-import { getGlossaryByLetter } from '../../../lib/content';
+import { getGlossaryByLetter, getGlossaryLetterPaths } from '../../../lib/content';
 import { glossaryLetterSlug } from '../../../lib/glossary-index';
-import { DIARY_LANGUAGES, type DiaryLanguageConfig } from '../../../lib/diary-lang-config';
+import type { DiaryLanguageConfig } from '../../../lib/diary-lang-config';
 import { createT } from '../../../i18n/astro';
 import type { GlossaryEntry } from '../../../lib/content';
 import { withTrailingSlash } from '../../../lib/url';
 
 export function getStaticPaths() {
-  const paths: { params: { lang: string; letter: string }; props: { lang: DiaryLanguageConfig; letter: string; entries: GlossaryEntry[] } }[] = [];
-
-  for (const lang of DIARY_LANGUAGES) {
-    for (const [letter, entries] of getGlossaryByLetter(lang.contentPath)) {
-      paths.push({
-        params: { lang: lang.urlPath, letter: glossaryLetterSlug(letter) },
-        props: { lang, letter, entries },
-      });
-    }
-  }
-
-  return paths;
+  return getGlossaryLetterPaths();
 }
 
 interface Props {
