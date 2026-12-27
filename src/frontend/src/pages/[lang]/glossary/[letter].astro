@@ -1,6 +1,7 @@
 ---
 import ReadingLayout from '../../../layouts/ReadingLayout.astro';
-import { getMergedGlossaryEntries } from '../../../lib/content';
+import { getGlossaryByLetter } from '../../../lib/content';
+import { glossaryLetterSlug } from '../../../lib/glossary-index';
 import { DIARY_LANGUAGES, type DiaryLanguageConfig } from '../../../lib/diary-lang-config';
 import { createT } from '../../../i18n/astro';
 import type { GlossaryEntry } from '../../../lib/content';
@@ -10,22 +11,10 @@ export function getStaticPaths() {
   const paths: { params: { lang: string; letter: string }; props: { lang: DiaryLanguageConfig; letter: string; entries: GlossaryEntry[] } }[] = [];
 
   for (const lang of DIARY_LANGUAGES) {
-    const allEntries = getMergedGlossaryEntries(lang.contentPath);
-
-    // Group by letter
-    const byLetter = new Map<string, GlossaryEntry[]>();
-    for (const entry of allEntries) {
-      const letter = entry.name.charAt(0).toUpperCase();
-      if (!byLetter.has(letter)) {
-        byLetter.set(letter, []);
-      }
-      byLetter.get(letter)!.push(entry);
-    }
-
-    for (const [letter, entries] of byLetter) {
+    for (const [letter, entries] of getGlossaryByLetter(lang.contentPath)) {
       paths.push({
-        params: { lang: lang.urlPath, letter: letter.toLowerCase() },
-        props: { lang, letter: letter.toUpperCase(), entries },
+        params: { lang: lang.urlPath, letter: glossaryLetterSlug(letter) },
+        props: { lang, letter, entries },
       });
     }
   }
@@ -44,12 +33,7 @@ const t = createT(lang.uiLocale);
 const basePath = `/${lang.urlPath}/glossary`;
 
 // Get all letters for navigation
-const allEntries = getMergedGlossaryEntries(lang.contentPath);
-const allLettersSet = new Set<string>();
-for (const entry of allEntries) {
-  allLettersSet.add(entry.name.charAt(0).toUpperCase());
-}
-const allLetters = Array.from(allLettersSet).sort();
+const allLetters = [...getGlossaryByLetter(lang.contentPath).keys()];
 
 const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
 
@@ -84,7 +68,7 @@ function entryCountLabel(count: number): string {
     <nav class="mb-8 flex flex-wrap gap-2" aria-label={t('a11y.alphabetNav')}>
       {allLetters.map(l => (
         <a
-          href={withTrailingSlash(`${basePath}/${l.toLowerCase()}`)}
+          href={withTrailingSlash(`${basePath}/${glossaryLetterSlug(l)}`)}
           class:list={[
             "w-8 h-8 flex items-center justify-center rounded text-sm font-medium transition-colors",
             l === letter

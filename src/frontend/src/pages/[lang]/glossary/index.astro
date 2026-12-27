@@ -1,10 +1,11 @@
 ---
 import ReadingLayout from '../../../layouts/ReadingLayout.astro';
-import { getMergedGlossaryEntries, getGlossaryByCategory, buildGlossaryUsageCounts, getMarieWorks } from '../../../lib/content';
+import { getMergedGlossaryEntries, getGlossaryByCategory, getGlossaryByLetter, buildGlossaryUsageCounts, getMarieWorks } from '../../../lib/content';
 import GlossarySearch from '../../../components/glossary/GlossarySearch.vue';
 import GlossaryCategoryBrowser from '../../../components/glossary/GlossaryCategoryBrowser.vue';
 import { DIARY_LANGUAGES, glossaryUrl, type DiaryLanguageConfig } from '../../../lib/diary-lang-config';
 import { createT } from '../../../i18n/astro';
+import { glossaryLetterSlug } from '../../../lib/glossary-index';
 import { thumbnailSrc } from '../../../lib/thumbnail';
 import { withTrailingSlash } from '../../../lib/url';
 
@@ -26,16 +27,6 @@ const basePath = `/${lang.urlPath}/glossary`;
 // Merged entries: translated overrides original where available
 const allEntriesRaw = getMergedGlossaryEntries(lang.contentPath);
 
-// Group by letter
-const glossaryByLetter = new Map<string, typeof allEntriesRaw>();
-for (const entry of allEntriesRaw) {
-  const letter = entry.name.charAt(0).toUpperCase();
-  if (!glossaryByLetter.has(letter)) {
-    glossaryByLetter.set(letter, []);
-  }
-  glossaryByLetter.get(letter)!.push(entry);
-}
-const letters = Array.from(glossaryByLetter.keys()).sort();
 const totalEntries = allEntriesRaw.length;
 
 // Usage counts (computed first, shared with category tree and search)
@@ -66,9 +57,9 @@ const allEntries = allEntriesRaw.map(entry => ({
 }));
 
 // Letter counts
-const letterCounts = letters.map(letter => ({
+const letterCounts = [...getGlossaryByLetter(lang.contentPath)].map(([letter, entries]) => ({
   letter,
-  count: glossaryByLetter.get(letter)?.length || 0
+  count: entries.length,
 }));
 
 const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
@@ -136,7 +127,7 @@ const worksPreview = getMarieWorks(lang.contentPath)
     <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
       {letterCounts.map(({ letter, count }) => (
         <a
-          href={withTrailingSlash(`${basePath}/${letter.toLowerCase()}`)}
+          href={withTrailingSlash(`${basePath}/${glossaryLetterSlug(letter)}`)}
           class="group block p-2 bg-parchment rounded-lg border border-ink/10 hover:border-accent hover:shadow transition-all text-center"
         >
           <span class="text-xl font-normal text-ink group-hover:text-accent transition-colors" style="font-family: var(--font-serif);">

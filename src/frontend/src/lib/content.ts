@@ -32,6 +32,7 @@ import {
 } from '@bashkirtseff/shared';
 
 import { THEME_SUBCATEGORIES } from './glossary-categories';
+import { compareGlossaryNames, groupByIndexLetter, sortByGlossaryName } from './glossary-index';
 import { buildGlossaryRedirectMap, readRetirementInfo, type GlossaryRetirementInfo } from './glossary-retirement';
 export { buildGlossaryRedirectMap, readRetirementInfo, type GlossaryRetirementInfo };
 import { escapeHtml, renderOriginalHtml } from './original-html';
@@ -2439,10 +2440,11 @@ function computeGlossaryEntries(language: string = 'original'): GlossaryEntry[] 
   const glossaryPath = getGlossaryPath(language);
   const files = findGlossaryFiles(glossaryPath);
 
-  return files
-    .map(file => getGlossaryEntryFromPath(file.path, file.category, language))
-    .filter((e): e is GlossaryEntry => e !== null)
-    .sort((a, b) => a.name.localeCompare(b.name));
+  return sortByGlossaryName(
+    files
+      .map(file => getGlossaryEntryFromPath(file.path, file.category, language))
+      .filter((e): e is GlossaryEntry => e !== null),
+  );
 }
 
 /**
@@ -2522,7 +2524,7 @@ export function getMergedGlossaryEntries(language: string, options: { includeRet
     merged.set(entry.id, entry);
   }
 
-  return [...merged.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return sortByGlossaryName([...merged.values()]);
 }
 
 /**
@@ -2782,7 +2784,7 @@ export function getMarieWorks(language: string = 'original'): GlossaryEntry[] {
       const shown = getGlossaryEntryWithFallback(original.id, language) ?? original;
       return { ...shown, work: original.work };
     })
-    .sort((a, b) => firstYear(a) - firstYear(b) || a.name.localeCompare(b.name));
+    .sort((a, b) => firstYear(a) - firstYear(b) || compareGlossaryNames(a.name, b.name));
 }
 
 /**
@@ -2963,21 +2965,12 @@ function parseGlossaryParagraph(id: string, content: string, language: string = 
 }
 
 /**
- * Get glossary entries grouped by first letter
+ * Entries of a language's glossary (merged with the original) grouped by index
+ * letter, letters in order. The glossary index, the letter pages and their
+ * routes all read this, so links, counts and pages cannot disagree.
  */
 export function getGlossaryByLetter(language: string = 'original'): Map<string, GlossaryEntry[]> {
-  const entries = getGlossaryEntries(language);
-  const grouped = new Map<string, GlossaryEntry[]>();
-
-  for (const entry of entries) {
-    const letter = entry.name.charAt(0).toUpperCase();
-    if (!grouped.has(letter)) {
-      grouped.set(letter, []);
-    }
-    grouped.get(letter)!.push(entry);
-  }
-
-  return grouped;
+  return groupByIndexLetter(getMergedGlossaryEntries(language));
 }
 
 /**
@@ -3071,7 +3064,7 @@ export function getGlossaryByCategory(language: string = 'original', usageCounts
 
     for (const [subCat, subEntries] of subMap) {
       // Sort entries within subcategory by usage count desc, then name
-      subEntries.sort((a, b) => b.usageCount - a.usageCount || a.name.localeCompare(b.name));
+      subEntries.sort((a, b) => b.usageCount - a.usageCount || compareGlossaryNames(a.name, b.name));
       totalCount += subEntries.length;
       subCategories.push({
         topCategory: topCat,
@@ -3092,7 +3085,7 @@ export function getGlossaryByCategory(language: string = 'original', usageCounts
     const subCategories: GlossaryCategoryGroup[] = [];
     let totalCount = 0;
     for (const [subCat, subEntries] of subMap) {
-      subEntries.sort((a, b) => b.usageCount - a.usageCount || a.name.localeCompare(b.name));
+      subEntries.sort((a, b) => b.usageCount - a.usageCount || compareGlossaryNames(a.name, b.name));
       totalCount += subEntries.length;
       subCategories.push({
         topCategory: topCat,
