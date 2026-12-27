@@ -1,0 +1,517 @@
+{
+ "entry": "106/1884-10-01",
+ "items": [
+  {
+   "id": "106.0123",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "'přesto' - she left in time because of the scene, not despite it"
+      },
+      {
+       "type": "omission",
+       "note": "'Mais' in 'Mais que vous dire'"
+      },
+      {
+       "type": "unnatural",
+       "note": "'odjezdem v úterý by přijela'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A keeps the bare 'A ona odjela' and the force of 'tellement que'; B's 'A tak' adds a slight causal link; C adds 'přesto', which reverses the logic, and drops 'Mais'."
+  },
+  {
+   "id": "106.0124",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'rozumování' for 'raisonnements' (arguments)"
+      },
+      {
+       "type": "unnatural",
+       "note": "'Po všech… po celá léta'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'rozumování' for 'raisonnements' (arguments)"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Raisonnements' are the arguments she used to persuade them, as in A; 'rozumování' in B and C suggests idle philosophising."
+  },
+  {
+   "id": "106.0125",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "the final 'ne' before the torn pages"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C preserve the negation at which the torn page breaks off ('elles ne'); B loses it."
+  },
+  {
+   "id": "106.0128",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "'ohleduplnost' for 'pudeur'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Stud' keeps the strength and bodily sense of 'pudeur'; B's 'ohleduplnost' reduces it to mere considerateness."
+  },
+  {
+   "id": "106.0130",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "missing comma in 'historek a protože je hloupá'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "joins the sentence Marie left broken after 'pas encore'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps Marie's broken sentence with correct punctuation; C is the most fluent but mends the break; A keeps the break yet lacks a comma and is chopped by dashes."
+  },
+  {
+   "id": "106.0131",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'A nic nemoci' - reads as the noun 'illnesses'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'A nic nemoci' - reads as the noun 'illnesses'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'Jaká muka. A nic nezmoci' is strong and clear; 'nic nemoci' in B and C stumbles because it reads as the noun 'nemoci' (illnesses)."
+  },
+  {
+   "id": "106.0132",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Hůř' and 'hůře' differ only by a shade of formality."
+  },
+  {
+   "id": "106.0136",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'Ale to Dina mu projela prsty vlasy' - calque of the French cleft"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "the jealous emphasis of 'c'est Dina qui' is weakened"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A puts Dina in the final focus position, the Czech equivalent of 'c'est Dina qui'; B imitates the French cleft and C loses much of the emphasis."
+  },
+  {
+   "id": "106.0137",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 3,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'Když člověk dojde tak daleko' is close to 'quand on en est là' and simple; B's 'Kdo se ocitne v takovém stavu' is stiffer and more clinical."
+  },
+  {
+   "id": "106.0138",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'Mac-Nezdaří' - a finite verb stuck on the name, laboured as a spoken pun"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Wordplay: A and B use 'Man-ko', which echoes both the sound of 'Man-quée' and the Czech 'manko' (deficit), a natural pun; C's 'Mac-Nezdaří' carries the meaning but is laboured and not a word one would say. The fixed footnote quotes C's form and would need adjusting for A/B; the capital in A is negligible."
+  },
+  {
+   "id": "106.0139",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'je to jeho stín' - unclear calque of 'c'est son ombre'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 'je jen svým stínem' gives the intended sense in Czech; A's 'je to jeho stín' reads as if someone else were his shadow."
+  },
+  {
+   "id": "106.0142",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The only difference is 'Je mi také' against 'Mně je také'; both are possible readings of 'Il m'est indifférent aussi'."
+  },
+  {
+   "id": "106.0144",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'porozuměla do hloubi' - 'do hloubi' needs a genitive complement"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Porozumět do hloubky' is the idiom; 'do hloubi' needs a complement."
+  },
+  {
+   "id": "106.0145",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "'nad ním plakat' for 'le pleurer' (mourn)"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Le pleurer' is to mourn him, exactly 'oplakávat', which also pairs neatly with 'milovat'; A's 'nad ním plakat' is weaker."
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "entry": "106/1884-10-01",
+ "items": [
+  {
+   "id": "106.0123",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "'A tak odjela' – 'tak' adds a causal link to the bare 'Et elle est partie'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "'A ona přesto odjela' – 'přesto' is not in the French and reverses the logic (the tears are why she left on Monday)"
+      },
+      {
+       "type": "unnatural",
+       "note": "'odjezdem v úterý by přijela', 'do pláče tak, že jsem křičela'"
+      },
+      {
+       "type": "omission",
+       "note": "'Co vám mám říci?' drops 'Mais'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A is exact and natural; B adds an interpretive 'tak'; C adds a misleading 'přesto', drops 'Mais' and has two clumsy constructions."
+  },
+  {
+   "id": "106.0124",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'argumentech' is clearer, 'rozumování' more period-flavoured, C repeats 'všem' as the French repeats 'tous'; all taste."
+  },
+  {
+   "id": "106.0125",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "'pak –' drops the broken-off negation 'elles ne'; Marie's torn sentence is cut at a different point"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C keep the fragment breaking off on the negation ('ne-'); B loses it."
+  },
+  {
+   "id": "106.0128",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'stud vůči mému srdci' – stiff preposition and odd collocation"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "'ohleduplnost' (consideration) loses the modesty/shame of 'pudeur', which matters for 'mon corps'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A keeps 'pudeur' as 'stud' at the cost of an awkward 'vůči'; B reads naturally but flattens 'pudeur' to considerateness. The losses balance."
+  },
+  {
+   "id": "106.0130",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "'říká, že se bojí' drops 'c'est parce que' (that the lying is because she is afraid)"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "'říká, že se bojí' drops 'c'est parce que'"
+      },
+      {
+       "type": "convention",
+       "note": "merges Marie's broken sentence ('…non, pas encore. Elle invente…') into one smooth period"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps the causal 'je to ze strachu' and Marie's anacoluthon; A keeps the break but drops the causal link; C drops it and also smooths the broken syntax."
+  },
+  {
+   "id": "106.0131",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "'Enfin' dropped"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "'Enfin' dropped"
+      },
+      {
+       "type": "unnatural",
+       "note": "'A nic nemoci' – unidiomatic infinitive"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "'Enfin' dropped"
+      },
+      {
+       "type": "unnatural",
+       "note": "'A nic nemoci' – unidiomatic infinitive"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "All drop 'Enfin'; A's 'Jaká muka. A nic nezmoci' is idiomatic literary Czech, 'Jaké mučení. A nic nemoci' is not."
+  },
+  {
+   "id": "106.0132",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'hůř' and 'hůře' are both standard; 'hůře' sits a shade closer to the house written register, not enough to rank."
+  },
+  {
+   "id": "106.0136",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'Ale to Dina mu projela prsty vlasy' – awkward cleft and clitic placement"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "'Ale Dina mu přejela prsty po vlasech' loses the emphasis of 'c'est Dina qui' (new information falls on 'vlasech')"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A renders the cleft 'c'est Dina qui' by end-focus ('…přejela Dina'), the Czech way; B keeps the emphasis clumsily, C reads well but loses it."
+  },
+  {
+   "id": "106.0137",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Když člověk dojde tak daleko' vs 'Kdo se ocitne v takovém stavu' – both natural; A is marginally closer to 'en est là', not enough to rank."
+  },
+  {
+   "id": "106.0138",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "the fixed footnote says the Czech form is 'Mac-Nezdaří'; text and footnote disagree"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "the fixed footnote says the Czech form is 'Mac-Nezdaří'; text and footnote disagree"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 2,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "lost-wordplay",
+       "note": "'lady Mac-Nezdaří' is a gloss, not a joke: a finite verb as a surname, no sound play on Mac-Kay"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "'Man-ko' is a real Czech word (manko = shortfall) that keeps both the sound of Marie's 'Man-quée' and the sense of lacking, so the pun works as a pun; 'Mac-Nezdaří' explains instead of punning. A/B differ only in the capital L; both would need the footnote's last sentence aligned."
+  },
+  {
+   "id": "106.0139",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "'je jen svým stínem' adds 'jen'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A is literal ('je to jeho stín'), B idiomatic with a small added 'jen'; 'Prostě'/'Zkrátka' is taste."
+  },
+  {
+   "id": "106.0142",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Je mi také' vs 'Mně je také' – B's fronted pronoun marks the reciprocity slightly better, but it is a nuance of taste."
+  },
+  {
+   "id": "106.0144",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'do hloubi' vs 'do hloubky' – taste."
+  },
+  {
+   "id": "106.0145",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'nad ním plakat' vs 'oplakávat' – both render 'le pleurer'; B keeps the transitive parallel, A the tears; taste."
+  }
+ ]
+}

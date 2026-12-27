@@ -1,0 +1,1163 @@
+{
+ "entry": "105/1884-07-15",
+ "items": [
+  {
+   "id": "105.0184",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'zbytnělá' of a head - clinical, wrong collocation"
+      },
+      {
+       "type": "addition",
+       "note": "'příliš'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C have the right 'odulá' for 'empâtée'; B's 'příliš zbytnělá' sounds medical and adds 'příliš'. The gender switch 'na svou... na své...' is kept by all."
+  },
+  {
+   "id": "105.0185",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "'zvláštní stránkou, která chtěla několik dopisů' - relative clause attaches to 'stránka'"
+      },
+      {
+       "type": "unnatural",
+       "note": "'zůstat logický' of a person"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'zůstat logický' of a person"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B is clear and idiomatic ('kterou přitahuje… a která chtěla', 'zůstat důsledný'); A lets the relative clause attach to 'stránkou', and A and C calque 'logique'."
+  },
+  {
+   "id": "105.0187",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'jakýmsi nevím čím hořkým a posměšným' - calque, doubled indefinite"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'jakýmsi nevím čím hořkým a posměšným' - calque, doubled indefinite"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B renders 'je ne sais quoi d'amer et de narquois' as real Czech, whereas A and C have the pleonastic calque 'jakýmsi nevím čím'."
+  },
+  {
+   "id": "105.0188",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "lost-wordplay",
+       "note": "'už to nejde' drops the image of holding / standing up"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "'Neobstojí' (A, C) conveys that the idea does not hold up and keeps a hint of the possible play on wrestlers holding their ground; B's 'už to nejde' is natural but flat and loses it."
+  },
+  {
+   "id": "105.0189",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "'ce' in 'ce public assis' - the deictic scorn is lost"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B and C read smoothly and keep the dismissive 'ce public assis' ('to sedící publikum'); A drops the demonstrative and has the clipped 'publikum jen z kurtizán'."
+  },
+  {
+   "id": "105.0190",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'dobré lidi' for 'les bonnes gens' (simple folk)"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Les bonnes gens' means simple, ordinary folk, as A has it; B's 'dobré lidi' is a literal calque that makes it a moral judgement."
+  },
+  {
+   "id": "105.0191",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'pohnuté' for 'mouvementées' (full of movement)"
+      },
+      {
+       "type": "unnatural",
+       "note": "'ba aniž si to uvědomuje'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'pohnuté' for 'mouvementées' (full of movement)"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C alone gets 'situations très mouvementées' right ('plné pohybu'), on which the argument turns; 'pohnuté' in A and B means moving or eventful."
+  },
+  {
+   "id": "105.0193",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'přeslici' (distaff) for 'rouet' (spinning wheel, kolovrat)"
+      },
+      {
+       "type": "omission",
+       "note": "'quelconque'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B is tight and precise ('okamžik po velkém pohybu', 'převrhla kolovrat'); C is correct but wordier; A turns the spinning wheel into a distaff."
+  },
+  {
+   "id": "105.0195",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'sledovat tuto scénu jako skutečnou věc' - calque; 'lze… lze'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 'hledět jako na skutečnost, a ne jako na obraz' is the most natural; A's 'sledovat… jako skutečnou věc' calques 'une chose véritable' and repeats 'lze'."
+  },
+  {
+   "id": "105.0196",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'provést rozbouřené plátno' - calque of 'exécuter une toile'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Namalovat plátno' is Czech, C's 'provést rozbouřené plátno' is a calque of 'exécuter'; 'tam' versus 'v tom' is taste."
+  },
+  {
+   "id": "105.0197",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "modernism",
+       "note": "'nejvíce rozpohybovanými'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 2,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'nejpohnutějšími' - emotionally moved, not full of movement"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A says 'les plus mouvementés' in natural Czech; B is correct but has the modern, clumsy 'rozpohybovanými'; C's 'nejpohnutějšími' means most moving emotionally."
+  },
+  {
+   "id": "105.0198",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Násilnými výjevy' and 'výjevy násilí' are equivalent expansions of 'violences'."
+  },
+  {
+   "id": "105.0200",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "'promluví' loses the imminence of 'il va parler'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Il va parler' is imminence: 'už už promluví' catches it vividly, 'každou chvíli' does so with a possible reading of 'every now and then', and B's bare future loses it."
+  },
+  {
+   "id": "105.0201",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "'leží…, tvář zakrytou kloboukem' - unattached accusative"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 's tváří zakrytou kloboukem' is correct and fluent; A leaves an accusative hanging without a governing word."
+  },
+  {
+   "id": "105.0202",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "plural 'úplné požitky'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "'potěšení' for 'jouissances'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'poskytnout úplný požitek' is idiomatic and exact for aesthetic 'jouissance'; B's plural 'úplné požitky' is literal and odd, C's 'potěšení' is weaker."
+  },
+  {
+   "id": "105.0203",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "register",
+       "note": "'snáz' - written register wants 'snáze'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C keep the written 'snáze'; B's 'snáz' is the colloquial short form and 'Ah, bída' is the less Czech interjection. The rest is taste."
+  },
+  {
+   "id": "105.0204",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Wordplay: A keeps the literal cow-to-bull switch with its comic change of sex, though 'kráva' for a man is less usual; B's ox-to-bull is an idiomatic Czech insult with its own virility joke, but changes the animal's sex and the nuance to stupidity. Both keep the self-correction; gains and losses balance."
+  },
+  {
+   "id": "105.0205",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'Protože opravdu…' - literal causal opening for 'C'est que'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A is the most alive ('Vždyť opravdu…', 'nesvůj a znechucený'); B moves 'opravdu' to a weaker place and C opens with a heavy literal 'Protože'."
+  },
+  {
+   "id": "105.0206",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "final '?' of the French changed to '!'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "final '?' of the French changed to '!'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'jen přebíráte' runs naturally after the apostrophe; B breaks it with a dash and the stiffer 'pouze'. Both replace Marie's question mark with an exclamation mark."
+  },
+  {
+   "id": "105.0207",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "'Válku a mír' corrects Marie's reversed title 'la Paix et la guerre'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C keep Marie's reversed title 'Mír a válka'; B silently corrects it, which the house rules forbid."
+  },
+  {
+   "id": "105.0208",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'pozoruhodně správných… článků' for 'justes' (apt)"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A is the most natural ('Tuto studii napsal', 'výstižných'); C keeps the calqued 'studie je od'; B adds 'správných', which is flat for 'justes' of articles."
+  },
+  {
+   "id": "105.0209",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 2,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "'pohlavním pudu' for the coarse 'rut'"
+      },
+      {
+       "type": "modernism",
+       "note": "'o sexu'"
+      },
+      {
+       "type": "unnatural",
+       "note": "'bez láskyplného rozvíjení... spojení pohlaví'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B and C keep the coarse 'rut' as 'říje' and a verbal 's láskou rozepisoval'; A softens it to 'pohlavní pud', uses the modern 'sex' and collapses into nominal style. B slightly weakens 'très grande', C's 'převeliký' slightly overdoes it."
+  },
+  {
+   "id": "105.0211",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'rozložení Latinové' - calque of 'décomposés'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 'v rozkladu' and C's 'prohnilí' both work as invective, one closer and one punchier; A's 'rozložení Latinové' is a calque that hardly reads as decayed."
+  },
+  {
+   "id": "105.0212",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'přivedly k rozumu' for 'me rendraient sage' (chaste, virtuous)"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'znepokojovat' for 'préoccuper' (occupy the mind)"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C renders both 'préoccuper' and the false friend 'sage' (chaste) correctly; B has 'sage' but turns 'préoccuper' into worry; A misses the sense of chastity with 'přivedly k rozumu'."
+  },
+  {
+   "id": "105.0214",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'ale ne všichni' - 'aussi' here means therefore"
+      },
+      {
+       "type": "mistranslation",
+       "note": "'o mně' for 'en'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B and C understand 'aussi' as 'therefore' and 'en' as the matter; A gets both wrong. C is better at 'puis c'est tout', B is tidier elsewhere."
+  },
+  {
+   "id": "105.0215",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'úspěchu dosaženého těmi bezejmennými… hrdiny' - bookish passive participle"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The active relative clause in A and C is livelier than B's passive 'dosaženého těmi… hrdiny'."
+  },
+  {
+   "id": "105.0216",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "'kdybych kdy měla… není to' - broken conditional sequence"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A carries the conditional through ('kdybych… nebylo by to'); B breaks the sequence with 'kdybych… není to'."
+  },
+  {
+   "id": "105.0217",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'Kdybych neměla malbu'; 'moje práce pohlcuje mé schopnosti'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A is the most natural and rapid ('malování', 'vše ostatní'); B piles up possessives and its 'malbu' is an odd thing to have, C's 'to ostatní' is clumsy."
+  },
+  {
+   "id": "105.0218",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "'přiložit na misku vah' without an object"
+      },
+      {
+       "type": "grammar",
+       "note": "missing comma before 'jako jsem já'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B finds the Czech for both images ('rozmnožila zástup', 'zavážit na misce vah'); C's is acceptable; A's 'přiložit na misku vah' lacks an object."
+  }
+ ]
+}
