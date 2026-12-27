@@ -80,23 +80,54 @@ The pre-paint script in `BaseLayout.astro` reads `?brand=<name>`, persists it to
 localStorage `reading-brand`, and applies `data-brand`; `?brand=default`/empty/
 unknown clears it. No attribute = the default identity, unchanged.
 
-**Design previews (`?design=`):** `src/styles/design-next.css` holds an opt-in
-refinement of the current look (same palette and faces: paragraph tools in the
-margin / finger-sized on touch, a "FR" flip label instead of the fleur-de-lis,
-tighter entry arrival, a primary "next entry" action, glossary overflow fixes,
-a wider works gallery, …). Every rule is scoped to `html[data-design="next"]`,
-so with no attribute the site is unchanged. The pre-paint script in
-`BaseLayout.astro` reads `?design=next`, persists it to localStorage
-`reading-design`, sets `data-design`, and removes the parameter from the
-address; `?design=default` shows the current design but keeps the small
-comparison bar (`#design-bar`, bottom left: current / next / ×);
-`?design=off` (or any unknown value) leaves preview mode. Classes prefixed
-`dz-` in page markup are hooks for that stylesheet only and carry no default
-style. To add a variant: add its name to the `designs` whitelist in
-`BaseLayout.astro`, a button in `#design-bar`, and rules under
-`html[data-design="<name>"]`.
+## Design previews (`?design=<name>`)
 
----
+A design experiment can run on the live site without changing what readers
+see: it is switched on per browser with a URL parameter, so the owner can
+compare it with the normal design on real pages, phone and installed PWA
+included. The first one, `next` (December 2026), was approved and folded into
+the normal stylesheets; the mechanism stays, dormant.
+
+**How it works**
+
+- `src/lib/design-variants.ts` lists the variants (`DESIGN_VARIANTS`; empty
+  when no experiment runs).
+- The pre-paint script in `layouts/BaseLayout.astro` reads `?design=<name>`:
+  a listed name is stored in `localStorage['reading-design']` and set as
+  `<html data-design="<name>">` before first paint; `?design=default` shows
+  the normal design but keeps the comparison bar; `?design=off` (or any unknown
+  name) leaves preview mode. The parameter is then removed from the address
+  (reloads, shares and the offline cache use the clean URL), and the root
+  redirect in `pages/index.astro` forwards it. A stored name that is no longer
+  listed — a retired experiment — is cleared: no attribute, no bar.
+- `components/layout/DesignPreviewBar.astro` is the small "current / <name> / ×"
+  bar. It is rendered only while `DESIGN_VARIANTS` is non-empty and shown only
+  in preview mode (`<html data-design-bar>`); its CSS is inline in the
+  component, so nothing ships when the list is empty.
+
+**Adding a variant**
+
+1. Add the name to `DESIGN_VARIANTS`.
+2. Write its rules in `src/styles/design-<name>.css`, **every selector
+   starting with `html[data-design="<name>"]`** (that also outranks
+   component-scoped styles; keep the file unlayered so it outranks Tailwind
+   utilities), and import it in `BaseLayout.astro` after `global.css`. Without
+   the attribute the site must stay pixel-identical — check with screenshots
+   of the default site before and after.
+3. If a rule needs a hook the markup lacks, add a class that carries no style
+   of its own. If markup must differ, render both and hide one per design
+   (the paragraph flip label was done this way).
+4. Check phone, tablet and desktop, light/sepia/dark, and the `?brand=`
+   palettes; a variant must not introduce horizontal overflow.
+
+**Adopting or dropping a variant**
+
+Dropping: delete the stylesheet and its import, remove the name from the
+list. Adopting: move the rules into the stylesheets and components that own
+the selectors (merge them into the rules they override — do not keep a file
+of overrides), delete the hooks or give them real names, then remove the
+variant as above. The new default must render exactly as the variant did:
+compare a full screenshot matrix of the variant with one of the new default.
 
 ## Project Structure
 

@@ -32,14 +32,14 @@ const contentPath = findDiaryLang(langContentPath) ? langContentPath : 'original
   title={t('about.pageTitle')}
   description="Learn about the Marie Bashkirtseff diary project - making the complete, unabridged diary accessible in multiple languages with historical research and AI-assisted translations."
 >
-  <article class="max-w-3xl mx-auto">
-    <header class="mb-8 pb-6 border-b border-ink/10">
-      <h1 class="text-3xl md:text-4xl font-normal text-ink mb-4" style="font-family: var(--font-display);">
+  <article class="article-column mx-auto">
+    <header class="mb-6 pb-4 border-b border-ink/10">
+      <h1 class="text-3xl md:text-4xl font-normal text-ink mb-0 text-balance" style="font-family: var(--font-display);">
         {t('about.title')}
       </h1>
     </header>
 
-    <div class="prose-diary space-y-6 text-ink-light">
+    <div class="prose-diary prose-links space-y-6 text-ink-light">
 
       <p class="text-lg leading-relaxed" set:html={t('about.projectIntro')} />
 

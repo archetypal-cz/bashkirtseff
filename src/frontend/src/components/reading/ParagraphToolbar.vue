@@ -61,6 +61,9 @@ const flipLabel = computed(() => isFlipped.value
   ? t('paragraph.showTranslation', { lang: translationLanguageLabel.value })
   : t('paragraph.showOriginal', { langs: originalLanguagesLabel.value })
 );
+// The flip button shows a language code ("FR"); its accessible name must
+// contain that visible label (WCAG 2.5.3 Label in Name), so the code leads.
+const flipAccessibleName = computed(() => `${flipTargetCode.value} – ${flipLabel.value}`);
 // ─── Menu (bottom sheet) state ────────────────────────────────────────
 
 const categoryIcons: Record<string, string> = {
@@ -228,9 +231,9 @@ function handleSignInToReport() {
 // Computed: has any glossary tags
 const hasGlossaryTags = computed(() => props.glossaryTags && props.glossaryTags.length > 0);
 const hasOriginal = computed(() => !!props.originalHtml);
-// ?design=next shows the flip control as the code of the language a tap leads
-// to (the original's language, usually FR; the edition's own code to come back) instead of the
-// fleur-de-lis; hidden in the default design (see .toolbar__flip-label).
+// The flip control shows the code of the language a tap leads to: the
+// original's language (usually FR), or the edition's own code to come back.
+// The French edition's original is also French, hence "ORIG".
 const flipTargetCode = computed(() => {
   if (isFlipped.value) return (props.translationLang || props.language || '').toUpperCase();
   const code = originalLangAttr.value.slice(0, 2).toUpperCase();
@@ -240,7 +243,7 @@ const flipTargetCode = computed(() => {
 
 <template>
   <div class="paragraph-toolbar-container">
-    <!-- Minimal toolbar: just fleur-de-lis + three dots -->
+    <!-- Minimal toolbar: three dots (menu) + flip to the original -->
     <div class="toolbar" role="toolbar" :aria-label="t('paragraph.options') + ' ' + paragraphId">
       <!-- Three-dot menu button -->
       <button
@@ -260,12 +263,12 @@ const flipTargetCode = computed(() => {
       <button
         v-if="hasOriginal"
         @click="flip"
-        class="toolbar__btn toolbar__btn--fleur"
+        class="toolbar__btn toolbar__btn--flip"
         :class="{ 'toolbar__btn--active': isFlipped }"
         :aria-pressed="isFlipped"
-        :aria-label="flipLabel"
+        :aria-label="flipAccessibleName"
         :title="flipLabel"
-      ><span class="toolbar__fleur-glyph">&#x269C;</span><span class="toolbar__flip-label" aria-hidden="true">{{ flipTargetCode }}</span></button>
+      ><span aria-hidden="true">{{ flipTargetCode }}</span></button>
     </div>
 
     <!-- Paragraph content with flip animation -->
@@ -410,102 +413,123 @@ const flipTargetCode = computed(() => {
   position: relative;
 }
 
-/* ─── Toolbar bar (minimal) ──────────────────────────────────────────── */
-
+/* ─── Toolbar ────────────────────────────────────────────────────────────
+   Two controls per paragraph: "⋯" (menu) and the flip to the original, which
+   reads as the code of the language a tap leads to ("FR").
+   Wide screens (>= 50em — 800px at the default font size; in em so that a
+   larger browser font, which widens the text column, also moves the
+   breakpoint): the pair sits in the right margin, level with the
+   paragraph's first line, so nothing stands between paragraphs; half a line
+   of padding on the container takes the place of the old toolbar row.
+   Narrow screens: one right-aligned row above the paragraph; on touch screens
+   the row is finger-sized and the paragraph gap shrinks to pay for it
+   (global.css, ".prose-diary > .paragraph-container > div").
+   Joined paragraphs (.para-join) reposition their toolbars in global.css —
+   keep these selectors at their present specificity so those rules win. */
 .toolbar {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: 0.125rem;
   min-height: 0.75rem;
   padding: 0;
-  /* A11y (WS-E/E4): raised from 0.2 — resting controls must be perceivable
-     without hover for low-vision users; full opacity on hover/focus-within */
-  opacity: 0.45;
-  transition: opacity 0.25s ease;
   position: relative;
   z-index: 2;
 }
 
-.paragraph-toolbar-container:hover .toolbar {
-  opacity: 1;
-}
-
-/* Keyboard users: reveal the (otherwise near-invisible) toolbar when any of
-   its controls receives focus, so tabbing through the page never lands on a
-   hidden button. */
-.toolbar:focus-within {
-  opacity: 1;
-}
-
-/* Touch devices have no hover to reveal the controls: keep them visible and
-   give them finger-sized (32 px) targets. */
-@media (hover: none) {
-  .toolbar {
-    opacity: 0.6;
-  }
-  /* .toolbar prefix: outranks the base .toolbar__btn rule further down */
-  .toolbar .toolbar__btn {
-    min-width: 32px;
-    min-height: 32px;
-  }
-}
-
 /* ─── Toolbar buttons ────────────────────────────────────────────────── */
-
 .toolbar__btn {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0.125rem;
-  /* A11y (WS-E/E3): WCAG 2.2 target-size — every toolbar control >= 24x24 */
-  min-width: 24px;
-  min-height: 24px;
-  color: var(--text-muted, #5C5650);
+  min-width: 2rem;
+  min-height: 1.75rem;
+  /* Resting controls are readable without hover (low vision, touch). */
+  color: var(--text-muted);
   background: transparent;
   border: none;
   border-radius: 0.25rem;
   cursor: pointer;
-  transition: color 0.2s, opacity 0.2s;
+  transition: color 0.2s;
   line-height: 1;
 }
 
-.toolbar__btn:hover {
-  color: var(--color-accent, #9A4707);
+.toolbar__btn:hover,
+.toolbar__btn:focus-visible,
+.toolbar__btn--active,
+.toolbar__btn--has-tags {
+  color: var(--accent);
 }
 
-/* Fleur-de-lis button */
-.toolbar__btn--fleur {
-  font-size: 0.75rem;
-  font-family: var(--font-serif);
+/* Flip control: the target language's code, set like a small label */
+.toolbar__btn--flip {
+  padding-inline: 0.375rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   user-select: none;
 }
 
-.toolbar__btn--fleur.toolbar__btn--active {
-  color: var(--color-accent, #9A4707);
+/* Flipped: the slip rises into the tool row, so no painted square on top of
+   it — an underline marks the active language. */
+.toolbar__btn--active {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
-
-/* Text label for the flip control — only the ?design=next preview shows it
-   (styles/design-next.css); the default design keeps the fleur-de-lis. */
-.toolbar__flip-label {
-  display: none;
-}
-
-/* Three-dot button */
-.toolbar__btn--dots {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.toolbar__btn--has-tags {
-  color: var(--color-accent, #9A4707);
-}
-
-/* ─── Toolbar icon ───────────────────────────────────────────────────── */
 
 .toolbar__icon {
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 1.125rem;
+  height: 1.125rem;
   flex-shrink: 0;
+}
+
+@media (max-width: 49.99em) and (pointer: coarse) {
+  .toolbar {
+    margin-right: -0.5rem;
+  }
+
+  .toolbar__btn {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+}
+
+@media (min-width: 50em) {
+  .paragraph-toolbar-container {
+    padding-top: 0.625rem;
+  }
+
+  .paragraph-toolbar-container .toolbar {
+    position: absolute;
+    top: calc(0.625rem + 0.1em);
+    left: calc(100% + 0.75rem);
+    min-height: 0;
+  }
+
+  .toolbar__btn {
+    min-height: 2rem;
+  }
+
+  /* 8%, not more: the accent label must keep 4.5:1 on its own tint in every
+     theme × palette (sepia/default and dark/deuil fell to 4.43 at 12%). */
+  .toolbar__btn--active {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    text-decoration: none;
+  }
+}
+
+@media (min-width: 50em) and (pointer: coarse) {
+  .paragraph-toolbar-container .toolbar {
+    gap: 0;
+    left: calc(100% + 0.5rem);
+  }
+
+  .toolbar__btn {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
 }
 
 /* ─── Flip card ──────────────────────────────────────────────────────── */
@@ -590,11 +614,21 @@ const flipTargetCode = computed(() => {
   width: 100%;
   max-width: 56rem;
   margin: 0 auto;
-  max-height: 80vh;
+  max-height: 80dvh;
   background: var(--bg-primary, #FFF8F0);
   border-radius: 1rem 1rem 0 0;
   padding: 1rem;
   overflow-y: auto;
+}
+
+@media (pointer: coarse) {
+  .sheet-content {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .menu-item {
+    min-height: var(--touch-target);
+  }
 }
 
 /* Every theme and brand uses the page ground (--bg-primary); the old sepia
@@ -680,7 +714,8 @@ const flipTargetCode = computed(() => {
   flex-shrink: 0;
 }
 
-.menu-item--muted {
+/* Two classes: must outrank the dark theme's .menu-item colour above. */
+.menu-item.menu-item--muted {
   color: var(--text-muted, #5C5650);
   font-style: italic;
 }

@@ -1093,7 +1093,7 @@ onUnmounted(() => {
   right: 0;
   width: 340px;
   max-width: 90vw;
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--bg-primary, #FFF8F0);
@@ -1108,7 +1108,7 @@ onUnmounted(() => {
     top: 56px;
     right: 16px;
     width: 380px;
-    height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
     border-radius: 12px;
     border: 1px solid var(--border-color, rgba(44, 24, 16, 0.1));
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
@@ -1225,7 +1225,7 @@ onUnmounted(() => {
 
 .settings-preview {
   font-family: monospace;
-  opacity: 0.7;
+  color: var(--text-muted);
 }
 
 .contents-carnet {
@@ -1391,10 +1391,12 @@ onUnmounted(() => {
   border-color: var(--accent, #E08E2B);
 }
 
-.brand-default { background: linear-gradient(135deg, #FFF8F0 55%, #9A4707 55%); }
-.brand-atelier { background: linear-gradient(135deg, #EEF1F4 55%, #1F5C82 55%); }
-.brand-deuil   { background: linear-gradient(135deg, #F4F1EA 55%, #7A2E2E 55%); }
-.brand-riviera { background: linear-gradient(135deg, #FFFDF8 55%, #0B6A73 55%); }
+/* border-box: the diagonal is painted under the 2px border too, so the
+   border never shows a repeated sliver of the gradient. */
+.brand-default { background: linear-gradient(135deg, #FFF8F0 55%, #9A4707 55%) border-box no-repeat; }
+.brand-atelier { background: linear-gradient(135deg, #EEF1F4 55%, #1F5C82 55%) border-box no-repeat; }
+.brand-deuil   { background: linear-gradient(135deg, #F4F1EA 55%, #7A2E2E 55%) border-box no-repeat; }
+.brand-riviera { background: linear-gradient(135deg, #FFFDF8 55%, #0B6A73 55%) border-box no-repeat; }
 
 /* ═══ Contents section ═══ */
 .contents-body {
@@ -1484,10 +1486,6 @@ onUnmounted(() => {
   background: var(--bg-secondary, #F5E6D3);
 }
 
-.contents-entry.is-current {
-  background: var(--accent-fill, #9A4707);
-  color: white;
-}
 
 [data-theme="dark"] .contents-entry {
   color: var(--text-primary);
@@ -1497,11 +1495,23 @@ onUnmounted(() => {
   background: var(--bg-secondary);
 }
 
+/* After the theme rules on purpose: the dark theme used to repaint the
+   current entry's label in parchment on the accent fill (~3.5:1). */
+.contents-entry.is-current,
+.contents-entry.is-current:hover {
+  background: var(--accent-fill, #9A4707);
+  color: #fff;
+}
+
 .entry-number {
   font-size: 11px;
   font-family: monospace;
-  opacity: 0.5;
   min-width: 1.75rem;
+  color: var(--text-muted);
+}
+
+.contents-entry.is-current .entry-number {
+  color: inherit;
 }
 
 .entry-date {
@@ -1518,7 +1528,7 @@ onUnmounted(() => {
 }
 
 .contents-entry.is-current .entry-title {
-  color: rgba(255, 255, 255, 0.8);
+  color: #fff;
 }
 
 [data-theme="dark"] .entry-title {
@@ -2108,6 +2118,44 @@ onUnmounted(() => {
   height: 18px;
   flex-shrink: 0;
   color: var(--text-muted, #5C5650);
+}
+
+/* ═══ Touch screens: finger-sized controls (44px) ═══ */
+@media (pointer: coarse) {
+  .unified-menu-toggle {
+    height: var(--touch-target);
+    min-width: var(--touch-target);
+    border-radius: 999px;
+    justify-content: center;
+  }
+
+  .um-close {
+    width: var(--touch-target);
+    height: var(--touch-target);
+    margin-right: -0.375rem;
+  }
+
+  .um-section-header {
+    min-height: 3rem;
+  }
+
+  .um-nav-link,
+  .contents-entry,
+  .history-item {
+    min-height: var(--touch-target);
+    align-items: center;
+  }
+
+  .font-btn,
+  .theme-btn,
+  .brand-btn,
+  .um-search-input {
+    min-height: var(--touch-target);
+  }
+
+  .font-btn {
+    min-width: var(--touch-target);
+  }
 }
 </style>
 

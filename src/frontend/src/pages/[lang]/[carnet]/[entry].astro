@@ -200,7 +200,7 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
 
   <article class="max-w-3xl mx-auto">
     <!-- Breadcrumb -->
-    <nav class="dz-crumbs mb-6 text-sm text-muted" aria-label={t('a11y.breadcrumb')}>
+    <nav class="mb-1.5 sm:mb-3.5 text-sm text-muted" aria-label={t('a11y.breadcrumb')}>
       <a href={withTrailingSlash(`/${lang.urlPath}`)} class="hover:text-accent">
         {lang.isTranslation ? (
           <span data-t="diary.diary">{diaryLabel}</span>
@@ -215,8 +215,8 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
     </nav>
 
     <!-- Entry Header: language + navigation bar -->
-    <header class="dz-entry-head mb-6">
-      <div class="dz-entry-bar flex items-center justify-between mb-3" data-print="hide">
+    <header class="mb-2 sm:mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-0.5 sm:mb-2" data-print="hide">
         {/* Language Switcher with scroll preservation */}
         <LanguageSwitcher
           client:load
@@ -228,11 +228,11 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
         />
 
         {/* Compact entry navigation */}
-        <nav class="dz-entry-nav flex items-center gap-3 text-sm" aria-label={t('a11y.entryNavCompact')}>
+        <nav class="entry-nav ml-auto flex items-center gap-3 text-sm" aria-label={t('a11y.entryNavCompact')}>
           {nav.prev ? (
             <a
               href={withTrailingSlash(`/${lang.urlPath}/${carnet}/${nav.prev}`)}
-              class="flex items-center gap-1 text-muted hover:text-accent transition-colors"
+              class="text-muted hover:text-accent transition-colors"
               title={t('diary.previousEntry')}
               data-track-nav="prev"
               data-key-nav="prev"
@@ -249,13 +249,13 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
               </svg>
             </span>
           )}
-          <a href={withTrailingSlash(`/${lang.urlPath}/${carnet}`)} class="text-muted hover:text-ink transition-colors" title={t('diary.carnetOverview')}>
+          <a href={withTrailingSlash(`/${lang.urlPath}/${carnet}`)} class="entry-nav__carnet text-muted hover:text-ink transition-colors" title={t('diary.carnetOverview')}>
             <span data-t="diary.notebook">{t('diary.notebook')}</span> {carnet}
           </a>
           {nav.next ? (
             <a
               href={withTrailingSlash(`/${lang.urlPath}/${carnet}/${nav.next}`)}
-              class="flex items-center gap-1 text-muted hover:text-accent transition-colors"
+              class="text-muted hover:text-accent transition-colors"
               title={t('diary.nextEntry')}
               data-track-nav="next"
               data-key-nav="next"
@@ -338,11 +338,11 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
     )}
 
     {/* Entry Navigation */}
-    <nav class="dz-entry-endnav mt-12 pt-8 border-t border-ink/10 flex justify-between items-center" aria-label={t('a11y.entryNav')}>
+    <nav class="entry-endnav border-t border-ink/10 flex justify-between items-center" aria-label={t('a11y.entryNav')}>
       {nav.prev ? (
         <a
           href={withTrailingSlash(`/${lang.urlPath}/${carnet}/${nav.prev}`)}
-          class="dz-endnav-prev flex items-center gap-2 text-accent hover:text-accent-light transition-colors"
+          class="entry-endnav__prev gap-2 transition-colors"
           data-track-nav="prev"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -354,14 +354,14 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
         <div />
       )}
 
-      <a href={withTrailingSlash(`/${lang.urlPath}/${carnet}`)} class="dz-endnav-up text-muted hover:text-ink transition-colors" data-t="diary.carnetOverview">
+      <a href={withTrailingSlash(`/${lang.urlPath}/${carnet}`)} class="entry-endnav__up text-muted hover:text-ink transition-colors" data-t="diary.carnetOverview">
         {t('diary.carnetOverview')}
       </a>
 
       {nav.next ? (
         <a
           href={withTrailingSlash(`/${lang.urlPath}/${carnet}/${nav.next}`)}
-          class="dz-endnav-next flex items-center gap-2 text-accent hover:text-accent-light transition-colors"
+          class="entry-endnav__next gap-2 transition-colors"
           data-track-nav="next"
         >
           <span data-t="diary.nextEntry">{t('diary.nextEntry')}</span>
@@ -464,3 +464,92 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
     });
   });
 </script>
+
+<style>
+  /* Compact prev / carnet / next beside the edition chips */
+  .entry-nav a {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.25em;
+    min-height: 2rem;
+  }
+  @media (pointer: coarse) {
+    .entry-nav {
+      gap: 0.5rem;
+    }
+    .entry-nav > a,
+    .entry-nav > span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      column-gap: 0.25em;
+      min-width: var(--touch-target);
+      min-height: var(--touch-target);
+    }
+  }
+  /* Phones: the carnet link repeats the breadcrumb; without it the edition
+     chips and the two arrows share one row. */
+  @media (max-width: 639.98px) {
+    .entry-nav > .entry-nav__carnet {
+      display: none;
+    }
+  }
+
+  /* End of entry: continuing to the next day is the obvious action. */
+  .entry-endnav {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+  }
+  .entry-endnav > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+  .entry-endnav__prev {
+    color: var(--text-secondary);
+  }
+  .entry-endnav__prev:hover {
+    color: var(--accent);
+  }
+  .entry-endnav__next {
+    justify-content: center;
+    padding: 0 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--accent-fill, var(--accent));
+    color: #fff;
+    font-weight: 500;
+  }
+  .entry-endnav__next:hover {
+    color: #fff;
+    filter: brightness(1.08);
+  }
+  @media (max-width: 639.98px) {
+    /* Next on its own full-width row, then previous | carnet overview */
+    .entry-endnav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .entry-endnav > .entry-endnav__next {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      min-height: 3.25rem;
+      font-size: 1rem;
+    }
+    .entry-endnav > .entry-endnav__prev {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .entry-endnav > .entry-endnav__up {
+      grid-column: 2;
+      grid-row: 2;
+      justify-content: flex-end;
+      text-align: right;
+    }
+    .entry-endnav > div {
+      display: none;
+    }
+  }
+</style>

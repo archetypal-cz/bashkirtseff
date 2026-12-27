@@ -144,7 +144,12 @@
 
   /* Display register */
   --display-weight: 400;   /* Old Standard TT ships 400 and 700 only; 500 rendered as 400 anyway */
-  --entry-date-heading-size: 1.7rem;   /* the diary's signature chapter head */
+  --entry-date-heading-size: clamp(1.75rem, 1.45rem + 1.3vw, 2.125rem);   /* the diary's signature chapter head; grows a little with the viewport */
+
+  /* Minimum size of a control on touch screens (WCAG 2.5.5). In px on
+     purpose: a finger does not grow with the reader's font size, and rem-sized
+     targets pushed the phone masthead off-screen at a 150% browser font. */
+  --touch-target: 44px;
 
   /* UI small-caps section labels */
   --lit-label-weight: 600;

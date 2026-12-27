@@ -242,7 +242,7 @@ onUnmounted(() => {
   top: 100%;
   right: 0;
   margin-top: 0.25rem;
-  min-width: 140px;
+  min-width: 11rem;
   background: var(--bg-primary, #FFF8F0);
   border: 1px solid var(--border-color, rgba(44, 24, 16, 0.15));
   border-radius: 0.5rem;
@@ -325,5 +325,18 @@ onUnmounted(() => {
 .dropdown-leave-to {
   opacity: 0;
   transform: translateY(-4px);
+}
+
+/* Touch screens: finger-sized toggle and options */
+@media (pointer: coarse) {
+  .locale-toggle {
+    min-height: var(--touch-target);
+    min-width: var(--touch-target);
+    justify-content: center;
+  }
+
+  .locale-option {
+    min-height: var(--touch-target);
+  }
 }
 </style>

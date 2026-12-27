@@ -22,7 +22,8 @@ const aboutHref = computed(() => pageHref('about', locale.value));
 </script>
 
 <template>
-  <nav class="hidden md:flex items-center gap-6" :aria-label="t('a11y.mainNav')">
+  <!-- 768–959px: tighter gap and a step smaller, so five items stay on one line -->
+  <nav class="hidden md:flex items-center gap-6 whitespace-nowrap max-[959.98px]:gap-3.5 max-[959.98px]:text-[0.9375rem]" :aria-label="t('a11y.mainNav')">
     <a v-if="hasOwnTranslation" :href="translationHref" class="text-ink-light hover:text-accent transition-colors">
       {{ t('nav.translation') }}
     </a>
