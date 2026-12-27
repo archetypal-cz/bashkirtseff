@@ -94,6 +94,10 @@ Start-of-run check of 040–078 in cz, uk, en, fr: 0 broken links; tags equal to
 - Done: BOULDAKOFF and VICTOR_EMMANUEL_II, both bare stubs, written from the diary. `3b98fa36b1`, `39674e86f3`
 - Already landed: (1)–(3).
 
+## Passed on by gloss-c (no ledger item)
+- 073.0022 «une espèce de Séraphin»: retagged from SERAPHINE to SERAPHIN, Larderel's valet (0.85), with a note.
+- 073.0342, 073.0347: retagged from LA_ROCHEFOUCAULD (the moralist) to a new LA_ROCHEFOUCAULD_FAMILY.
+
 ## Owner decisions
 None needed for the points above.
 
