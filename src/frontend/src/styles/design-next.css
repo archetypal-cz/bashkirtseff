@@ -651,3 +651,9 @@ html[data-design="next"] .glossary-filter-count { opacity: 1; }
 /* Preview bar: on phones it sits under the masthead, where the UI-language
    dropdown opens; step aside while that is open. */
 html[data-design-bar]:has(.locale-dropdown) .design-bar { visibility: hidden; }
+/* …and reserve its strip under the masthead in preview mode, so at the top of
+   a phone page it sits in empty space instead of on the breadcrumb. Applies
+   only while the bar is shown (either design); closing it (×) removes the gap. */
+@media (max-width: 639.98px) {
+  html[data-design-bar] .site-header { margin-bottom: 3.75rem; }
+}
