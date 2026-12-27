@@ -80,6 +80,22 @@ The pre-paint script in `BaseLayout.astro` reads `?brand=<name>`, persists it to
 localStorage `reading-brand`, and applies `data-brand`; `?brand=default`/empty/
 unknown clears it. No attribute = the default identity, unchanged.
 
+**Design previews (`?design=`):** `src/styles/design-next.css` holds an opt-in
+refinement of the current look (same palette and faces: paragraph tools in the
+margin / finger-sized on touch, a "FR" flip label instead of the fleur-de-lis,
+tighter entry arrival, a primary "next entry" action, glossary overflow fixes,
+a wider works gallery, …). Every rule is scoped to `html[data-design="next"]`,
+so with no attribute the site is unchanged. The pre-paint script in
+`BaseLayout.astro` reads `?design=next`, persists it to localStorage
+`reading-design`, sets `data-design`, and removes the parameter from the
+address; `?design=default` shows the current design but keeps the small
+comparison bar (`#design-bar`, bottom left: current / next / ×);
+`?design=off` (or any unknown value) leaves preview mode. Classes prefixed
+`dz-` in page markup are hooks for that stylesheet only and carry no default
+style. To add a variant: add its name to the `designs` whitelist in
+`BaseLayout.astro`, a button in `#design-bar`, and rules under
+`html[data-design="<name>"]`.
+
 ---
 
 ## Project Structure
