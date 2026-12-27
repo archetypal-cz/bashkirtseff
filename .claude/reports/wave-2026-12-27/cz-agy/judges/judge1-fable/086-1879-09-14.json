@@ -1,0 +1,214 @@
+{
+ "entry": "086/1879-09-14",
+ "items": [
+  {
+   "id": "086.0279",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "'milý' is warmer and vaguer than 'sympathique'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "'ani jeden zábavný člověk' drops the dismissive metonymy 'pas une tête'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps both 'tvář' for 'tête' and 'sympatický'; A blurs the second, C flattens the first."
+  },
+  {
+   "id": "086.0280",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "register",
+       "note": "'obchod týkající se simplonské železnice' - officialese participle"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "lost-ambiguity",
+       "note": "'obchod se simplonskou železnicí' reads as trading with/in the railway rather than a deal concerning it"
+      },
+      {
+       "type": "unnatural",
+       "note": "'Ví se, k čemu…' is clumsy for 'On sait'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C's 'obchůdek kolem simplonské železnice' gives the italicised insinuation in natural Czech and 'Každý ví' carries the cynical aside; A is correct but stiff, B has a misleading preposition and an awkward 'Ví se'."
+  },
+  {
+   "id": "086.0281",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'minulo svůj účinek' - calque; the idiom is 'minout se účinkem'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A uses the Czech idiom, B transliterates 'rater son effet'."
+  },
+  {
+   "id": "086.0283",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "passive with embedded relative 'byli mladí seminaristé, kteří se procházeli…, zasaženi broky' - French syntax"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "All keep 'Zvěřina' (the seminarians as game) and the unclosed bracket. A and C recast the passive into natural active Czech in two equally good ways; B copies the French passive."
+  },
+  {
+   "id": "086.0285",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "clauses reordered and the question promoted to a colon-introduced capitalised quotation"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'a ptají se *…?*, a každý den' - double 'a' with a comma after the question mark"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C keeps Marie's order and renders 'en donnant' with 'přitom'; A reads well but swaps the clauses to manufacture a punchline; B keeps the order but limps on the doubled 'a'."
+  }
+ ]
+}

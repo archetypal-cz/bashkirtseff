@@ -1,0 +1,745 @@
+{
+ "entry": "100/1883-08-07",
+ "items": [
+  {
+   "id": "100.0528",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„Sochařství, to je pravda“ – abstraktní název oboru jako odpověď na „co jsem udělala“ zní strnule a překladově"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'Sochařila jsem, pravda' answers the preceding question the way a Czech diarist would; B's bare abstract noun is a transcript of the French partitive."
+  },
+  {
+   "id": "100.0529",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "modernism",
+       "note": "„za odepsanou“ – novodobě hovorové za „déchue“"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "modernism",
+       "note": "„za odepsanou“"
+      },
+      {
+       "type": "unnatural",
+       "note": "„Co jsem Bohu udělala, aby mě stále bil!“ – kalk „pour qu'il“; česky „že mě…“"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A has the best 'débité' ('odříkal') but a modern 'odepsanou' and a slightly ornamented 'stíhá ranami'; B is plain and exact ('ztracenou', 'bije'); they balance out. C combines 'odepsanou' with a calqued final clause."
+  },
+  {
+   "id": "100.0530",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "„... komu!...“ – přidané slovo a přidané tři tečky; Mariino utržené „à la merci de !...“ je dopovězeno"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B and C leave the phrase hanging and let the dative 'i služebnictvu' complete it, as the French does; A inserts 'komu' and extra dots. B/C differ only in taste (mrzáka + vydanou vs. infinitive)."
+  },
+  {
+   "id": "100.0533",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "„a tisknou se a čtou“ – ztrácí se opakované „ça“ a polysyndeton, vsuvka v pomlčkách tlumí rozhořčení"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "„a tisknou se a čtou“ – viz výše"
+      },
+      {
+       "type": "unnatural",
+       "note": "„a bylo by to tedy tak, že bych si ho vzala s plným vědomím toho?“ – rozvleklé, kalk, „plným“ přidáno"
+      },
+      {
+       "type": "softened",
+       "note": "„upozornili“ za „prévenus“ – slabší než varovali"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps Marie's breathless 'et ça s'imprime et ça se lit' ('a tiskne se to a čte se to') and a natural final question; A flattens the rhythm; C adds a clumsy, bureaucratic ending."
+  },
+  {
+   "id": "100.0534",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "register",
+       "note": "„výbojích“ – vojenské slovo; milostný smysl „conquête“ je čitelný jen stěží"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 2,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„o žádném dobytí – budu je mít“ – nečeské, nesrozumitelné"
+      },
+      {
+       "type": "mistranslation",
+       "note": "„módní“ za „à la mode“ o osobě – má být „v módě“"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 'milostných úspěších … až budu vdaná a v módě' is clear and idiomatic (the small explicitation is justified); A's 'výboje' is odd but intelligible; C's 'dobytí … módní' is not Czech."
+  },
+  {
+   "id": "100.0535",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„v žádném románu to neexistuje“ – doslovné; česky „nic takového není“"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'nic takového není, to se ještě nevidělo' is how the complaint sounds in Czech; B is word-for-word."
+  },
+  {
+   "id": "100.0536",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 2,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "„zbělají“ – nespisovný tvar; správně zbělejí / zbělí"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and B are equivalent correct forms; C has a wrong verb form."
+  },
+  {
+   "id": "100.0537",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "„au bal et quand il y a beaucoup de monde“ – vypuštěno „a“; dvě okolnosti splynuly v jednu"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps 'at a ball and when there are many people' as two cases and uses the natural 'není poznat'; A merges them."
+  },
+  {
+   "id": "100.0540",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "„Je ve mně skutečná síla“ – ztrácí vytýkací odpověď „C'est une force réelle…“ na otázku „co to hřmí“"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "„ubohý … ubohá“ – opakování, které ve francouzštině není (misérable / pauvre)"
+      },
+      {
+       "type": "unnatural",
+       "note": "„co způsobuje, že“ – strnulé"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C keeps both the answer structure ('Je to skutečná síla ve mně') and the misérable/pauvre distinction (bídný/ubohá); A is the most fluent ('čím to je, že') but loses the cleft; B repeats 'ubohý' and has stiff 'co způsobuje'."
+  },
+  {
+   "id": "100.0541",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„mě nechává bdít celé noci“, „toho nikdy tolik nedokázala“ – kalky"
+      },
+      {
+       "type": "unnatural",
+       "note": "opakované „myšlenka … myšlenka“ tam, kde fr. střídá idée / pensée"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and B ('nedá spát', myšlenka/pomyšlení) are idiomatic and differ only in length; C calques the French."
+  },
+  {
+   "id": "100.0542",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "„J'aime encore mieux“ – vypuštěno „ještě“"
+      },
+      {
+       "type": "register",
+       "note": "„na základě toho, co tu vidím“ – úřední"
+      },
+      {
+       "type": "grammar",
+       "note": "čárka v „v Louvru, podívat se“"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and B are both faithful (causal clause vs. 'po četbě', 'zamilovat si' vs. 'milovat' are taste); C drops 'encore' and uses the bureaucratic 'na základě toho'."
+  },
+  {
+   "id": "100.0543",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„Podstatou Božského“ – „le caractère“ je znak/rys, ne podstata"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Caractère' is the distinguishing mark ('vyznačuje se', 'znakem'), not the essence; B reads well but shifts the claim. A is more fluid, C more literal – equal. (All three add 'skutečně' to 'est-il divin?'.)"
+  },
+  {
+   "id": "100.0545",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„obrovské“ – „énorme“ zde = nehorázné, ne rozměrem velké; „obrovské tvrzení“ česky nedává smysl"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Nehorázné' is the right sense of 'énorme' here; monstrózní/obludné and nominative/instrumental are taste. C's 'obrovské tvrzení' is a false literalism."
+  },
+  {
+   "id": "100.0546",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "„už trochu preciózní“ – „trochu“ přidáno, změkčuje „le déjà précieux“"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B says exactly what Marie says; A hedges with an added 'trochu'."
+  },
+  {
+   "id": "100.0547",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„velkých mašinách“ – česky mašina = stroj; ateliérový smysl „grande machine“ (velké kompozice) čtenář nepochopí"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Plátnech' loses a little of the scorn in 'machines' but is clear; A's 'mašinách' tries to keep it and misleads. B's 'bezchybnosti' vs C's 'správnosti' and adjective order are taste."
+  },
+  {
+   "id": "100.0548",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„Michelangelo sám – Buonarroti“ – „même Buonarroti“ = dokonce i (jméno) Buonarroti, ne „sám“"
+      },
+      {
+       "type": "unnatural",
+       "note": "„Vzpomínka, která mi po tom zůstala“"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The point is the sound of the names: B's 'ba i Buonarroti' is exact and in period register, and its full stop makes the Raphael/Michelangelo contrast legible; A is correct but the chain of dashes blurs it; C mistranslates 'même'."
+  },
+  {
+   "id": "100.0551",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "„enfin“ vypuštěno"
+      },
+      {
+       "type": "modernism",
+       "note": "„rozměr nehraje roli“"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "sharpened",
+       "note": "„na rozměru nezáleží“ – „importe peu“ = málo záleží"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C is the only complete and exact one ('zkrátka', 'málo záleží', impersonal 'kdyby se dosáhlo', 'rozumějí'), at the cost of a slightly heavy 'probouzejí snění'; B is fluent with one small sharpening; A drops 'enfin' and uses a modern idiom."
+  },
+  {
+   "id": "100.0552",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„uvidí brzy světlo světa“ – ustálené spojení je „spatřit světlo světa“"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Identical except the idiom: 'spatří světlo světa' is the fixed Czech phrase."
+  }
+ ]
+}

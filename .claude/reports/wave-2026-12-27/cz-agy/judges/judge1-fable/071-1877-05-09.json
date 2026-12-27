@@ -1,0 +1,521 @@
+{
+ "entry": "071/1877-05-09",
+ "items": [
+  {
+   "id": "071.0206",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "lost-wordplay",
+       "note": "'tout brouillé' → 'pokazilo' vs 'brouillés' → 'rozkmotřili': the echo of one verb in two senses is gone"
+      },
+      {
+       "type": "mistranslation",
+       "note": "'bleu très pâle' → 'velmi bledý modrý pták' (pale bird, blue) instead of very pale blue"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "lost-wordplay",
+       "note": "'pokazilo' / 'rozkmotřili': two unrelated verbs, the brouiller echo is gone"
+      },
+      {
+       "type": "unnatural",
+       "note": "participle chain 'vzlétající … a zanechávající'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "participle chain 'vzlétající … a zanechávající'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "C alone keeps the brouiller pun with one verb (rozházelo / nerozházeli / rozházet), slightly more colloquial than rozkmotřit but natural; A and B drop the echo. A has the lighter bird clause but blurs 'very pale blue'; B is precise but participial - a wash."
+  },
+  {
+   "id": "071.0207",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "'v dál, tam do dáli' varies what the French simply repeats ('là-bas, là-bas'); 'nevrátí' turns the present into a future"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Song lyric with rhyme bas/pas: B keeps a sung line and the assonant rhyme dáli/nevrátí at the price of the plain repetition and tense; A is literal and unrhymed, with a padded 'tam, tam daleko'."
+  },
+  {
+   "id": "071.0210",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'tohoto svědka … a teď zamořeného hromadou pisálků' - heavy trailing genitive-accusative participle"
+      },
+      {
+       "type": "mistranslation",
+       "note": "'pisálků' = hack writers; plumitifs here are pen-pushing clerks"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'pisálků' = hack writers; plumitifs here are pen-pushing clerks"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B has the right contemptuous word (písaříků) and a tight 'co do vlastenectví'; C reads most naturally with the finite 'jej zamořuje' but keeps 'pisálků'; A has both the wrong noun and the clumsy participle."
+  },
+  {
+   "id": "071.0211",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "'projeli' masculine although the party is feminine throughout the entry (viděly, našly)"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Identical except 'více/víc' (taste) and the plural gender: A's 'projely' agrees with the all-female party of the surrounding paragraphs."
+  },
+  {
+   "id": "071.0212",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'renferme' → 'skrývá' (hides) instead of holds/contains"
+      },
+      {
+       "type": "unnatural",
+       "note": "'stále plnější úcty a nadšení k městu'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 'plna stále větší úcty … které v sobě chová' is both correct for 'renferme' and smoother; A's 'skrývá' says the city hides its glory."
+  },
+  {
+   "id": "071.0213",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'To zvíře Demidoff mě naplňuje závistí' - calqued insult and a heavy verb for 'me rend envieuse'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Cet animal de' is jocular, envious abuse; 'ten mizera' is the idiomatic Czech equivalent, while 'to zvíře' reads as 'that brute' and 'naplňuje závistí' is ponderous."
+  },
+  {
+   "id": "071.0214",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "'Smluvili jsme si s ním' - masculine plural though the subject is the women (he is 's ním')"
+      },
+      {
+       "type": "addition",
+       "note": "'a musela jsem' links with 'a' what Marie leaves as a bare comma"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "'Smluvili jsme si s ním' - masculine plural though the subject is the women"
+      },
+      {
+       "type": "addition",
+       "note": "'a musela jsem' adds a conjunction"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A keeps the feminine 'Smluvily jsme si s ním' consistent with the entry and Marie's abrupt juxtaposition; B/C have the nicer 'mi namaloval portrét' but the wrong gender. 'zítřejší ráno' vs 'zítřek ráno' is taste."
+  },
+  {
+   "id": "071.0215",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "'se svým čtyřspřežím' - 'svým' is not in 'en four-in-hand'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Only difference is A's added possessive; B says exactly what the French says."
+  },
+  {
+   "id": "071.0217",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'co mi ho činí příjemným' - calque of 'qui me le rend agréable'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'co mi ho činí příjemným'"
+      },
+      {
+       "type": "register",
+       "note": "'Pokud jde o hraběnku' - stiff, officialese for 'Quant à la comtesse'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 'čím je mi příjemný' is real Czech; A keeps the calque; C adds the bureaucratic 'Pokud jde o' where A/B have the lively 'A hraběnka, ta'."
+  },
+  {
+   "id": "071.0218",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "'která je bílá…' turns the apposition into a relative clause, slackening the triple"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "'nebyl ve městě' specifies more than 'étant absent'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Both keep Blanche plus the triple 'bílá' with the fixed footnote. B's bare apposition 'Blanche, bílou pletí, bílou povahou, bílou chováním' has Marie's rhythm but 've městě' over-specifies; A's 'nebyl přítomen' is literal but its 'která je' loosens the play. Too close to call."
+  },
+  {
+   "id": "071.0220",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "register",
+       "note": "'takhle jmenuji', 'taky' - colloquial forms outside direct speech"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'když ji tak nazývám' and 'i já' hold the written register; B slips into spoken 'takhle' and 'taky'. (Both flatten eux/elles into 'pro ně'.)"
+  },
+  {
+   "id": "071.0222",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'nevyruší' = will not interrupt; 'troublée' is emotional disturbance"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'neznepokojí' and 'nerozruší' both render 'troublée'; 'nevyruší' means being interrupted, a different thing."
+  },
+  {
+   "id": "071.0224",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'žiji jen z poplachů' - 'poplach' is a fire/military alarm in Czech, not inner 'alarmes'"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'obav' is the Czech for inner 'alarmes'; B's 'poplachů' is a dictionary calque. 'blahovůle' (A) is a shade more exact than 'přízeň' (C) for 'bienveillance' but both are acceptable."
+  }
+ ]
+}

@@ -1,0 +1,430 @@
+{
+ "entry": "080/1878-05-19",
+ "items": [
+  {
+   "id": "080.0176",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The wording is identical; the added dash is a matter of taste."
+  },
+  {
+   "id": "080.0177",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "register",
+       "note": "\"jste již zpátky – neodsloužil jste si\" is stiff for teasing speech and loses \"donc\""
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'copak' and B's 'to jste si' both catch the mocking surprise of donc; C is stiff and drops it."
+  },
+  {
+   "id": "080.0178",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "with no subject, \"a dvoří se Dině\" attaches awkwardly to the first-person clause"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C's explicit 'já… a on' makes the quick changes of subject clear and natural; A lacks the first pronoun, and B leaves the last clause without a subject."
+  },
+  {
+   "id": "080.0179",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "sharpened",
+       "note": "\"mít v hrsti\" for the plain \"l'aura\""
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 2,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "\"náměsíčná\" (sleepwalking) for somnambule, here a clairvoyant"
+      },
+      {
+       "type": "unnatural",
+       "note": "\"věří, že je inspirovaná\" is a calque"
+      },
+      {
+       "type": "unnatural",
+       "note": "the breathless chain of relative clauses is broken up with dashes"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C is faithful throughout and keeps the breathless chain of clauses; A is vivid but sharpens 'l'aura' to 'v hrsti'; B turns the clairvoyant into a sleepwalker."
+  },
+  {
+   "id": "080.0183",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Večer spolu trávíme žertováním' is natural, whereas 'společným žertováním' in A and B is a stiff nominal phrase."
+  },
+  {
+   "id": "080.0184",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "\"za jejíž originalitu blahopřejí\": blahopřát takes \"k\""
+      },
+      {
+       "type": "addition",
+       "note": "\"níže\" is not in the French, which says only attached"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B and C have the correct government 'k jejíž originalitě' and a neutral 'připojeno'; A has the wrong preposition and adds 'níže'."
+  },
+  {
+   "id": "080.0185",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "\"skládáme jiný kousek\" is unclear: a prank, a piece of music or a fragment"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C's ironic 'další dílko' fits both the verb and 'tohoto znění' and gives autre as another; A conveys the hoax, but one does not readily compose a taškařice; B is unclear."
+  },
+  {
+   "id": "080.0187",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "\"Nespokojen s návštěvami…\" is a participial calque of \"Non content de\""
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C both turn 'Non content de' into a lively Czech reproach; B transcribes the French construction."
+  },
+  {
+   "id": "080.0188",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "\"nuže\" is an exhortation, not the knowing \"well…\" of \"dame\""
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Inu...' is exactly the knowing shrug of dame; 'nuže' urges someone on and spoils the innuendo."
+  },
+  {
+   "id": "080.0189",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 2,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "lost-wordplay",
+       "note": "\"zneplatněn / neplatný\" loses the invalid and with it the bawdy undertone"
+      },
+      {
+       "type": "unnatural",
+       "note": "a person who is \"zneplatněn\" and \"neplatný\" is hardly Czech"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "lost-wordplay",
+       "note": "\"zneplatněn / neplatný\" loses the invalid and with it the bawdy undertone"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Pun invalidé/invalide: A's 'invalidován / invalida' keeps both the annulled election and the bodily, bawdy sense. B and C keep only an echo with zneplatněn/neplatný; C gains from 'dobře mi rozumíte' for the insinuating m'entendez."
+  },
+  {
+   "id": "080.0190",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Both keep the duel parody and the ambiguous 'zbraně'. B's nominatives můj/má run consistently into 'naše', while A's instrumentals are stiffer and break the parallel."
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "entry": "099/1883-05-17",
+ "items": [
+  {
+   "id": "099.0465",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "C avoids the clumsy echo 'večer večeřím' without losing 'ce soir'; the choice přepracovávala/předělávala is taste."
+  },
+  {
+   "id": "099.0466",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'takže já skoro ne' is so elliptical that the joke is easily missed"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'roztomilá' (cute) for 'aimable' (pleasant, gracious)"
+      },
+      {
+       "type": "unnatural",
+       "note": "'Rámě do jídelny mi nabízí' - awkward fronting"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Wordplay on her own deafness: A and C spell the joke out clearly ('vedle něj skoro hluchá nejsem'), B's ellipsis 'takže já skoro ne' is brisk but cryptic. C loses ground through 'roztomilá' for 'aimable' and the awkward fronted 'Rámě do jídelny'."
+  },
+  {
+   "id": "099.0467",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Zkalený' and 'pošramocený' are both good for 'ternie', and aniž with indicative or conditional is equally acceptable; no defensible difference."
+  },
+  {
+   "id": "099.0468",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'kluky mít nemohu' - calque of 'avoir les gamins'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Nelze sehnat' is the natural phrase for models who cannot be got hold of; A's 'kluky mít nemohu' is a calque of 'avoir' and reads ambiguously."
+  },
+  {
+   "id": "099.0470",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'a to s dostatečnou umírněností, aby to bylo uvěřitelné' - nominal, stiff"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B is the most fluent ('naoko kritizuji… aby se tomu dalo věřit'); A transcribes the French with a heavy nominal phrase 'a to s dostatečnou umírněností, aby to bylo uvěřitelné'."
+  },
+  {
+   "id": "099.0471",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "'možnost, sama o sobě lhostejnou' - must be 'samu o sobě'"
+      },
+      {
+       "type": "unnatural",
+       "note": "'a to není…' is an unclear calque of 'et ça n'est pas'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "All keep the possibilité/impossibilité play. B also renders the emphasis of 'c'est ça qui' ('právě to') and reads cleanly; C has a case error and an obscure 'a to není'."
+  },
+  {
+   "id": "099.0473",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'takřka' (almost) for 'pour ainsi dire'"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'poté, co by předchozí sobotu povečeřely' - clumsy"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "'takřka' (almost) for 'pour ainsi dire'"
+      },
+      {
+       "type": "unnatural",
+       "note": "'Oč mi jde, je vytvořit si' - calque of the French cleft"
+      },
+      {
+       "type": "grammar",
+       "note": "'když by předtím v sobotu povečeřely'"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B gets 'un Cazin' (takového Cazina), 'pour ainsi dire' (takříkajíc) and 'další večeři' right, despite a heavy ending; A has the neatest ending but 'takřka' shifts the sense; C is the clumsiest syntactically."
+  },
+  {
+   "id": "099.0474",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "'je všechno vniveč' - the idiom needs přijít/obrátit se"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Přišlo vniveč' is the living Czech idiom, while 'je všechno vniveč' is off; the triple parallel is identical in both."
+  }
+ ]
+}

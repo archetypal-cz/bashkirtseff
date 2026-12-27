@@ -1,0 +1,194 @@
+Jsi šéfredaktor(ka) nakladatelství, které vydává český literární překlad úplného, necenzurovaného deníku Marie Bashkirtseffové (psán francouzsky 1873–1884; Marie je rusko-ukrajinská šlechtična, později malířka v Paříži, zemřela v pětadvaceti). Dostáváš jeden deníkový záznam: po odstavcích francouzský originál (FR), redakční poznámky k originálu (POZN — LAN = jazykové, RSR = věcné; jsou anglicky) a současné české znění (CZ). Překlad už prošel překladatelem, redaktorem, závěrečným čtením a jedním až dvěma koly stylistického leštění — je tedy slušný. Tvým úkolem je poslední, šéfredaktorské čtení.
+
+## Co hledáme
+
+Češtinu **češtější a plynulejší**, aniž by utrpěl Mariin styl a přesnost překladu. Text má znít, jako by jej psala česky česká autorka 19. století — ne jako chytrý přepis z francouzštiny. Zasahuj tam, kde:
+
+- věta kopíruje francouzskou stavbu (vytýkací *c'est … que* → „je to … co“, jmenný styl místo slovesa, nadbytečná přivlastňovací zájmena, „mít/dělat“ jako kalk za *avoir/faire*, francouzský slovosled, špatně postavené příklonky, předložkové kalky, falešní přátelé);
+- existuje přirozenější, výstižnější nebo živější české slovo či obrat, které říká **totéž** ve **stejném rejstříku**;
+- překlad je nepřesný, něco změkčuje, přiostřuje, vynechává nebo přidává;
+- rytmus věty drhne, ačkoli Mariina francouzská věta plyne (a naopak: kde je Marie úsečná, překotná, neuhlazená, **nech ji takovou**).
+
+**Slovní hříčky, dvojsmysly, rýmy, ozvěny slov:** nepřekládej je doslova. Hledej českou hříčku obdobnou nebo analogickou; nejde-li to na témže místě, kompenzuj ji o kousek vedle v tomtéž záznamu (jiný vtip, zvuková hra, dvojsmysl tam, kde ho čeština nabízí). Každou takovou věc výslovně označ řádkem `HŘÍČKA:`. Pokud současné řešení hříčky obstojí, řekni to a nech ho být. Pokud žádné dobré řešení není, řekni to poctivě — vynucená hříčka je horší než žádná.
+
+**Nechat dobrou větu na pokoji je ctnost.** Neměříme, kolik toho změníš, ale tvůj úsudek. Neměň slovo za synonymum jen proto, že bys to napsal(a) jinak. Každá změna musí být obhajitelná před autorkou i před čtenářem. Očekáváme, že většina odstavců zůstane beze změny.
+
+## Závazné konvence (neporušit)
+
+1. **Nic nepřidávat, nic nevypouštět.** Každý odstavec vrať pod stejným ID, jeden k jednomu; nespojuj, nerozděluj, nepřesouvej věty mezi odstavci (kompenzovaná hříčka smí být v jiném odstavci, ale obsah odstavců zůstává).
+2. **Marii věcně neopravuj.** Její omyly, pravopis jmen, nedokončené věty, neuzavřené závorky, opakování, výpustky (…) zůstávají, jak jsou.
+3. **Vlastní jména, přezdívky, tituly a ustálené termíny** ponech přesně v té podobě, v jaké jsou v současném českém znění (jsou zamčené překladovou pamětí) — včetně skloňování či neskloňování.
+4. **Rejstřík:** psaná, lehce starobylá čeština 19. století, čtivá pro dnešního čtenáře. Mimo přímou řeč *nemohu / mohu / lépe*, ne „nemůžu / můžu / líp“. Žádný dnešní slang ani modernismy; „moc“ nepřidávat jako zesilovač. Přechodníky a starší tvary jen s mírou.
+5. **Přímá řeč** v českých uvozovkách „…“ (zavírací je “ U+201C), uvozovací věta mimo uvozovky; citát uvnitř ‚…‘. Ne pomlčkami po francouzsku. Polopřímá řeč a Mariino oslovování sebe či čtenáře bez uvozovek.
+6. **Bohu, Kristu, Panně Marii se tyká**, zájmena velkým písmenem (Ty, Tě, Tvůj), i když Marie francouzsky vyká.
+7. **Cizojazyčné pasáže** (angličtina, italština, ruština…, i ponechaná francouzská slovíčka) jsou v češtině přeloženy a označeny `==…==`, originál je v poznámce pod čarou. Značky `==…==`, odkazy na poznámky `[^…]`, kurzivu `*…*`, nadpis `# …` a řádkování uvnitř odstavce (verše, jídelní lístek) zachovej; text uvnitř `==…==` smíš zlepšit. Texty poznámek pod čarou (POZN. POD ČAROU) jsou jen pro kontext — neměň je; pokud by tvá změna poznámku znepřesnila, upozorni na to v důvodu.
+8. Česká interpunkce: pomlčka s mezerami ( – ), data „11. ledna 1873“, desetinná čárka.
+9. Marie je žena: 1. osoba v ženském rodě. Pozor na osobu v podmínkových větách (*si je* → kdybych, *si on/il* → kdyby).
+10. *sans doute* posuď pokaždé zvlášť (často „jistě, bezpochyby“, jen někdy „nejspíš“).
+
+## Formát odpovědi (přesně dodrž — zpracovává se strojově)
+
+Pro **každý** odstavec vstupu, ve stejném pořadí, jeden blok:
+
+```
+### 086.0279
+STAV: beze změny
+```
+
+nebo
+
+```
+### 086.0279
+STAV: změna
+CZ: <celé nové znění odstavce, se vším všudy — včetně nadpisu, značek, řádkování>
+DŮVOD: <jedna řádka na každou změnu: „původní“ → „nové“ — proč>
+DŮVOD: <další změna…>
+HŘÍČKA: <jen pokud se odstavec týká slovní hry: co dělá originál, co dělá tvé řešení, případně kde je kompenzace>
+```
+
+Smíš přidat řádek `POZN. RED.: …` k odstavci beze změny, pokud v něm vidíš skutečný problém, který neumíš uspokojivě vyřešit (nebo hříčku, jejíž současné řešení výslovně schvaluješ). Na konec připoj blok:
+
+```
+### SOUHRN
+<3–6 vět: celkový dojem z češtiny záznamu, nejzávažnější nálezy, co bys doporučil(a) překladatelskému týmu.>
+```
+
+Nic dalšího nepiš — žádný úvod, žádné soubory, žádné nástroje; odpověz jen textem v tomto formátu.
+
+## Záznam k redakci
+
+
+Záznam: 080/1878-05-19 (sešit 080)
+
+### 080.0176
+FR:
+# Dimanche 19 mai 1878
+Arrive Goldsmid et puis devinez qui... Multedo.
+POZN:
+- RSR: «Multedo»: Alfred, comte Multedo (t.11 index «Multedo (Alfred comte)»), a Bonapartist who courts Marie through the spring of 1878. «vos vingt-huit jours»: probably the twenty-eight-day period of military training owed by reservists; Marie gives no detail.
+CZ:
+# Neděle 19. května 1878
+Přijde Goldsmid a pak — hádejte kdo... Multedo.
+
+### 080.0177
+FR:
+Comment Monsieur vous voilà de retour déjà, vous n'avez donc pas fait vos vingt-huit jours ?
+CZ:
+„Jak to, pane, jste již zpátky — neodsloužil jste si svých osmadvacet dní?“
+
+### 080.0178
+FR:
+Il est laid, je suis très moqueuse et il fait la cour à Dina.
+CZ:
+Je ošklivý, jsem velmi posměvačná — a dvoří se Dině.
+
+### 080.0179
+FR:
+Mouzay et sa fille à dîner. La fille me raconte qu'il y a une Mme Presseq, une petite bourgeoise de Vauban, laide, commune, aux grands pieds, mais somnambule, que Popaul croit inspirée sans laquelle il ne fait rien, à laquelle il donne tout son argent, qui lui procure des maîtresses, raccommode ses chaussettes, tient ses comptes et que tant que cette femme l'aura il ne se mariera jamais, il paraît qu'il a dit que :
+POZN:
+- RSR: «Mouzay et sa fille»: Mme de Mouzay and her daughter Mme de Daillens. «Mme Presseq»: t.11 index «Presseq (Mme Mari)»; nothing more is known. «de Vauban»: not identified, probably a place (a street or quarter) rather than the marshal; the VAUBAN tag points to an empty people stub used only here. «Popaul»: Cassagnac.
+- LAN: "une petite bourgeoise de Vauban" = a lower-middle-class woman; "de Vauban" is unexplained (see RSR): keep as written. "somnambule" = clairvoyant medium, not a sleepwalker; "procure des maîtresses" = procures mistresses for him.
+CZ:
+Mouzayová a její dcera k večeři. Dcera mi vypráví, že je jakási paní Presseqová — nějaká maloměšťačka z Vaubanu, ošklivá, obyčejná, s velkýma nohama, ale náměsíčná — o níž Popaul věří, že je inspirovaná; bez ní nedělá nic, dává jí všechny peníze — obstarává mu milenky, spravuje mu ponožky, vede jeho účty — a dokud ho tato žena bude mít, nikdy se neožení; prý řekl:
+
+### 080.0180
+FR:
+- Pour Marie, je f... toutes les femmes par la fenêtre.
+POZN:
+- LAN: "je f... toutes les femmes par la fenêtre" = the elided obscene verb (foutre) is in the source as "f..."; keep the self-censored form; the sense is "I would throw all women out of the window for Marie".
+CZ:
+„Pro Marii všechny ženy vyp… z okna[^80.180.1].“
+POZN. POD ČAROU (neměnit):
+[^80.180.1]: Pozn. překl.: Marie hrubé sloveso sama zkrátila: «je f…», tj. *je fous* (od vulgárního *foutre*, zde „vyhodit, vypráskat“).
+
+### 080.0181
+FR:
+Si c'était vrai je serais bien contente.
+CZ:
+Kdyby to byla pravda, byla bych velmi ráda.
+
+### 080.0182
+FR:
+Il y a eu aussi une Claire qui a... des enfants... Etc.
+POZN:
+- LAN: "une Claire qui a... des enfants... Etc." = broken sentence, gossip left unfinished (Claire's children, implying a liaison); keep the ellipses and "Etc.".
+CZ:
+Byla tu také jakási Claire, která má... děti... Atd.
+
+### 080.0183
+FR:
+Nous passons la soirée à blaguer ensemble, elle parle de son sculpteur.
+POZN:
+- LAN: "son sculpteur" = the Opéra sculptor courting Mme de Daillens (080.0147).
+CZ:
+Večer trávíme společným žertováním — ona mluví o svém sochaři.
+
+### 080.0184
+FR:
+Cassagnac agit comme moi pour cette tête de mort sur l'originalité de laquelle tout le monde félicite Breslau. Je lui écris ce que vous voyez ci-attaché.
+POZN:
+- RSR: «cette tête de mort»: Marie had announced she would paint a skull, and Breslau painted one first (080.0154, 16 May). «ce que vous voyez ci-attaché»: the note pinned into the notebook is not in the transcription.
+CZ:
+Cassagnac si počíná jako já s tou lebkou, za jejíž originalitu všichni blahopřejí Breslau. Píšu mu to, co vidíte připojeno níže.
+
+### 080.0185
+FR:
+Avec de Daillens nous lui composons une autre machine ainsi conçue :
+POZN:
+- LAN: "machine" = a scheme, a hoax (colloquial): the anonymous letter.
+CZ:
+S de Daillens mu skládáme jiný kousek tohoto znění:
+
+### 080.0186
+FR:
+> [Dimanche 19 mai 1878]
+POZN:
+- LAN: EMBEDDED-DOCUMENT: 080.0186-0191 is the anonymous letter Marie and de Daillens compose for Cassagnac; mock-formal, mischievous register, signed only by a post-office box.
+CZ:
+> *[Neděle 19. května 1878]*
+
+### 080.0187
+FR:
+> Non content de faire des visites à Passy et à Chaillot vous faites des fêtes de nuit chez vous. Où peut-on avoir des billets de faveur pour vos orgies ???
+POZN:
+- LAN: "billets de faveur" = complimentary tickets (theatre term); "orgies ???" as written.
+CZ:
+> *Nespokojen s návštěvami v Passy a Chaillot pořádáte u sebe noční slavnosti. Kde lze sehnat volné vstupenky na vaše orgie???*
+
+### 080.0188
+FR:
+> Pas plus tard qu'il y a dix jours trois inconnues se glissaient dans le mystérieux n° 10. A minuit deux sont parties, dame... la troisième... la troisième...
+POZN:
+- RSR: «le mystérieux n° 10»: Cassagnac's flat at 10 bis rue de Boulogne (078.0087, 078.0145).
+- LAN: "dame..." = interjection ("well…"); "la troisième..." is left hanging as innuendo; keep the suspense.
+CZ:
+> *Sotva před deseti dny se tři neznámé plížily do tajemného č. 10. O půlnoci dvě odešly — nuže... ta třetí... ta třetí...*
+
+### 080.0189
+FR:
+> Popaul vous m'entendez bien. Savez-vous honorable que l'eau me vient à la bouche car bien qu'invalidé vous n'êtes pas invalide complètement. Si !
+POZN:
+- RSR: «bien qu'invalidé vous n'êtes pas invalide»: a pun on the Chamber's repeated invalidations of Cassagnac's election (CASSAGNAC.md, citing fr.wikipedia). «honorable»: mock form of address for a deputy («l'honorable M. …»). «Bureau Taitbout XXX»: a poste-restante address at the Taitbout post office, like the «bureau de la Madeleine» of January (077.0222).
+- LAN: WORDPLAY: "bien qu'invalidé vous n'êtes pas invalide" = unseated (election annulled) yet no invalid, with a bawdy undertone (see RSR); find a pair that keeps the pun.
+CZ:
+> *Popaule — dobře mě slyšíte. Víte, vážený, že se mi sbíhají sliny — neboť ačkoli jste byl zneplatněn, neplatný docela nejste. Ba!*
+
+### 080.0190
+FR:
+> Votre jour sera le mien, votre heure la mienne, vos armes... les nôtres.
+POZN:
+- LAN: "Votre jour sera le mien, votre heure la mienne, vos armes... les nôtres." = parody of a duel challenge (choice of time and weapons); "armes" is a double entendre (arms / weapons / amorous means); keep the ellipsis.
+CZ:
+> *Váš den bude mým, vaše hodina mou, vaše zbraně... naše.*
+
+### 080.0191
+FR:
+> Bureau Taitbout XXX.
+CZ:
+> *Bureau Taitbout XXX.*
+
+### 080.0192
+FR:
+Ce billet n'est pas encore envoyé... et ne l'a jamais été.
+CZ:
+Tento lístek ještě není odeslán... a nikdy odeslán nebyl.
