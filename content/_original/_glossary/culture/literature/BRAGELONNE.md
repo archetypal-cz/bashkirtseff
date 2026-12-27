@@ -12,7 +12,7 @@ aliases:
 type: Culture
 category: culture/literature
 research_status: Moderate
-last_updated: 2026-10-10
+last_updated: 2026-12-27
 languages:
   - fr
 full_text:
@@ -40,6 +40,7 @@ For Marie *Bragelonne* is the great novel of the series, and Raoul is the standa
 - **11 April 1876 (057.0166).** The touchstone: she allows herself lying, she says, and seems a mad girl without principles or heart, "et pourtant tout ce qui n'est pas aussi pur et aussi honnête et aussi romanesque que *Le vicomte de Bragelonne* de Dumas, me choque."
 - **6 May 1876 (059.0812, 059.0815).** She leafs through it with the other Dumas (see the *Trois Mousquetaires* entry) and likes the "prélats turbulents et galants".
 - **29 June 1876 (062.0802).** She is "excessivement chagrinée quand je ne trouve pas cet amour pur, cet amour de Raoul de Bragelonne", the unselfish love she demands of others but, she says, does not feel herself; Bruschetti, who did not shoot himself after her refusal, is the contrary example. The note at this paragraph explains Raoul's death of grief.
+- **6 October 1876 (066.0689-0692).** "Me souvenant de Colbert et de Mazarin", she sends uncle Alexandre a messenger who is to come back three times a day and follow him everywhere until he hands over a map. The story is the chapter "Colbert": Le Tellier's clerk carries the queen mother's letter to Mazarin, and will not leave the cardinal's door until he has it back.
 - **11 May 1878 (080.0110).** Paul de Cassagnac "se prend pour d'Artagnan", with phrases copied from "Les Mousquetaires" or "Le vicomte de Bragelone".
 
 %% GLO_BRAGELONNE.0006 %%
