@@ -56,8 +56,8 @@ Branch `wave/2026-12-27-gloss-c`. The numbers in brackets are confidence. The we
 ### B-89: nothing changed
 - Open: the Dumas maxim at 084.0025 (0.5). The remaining points are in carnets 005, 020, 024 and 064.
 
-### B-92: (1) and (5) done (b7a839f542)
-- SOLOMINKA rewritten. She signs «Barbe Markevitch» (011.0208) and was baronne Derschau by 1883 (102.0060). The t.1 and t.2 indexes' «Marie Bogdanovna» is not her: that person is with the family on 6 July 1873 (006.0195), while Solominka was away from 15 June to 25 October. More likely Mlle Anitchkoff (030.0193, 0.7).
+### B-92: (5) done (b7a839f542); (1) done by gloss-a
+- SOLOMINKA: gloss-a rewrote the same entry (PR #24) more fully, so this branch leaves the file as on main to avoid a conflict; use gloss-a's version. It calls her forename «not settled». Evidence that could be added there: the «Marie Bogdanovna» who gives the t.1 and t.2 indexes their forename appears on 6 July 1873 (006.0195), while Solominka was away from 15 June (005.0282–0284) to 25 October (011.0254). So the name is not hers (0.85), and her signature «Barbe Markevitch» (011.0208) stands. More likely Mlle Anitchkoff (030.0193, 0.7).
 - DEMOISELLES_BASILEWSKY merged into BASILEWSKY. LA_PETITE_CORRESPONDANCE written. Stale line removed from MME_BASILEWSKY.
 - (3) the category of ALEXANDRE_DUMAS: see decisions. (7) press checks still need a browser (Gallica).
 
