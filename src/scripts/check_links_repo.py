@@ -31,6 +31,13 @@ case-insensitive filesystem -- the site builds and deploys on Linux, where
 `FOO.MD` and `FOO.md` are different files. `.md#anchor` and `.md "title"`
 targets are handled: the anchor/title is stripped before resolving.
 
+Empty-Overview lint (warning only, never changes the exit code): the site drops
+every `%% ... %%` span of a glossary entry (stripGlossaryComments in
+src/frontend/src/lib/content.ts), so reader prose written inside an RSR comment
+disappears without an error. scan_empty_overviews() strips the spans the same way
+and lists entries whose "## Overview" section, or whose whole body, has no text
+left. Retired entries (`status: retired`) are exempt.
+
 Prints per-tree distinct + instance counts and the broken-target list, then the
 glossary-internal section, then a grand total. Exits non-zero if ANY link
 anywhere is broken (CI-usable).
@@ -157,6 +164,55 @@ def scan_glossary(glossary=GLOSSARY):
     return instances, broken, unreadable
 
 
+COMMENT_RE = re.compile(r"%%[\s\S]*?%%")  # same span as stripGlossaryComments
+FRONTMATTER_RE = re.compile(r"\A---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|\Z)")
+RETIRED_RE = re.compile(r"^status:\s*[\"']?retired\b", re.M)
+OVERVIEW_RE = re.compile(r"^##[ \t]+Overview\b.*$", re.M)
+SECTION_END_RE = re.compile(r"^#{1,2}[ \t]", re.M)  # a ### subsection still belongs to the Overview
+NON_PROSE_RE = re.compile(r"^(?:#{1,6}[ \t].*|[ \t]*[-*_]{3,}[ \t]*)$", re.M)  # headings, rules
+
+
+def _has_prose(text):
+    return bool(NON_PROSE_RE.sub("", text.replace("%%", "")).strip())
+
+
+def empty_overview_reason(text):
+    """None if the entry reads fine (or is retired), else what the reader misses."""
+    fm = FRONTMATTER_RE.match(text)
+    if fm and RETIRED_RE.search(fm.group(1)):
+        return None
+    body = COMMENT_RE.sub("", text[fm.end():] if fm else text)
+    if not _has_prose(body):
+        return "no visible text at all"
+    overview = OVERVIEW_RE.search(body)
+    if not overview:
+        return None
+    section = body[overview.end():]
+    end = SECTION_END_RE.search(section)
+    if not _has_prose(section[:end.start()] if end else section):
+        return "Overview empty"
+    return None
+
+
+def scan_empty_overviews(glossary=GLOSSARY):
+    """[(entry path rel to glossary, reason)] for entries that render an empty Overview.
+
+    Unreadable files are already reported by scan_glossary().
+    """
+    flagged = []
+    for f in sorted(glob.glob(f"{glossary}/**/*.md", recursive=True)):
+        if os.path.basename(f) in SKIP:
+            continue
+        try:
+            text = open(f, encoding="utf-8").read()
+        except OSError:
+            continue
+        reason = empty_overview_reason(text)
+        if reason:
+            flagged.append((os.path.relpath(f, glossary), reason))
+    return flagged
+
+
 def run(quiet=False):
     total_broken = 0
     total_distinct = 0
@@ -189,6 +245,13 @@ def run(quiet=False):
                 print(f"            {v:>3}  {k}")
 
     print(f"{'TOTAL':>10}: {total_broken} broken, {total_distinct} distinct")
+    empty = scan_empty_overviews()
+    if empty:
+        print(f"WARN: {len(empty)} glossary entries show the reader an empty Overview"
+              " (empty, or its prose sits inside a %% ... %% comment)")
+        if not quiet:
+            for path, reason in empty:
+                print(f"            {path}: {reason}")
     if unreadable:
         print(f"\nUNREADABLE: {len(unreadable)} file(s) could not be scanned:")
         for u in unreadable:
@@ -214,6 +277,7 @@ def selftest():
     tmp = tempfile.mkdtemp(prefix="check_links_selftest_")
     cwd = os.getcwd()
     failures = []
+    total = 0
     try:
         os.chdir(tmp)
         core = f"{GLOSSARY}/people/core"
@@ -247,6 +311,8 @@ def selftest():
         ]))
 
         def expect(label, got, want):
+            nonlocal total
+            total += 1
             if got != want:
                 failures.append(f"{label}: got {got!r}, want {want!r}")
 
@@ -271,6 +337,25 @@ def selftest():
             "people/core/DINA.md  ->  /people/core/MAMAN.md",
         ])
 
+        # empty-Overview lint
+        fm = "---\nid: X\n---\n"
+        overviews = {
+            "prose": ("## Overview\n\n%% GLO_X.0002 %%\n%% t RSR: note %%\nProse.\n", None),
+            "prose in comment": ("## Overview\n\n%% t RSR: note\nProse.\n%%\n\n## Sources\n\n- x\n",
+                                 "Overview empty"),
+            "prose in subsection": ("## Overview\n\n### Name\n\nProse.\n", None),
+            "rule only": ("## Overview\n\n---\n\n# Other\n\nProse.\n", "Overview empty"),
+            "no Overview": ("# X\n\nProse.\n", None),
+            "comment-only body": ("# X\n\n%% t RSR: Prose. %%\n", "no visible text at all"),
+        }
+        for label, (body, want) in overviews.items():
+            expect(f"overview: {label}", empty_overview_reason(fm + body), want)
+        expect("overview: retired exempt",
+               empty_overview_reason("---\nid: X\nstatus: retired\n---\n## Overview\n"), None)
+        _write(f"{core}/EMPTY.md", fm + "## Overview\n\n%% t RSR: Prose. %%\n\n## Sources\n\n- x\n")
+        expect("overview: scan", [p for p, _ in scan_empty_overviews()],
+               ["people/core/EMPTY.md", "people/core/MAMAN.md"])
+
         # regex shapes in isolation
         shapes = {
             "](A.md)": "A.md",
@@ -290,7 +375,6 @@ def selftest():
 
     for f in failures:
         print(f"selftest FAIL: {f}")
-    total = 12
     print(f"selftest: {total - len(failures)}/{total} checks passed")
     return 1 if failures else 0
 
