@@ -1,0 +1,6 @@
+{
+ "un-meeting": {"src": "src/frontend/public/images/marie/works/un-meeting.jpg", "fg": "np.maximum(birefnet, isnet)", "max_side": 1000, "amp": 0.012},
+ "self-portrait": {"src": "src/frontend/public/images/marie/self-portrait.jpg", "fg": "np.maximum(birefnet, np.clip((depth-0.60)/0.08,0,1))", "max_side": 1000, "amp": 0.012},
+ "autoportrait-a-la-palette": {"src": "src/frontend/public/images/marie/works/autoportrait-a-la-palette.jpg", "fg": "np.maximum(birefnet, np.clip((depth-0.60)/0.08,0,1))", "max_side": 1000, "amp": 0.012},
+ "photo-marie": {"src": "content/_raw/images/og-candidates/photo-marie-wikimedia.jpg", "fg": "np.maximum(birefnet, isnet)", "max_side": 1000, "amp": 0.012, "window": [0.040, 0.027, 0.953, 0.970, 0.075], "rigid_fg": true}
+}
