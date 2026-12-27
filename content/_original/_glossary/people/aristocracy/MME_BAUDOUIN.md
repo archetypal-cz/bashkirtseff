@@ -3,20 +3,19 @@ id: MME_BAUDOUIN
 name: Mme Baudouin
 aliases:
   - Mme Baudouin
-  - Baudouin
+  - Mme Bauduin
 type: Person
 category: people/aristocracy
 research_status: Basic
-last_updated: 2026-03-06
+last_updated: 2026-12-27
 ---
-# Mme Baudouin
 
-## Basic Information
-- Type: people - aristocracy
-- Status: Stub entry (automatically generated)
+%% GLO_MME_BAUDOUIN.0001 %%
+## Overview
 
-## Description
-[No description available - stub entry created from diary references]
+%% GLO_MME_BAUDOUIN.0002 %%
+%% 2026-12-27T12:48:14 RSR: Stub replaced (B-09). The same family as «Jeanne Bauduin, l'amie de Bade» of 062.0336 (0.85): Marie introduces the mother by the daughter («vous savez la mère de Jeanne»). Mother of Marie's friend [Jeanne Baudouin](../mentioned/JEANNE_BAUDOUIN.md). %%
+## In Marie's diary
 
-## References in Diary
-[Multiple references found - needs research]
+%% GLO_MME_BAUDOUIN.0003 %%
+She spends the evening of 6 May 1878 with the family in Paris, the day before she leaves, while Marie talks «toute la soirée de mon mariage avec Gambetta» (080.0025).
