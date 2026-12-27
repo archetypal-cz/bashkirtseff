@@ -1,0 +1,533 @@
+{
+ "entry": "011/1873-10-23",
+ "items": [
+  {
+   "id": "011.0196",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "Tečka za uvozovkou („…měsíce“.) – po dvojtečce je citována celá věta, tečka patří dovnitř."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Identical wording; B punctuates the quoted full sentence the Czech way (full stop inside the closing quote), A copies the French placement."
+  },
+  {
+   "id": "011.0198",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "lost-wordplay",
+       "note": "„koňskými závazky“ / „závazek – oslí“: závazek není dostihový termín ani zasnoubení, pointa nevyzní a rozchází se s „přihláškami“ z 011.0196."
+      },
+      {
+       "type": "mistranslation",
+       "note": "„Tahle svatba“ – jde o zasnoubení/sňatek, svatba ještě nebyla."
+      },
+      {
+       "type": "unnatural",
+       "note": "čárka před „mezi koňskými závazky“ a spojení „koňské závazky“."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Pun engagement = race entry / betrothal. B and C recreate it as a near-rhyme přihlášky–ohlášky (banns), natural and true to Marie's jab; C's adjective pair koňskými–oslí makes the punchline land more cleanly than B's „přihláškami koní“. A repeats „závazek“, which means neither thing in Czech, so the joke dies."
+  },
+  {
+   "id": "011.0199",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Pojedu / Vyjedu si na koni – both faithful and idiomatic; difference is taste."
+  },
+  {
+   "id": "011.0201",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Only the word order of the marked Italian phrase differs; both fine."
+  },
+  {
+   "id": "011.0202",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„Jdeme na promenádu“ – jedou na koních, má být „jedeme“."
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„Jdeme na promenádu“ – jedou na koních, má být „jedeme“."
+      },
+      {
+       "type": "unnatural",
+       "note": "„skáčou, poskakují“ – caracolent splývá s předchozím slovesem, gradace se ztrácí."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A alone has the riders 'jedeme' and gives the horses 'rozjívení … tančí'; B flattens gais to 'veselí' and walks, C walks and doubles skáčou/poskakují."
+  },
+  {
+   "id": "011.0204",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„vypadá zdrcený“ – écrasé zde znamená zakřiknutý, ušlápnutý pod její nadvládou, ne zdrcený žalem."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Ušlápnutě' is exactly écrasé auprès d'elle; C's 'zdrcený' shifts it to grief. A avoids the vypadá/vypadá repetition, B's 'nás míjel' is equally good – a draw."
+  },
+  {
+   "id": "011.0205",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„nedívám nikomu do obličeje“ – česky se říká dívat se někomu do očí / do tváře; i slovosled je kostrbatý."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Regarder en face is the idiom 'dívat se do očí'; A's 'do obličeje' is a literalism."
+  },
+  {
+   "id": "011.0206",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„mají pohřební obličeje“ – nezvyklé spojení, zní přeloženě."
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "„zkroušené tváře“ – z oběšenců zbyla jen kajícnost; drsný obraz i humor zmizely."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "None keeps the hanged men, but A's 'tváří se jako na pohřbu' is a living Czech idiom of the same blackness; B is the same idea in a stiff noun phrase; C softens to mere contrition."
+  },
+  {
+   "id": "011.0207",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„za dva dny opouští Pau“ uvnitř uvozovek – telegram je v 1. osobě (telegrafické quitte = opouštím); 3. osoba v přímé citaci nedává smysl."
+      },
+      {
+       "type": "addition",
+       "note": "„že telegrafuje“ – přidané druhé „že“."
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C differ only in oznamuje/říká (taste). B puts a third-person verb inside the quoted telegram, which breaks the citation."
+  },
+  {
+   "id": "011.0210",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "lost-ambiguity",
+       "note": "„Visím v nejistotě“ – vykládá obraz; ztrácí se protiklad viset × spadnout."
+      },
+      {
+       "type": "register",
+       "note": "„co nejdřív“ – v psaném rejstříku „co nejdříve“."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Visím ve vzduchu' keeps the physical image that the next clause (worse than falling to the devil) depends on; B explains it away."
+  },
+  {
+   "id": "011.0211",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "Trojí sérieusement (vážně – velmi vážně – vážněji) zredukováno na „doopravdy … doopravdy, mnohem více“; „très“ vypadlo."
+      },
+      {
+       "type": "addition",
+       "note": "„mnohem“ není v originále."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The sentence lives on the insistent triple 'sérieusement'; A keeps the gradation, B dissolves it and drops 'très'."
+  },
+  {
+   "id": "011.0212",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "Zrušen zlom řádku uvnitř odstavce (před „Ach!“)."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "Zrušen zlom řádku uvnitř odstavce (před „Ach!“)."
+      },
+      {
+       "type": "unnatural",
+       "note": "„už nejsem inspirovaná“ – kalk; „chci si pamatovat“ bez předmětu."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B is the only one to keep the line break and reads well ('chci na něj vzpomínat'); A's wording is at least as good ('ten klid', 'trpět pro něj') but merges the lines; C adds calques."
+  },
+  {
+   "id": "011.0214",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "Anglická věta není označena ==…==."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "Anglická věta není označena ==…==."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Dříve / Dřív is too small to rank; both omit the ==…== marking of the English sentence."
+  },
+  {
+   "id": "011.0215",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "Čárka vtažena do kurzívy (*Rufus,*) – v originále je kurzívou jen jméno."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Same text; B keeps the italics exactly on the name as in the French, A pulls the comma inside."
+  }
+ ]
+}

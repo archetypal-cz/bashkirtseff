@@ -1,0 +1,497 @@
+{
+ "entry": "011/1873-10-23",
+ "items": [
+  {
+   "id": "011.0196",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Identical wording; B alone puts the full stop inside the quotes, as Czech requires for a complete quoted sentence after a colon. A very small difference."
+  },
+  {
+   "id": "011.0198",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 2,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "\"mezi koňskými závazky\" is not Czech for race entries; the reader cannot tell what is meant"
+      },
+      {
+       "type": "lost-wordplay",
+       "note": "\"závazek\" suggests neither a race entry nor a betrothal, so the joke does not land"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Pun on engagement (race entry / betrothal). A repeats one word, závazek, which fits neither sense; B and C use the echo přihlášky/ohlášky, which works in both. C also sets up koňskými against oslí and has the right collocation 'vzbudil senzaci'."
+  },
+  {
+   "id": "011.0199",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Vyjedu si na koni' is the idiomatic phrase for going out riding; 'Pojedu na koni' sounds like a choice of transport."
+  },
+  {
+   "id": "011.0201",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The only difference is the word order spolu kus cesty / kus cesty spolu; both are natural and faithful."
+  },
+  {
+   "id": "011.0202",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "\"Jdeme na promenádu\": they are on horseback and in a carriage, so \"jedeme\""
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "\"Jdeme na promenádu\": they are on horseback and in a carriage, so \"jedeme\""
+      },
+      {
+       "type": "unnatural",
+       "note": "\"skáčou, poskakují\" is tautological and loses \"caracolent\""
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A has the right verb for riders (jedeme), the frisky 'rozjívení' and a distinct 'tančí' for caracolent; C repeats itself with skáčou, poskakují, and both B and C make the party walk."
+  },
+  {
+   "id": "011.0204",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "\"zdrcený\" means devastated by grief or news, not crushed by a dominating partner"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Působí ušlápnutě' gives écrasé exactly and avoids repeating vypadá, which B does; C's 'zdrcený' changes the meaning."
+  },
+  {
+   "id": "011.0205",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Nikomu nedívám do očí' is the idiomatic equivalent of regarder en face, with better clitic order; A's 'do obličeje' is literal."
+  },
+  {
+   "id": "011.0206",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "\"zkroušené tváře\" (contrite) loses the gallows idiom and its bite"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A replaces the French idiom with a living Czech one; B keeps the image but is less idiomatic; C is a pale paraphrase with a different nuance."
+  },
+  {
+   "id": "011.0207",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "\"za dva dny opouští Pau\" puts the sender's own telegram in the third person, so it is unclear who leaves"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "In her own telegram Mme Markevitch speaks of herself, so 'opouštím' is right; oznamuje or říká is a matter of taste."
+  },
+  {
+   "id": "011.0210",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "lost-wordplay",
+       "note": "\"Visím v nejistotě\" explains the metaphor and weakens the hanging/falling image"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Marie plays on being suspended versus falling: A's 'visím ve vzduchu' keeps the physical image against 'spadnout k čertu', while B's 'visím v nejistotě' explains it away. A's 'co nejdříve' is also the written form."
+  },
+  {
+   "id": "011.0211",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "\"mnohem více\" breaks the insistent threefold sérieusement"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A keeps the threefold 'vážně… vážně, vážněji', which carries the insistence; B reads slightly more easily but drops the third repetition."
+  },
+  {
+   "id": "011.0212",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "line break before \"Ach!\" dropped"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "line break before \"Ach!\" dropped"
+      },
+      {
+       "type": "unnatural",
+       "note": "\"už nejsem inspirovaná\" is a calque"
+      },
+      {
+       "type": "unnatural",
+       "note": "\"chci si pamatovat\" without an object is flat for \"je veux m'en souvenir\""
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps the line break and has the precise 'chci na něj vzpomínat'; A is nearly as good but merges the lines; C has calques and the weak 'chci si pamatovat'."
+  },
+  {
+   "id": "011.0214",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Identical except that 'Dříve' is the written form, suited to this solemn warning; B's 'Dřív' is slightly more colloquial."
+  },
+  {
+   "id": "011.0215",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The texts are identical; only the comma's position relative to the italics differs."
+  }
+ ]
+}

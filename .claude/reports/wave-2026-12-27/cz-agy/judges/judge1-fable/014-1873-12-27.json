@@ -1,0 +1,463 @@
+{
+ "entry": "014/1873-12-27",
+ "items": [
+  {
+   "id": "014.0240",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "podřimovala / zadřímla / zadřímala and the elided 'jsem' are matters of taste; A mirrors the French imperfect, B and C sound a shade smoother with 'několikrát'."
+  },
+  {
+   "id": "014.0241",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "French narrates in the present (conduisons … je vais); B's 'Vezeme … pak jdu' keeps it, A's perfective 'Odvezeme' reads as future and breaks the sequence."
+  },
+  {
+   "id": "014.0242",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„vlny, které se valí na promenádu, které přinášejí“ – zdvojené „které“."
+      },
+      {
+       "type": "mistranslation",
+       "note": "„ti stojí na lavicích“ – se mettent debout = stoupají si."
+      },
+      {
+       "type": "omission",
+       "note": "„nevím co“ – vypadlo „plus“ (už nevím co)."
+      },
+      {
+       "type": "unnatural",
+       "note": "„špičkami svých deštníků“ – nadbytečné přivlastnění."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "Dvojtečka a „když“ za „podzimu“ – vnucuje volně plynoucí Mariině větě strukturu, kterou nemá."
+      },
+      {
+       "type": "unnatural",
+       "note": "„mluví nahlas, ukazujíce už nevím co v moři špičkami deštníků“ – přechodník a francouzský slovosled."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B resolves the English-tourists clause into natural finite Czech and is exact ('stoupají si', 'už nevím co', 'chtějí vypadat'); C is accurate but stiff there and restructures the opening; A has the doubled 'které', static 'stojí' and a dropped 'plus'."
+  },
+  {
+   "id": "014.0243",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "„unášeného šedkou“ – Mariin groteskní „rat“ (krysa) nahrazen obyčejným koněm s přidanou barvou; obraz v řadě draků a předpotopní lastury mizí."
+      },
+      {
+       "type": "grammar",
+       "note": "„s Merckem společně unášeni“ – emporté je singulár (on)."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„letěl jako šíp“ opakuje „jako šíp“ z dřívějška, kde originál střídá flèche / trait."
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "„unášeného šedkou“ – z krysy obyčejný kůň."
+      },
+      {
+       "type": "unnatural",
+       "note": "„nebo ještě za deště“, „Nebo ještě s malým italským markýzem“ – kalk ou encore."
+      },
+      {
+       "type": "grammar",
+       "note": "„unášeni“ – emporté je singulár."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps the rat that pulls the devil's carriage, the singular 'unášen' and natural 'nebo zas'; A has the nicest small touches (hájek, střela, Anebo) but tames the rat into a grey horse; C does that and adds the 'nebo ještě' calques."
+  },
+  {
+   "id": "014.0246",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„kulhavě stoupá a sestupuje s holí“, „jde se ztratit do vážírny“ – doslovné, těžkopádné."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 'o holi kulhá nahoru a dolů … a ztrácí se ve vážírně' is the same picture in living Czech; A transcribes the French construction."
+  },
+  {
+   "id": "014.0248",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„dráždivým smíchem“ – dráždivý má i význam vzrušující, svůdný; agaçant je tu prostě protivný, jdoucí na nervy."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Protivný' is unambiguously agaçant; 'dráždivý' is ambiguous and can read as alluring."
+  },
+  {
+   "id": "014.0249",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "„Letos,“ – přidáno, originál je úsečný."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Marie's line is a bare verbless stump; B pads it with an added 'Letos'."
+  },
+  {
+   "id": "014.0250",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„obléknu si … plášť a holínky“ – holínky se obouvají; navíc budoucí čas tam, kde originál vypráví v přítomném (marchons, je mets)."
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„obléknu si … plášť a holínky“ – holínky se obouvají; budoucí čas místo přítomného."
+      },
+      {
+       "type": "register",
+       "note": "„přístojně“ – zapadlý archaismus, dnešní čtenář mu sotva porozumí."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps the narrative present ('jdeme pěšky, beru si'), avoids the oblékat-holínky zeugma and has the natural 'si ho sundat'; A and C share the future tense and zeugma, and C's 'přístojně' is an archaism too far."
+  },
+  {
+   "id": "014.0252",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "register",
+       "note": "„tak dostaly taky něco“ – hovorové „taky“ a slovosled mimo přímou řeč."
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A keeps the written register and the impersonal 'on leur donna'; B slips into colloquial 'taky'."
+  },
+  {
+   "id": "014.0256",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„div se nezadusila a dlouho se dusila smíchem“ – opakování téhož slovesa, originál střídá s'étouffa / suffoquée."
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C vary 'nezadusila … zalykala' as the French does (přečetla/četla is taste); B repeats dusit."
+  },
+  {
+   "id": "014.0257",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "tuhle/tu, poduška/polštář and the position of 've snu' are all defensible; the biblical 'Kdo má uši, slyš' is identical."
+  },
+  {
+   "id": "014.0259",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Only náspu / náspů differs (French singular favours A, but in a nonsense sentence it is not worth a ranking)."
+  }
+ ]
+}

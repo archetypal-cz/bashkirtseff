@@ -1,0 +1,761 @@
+{
+ "entry": "058/1876-04-16",
+ "items": [
+  {
+   "id": "058.0081",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "\"na přímluvu\" makes the day an intercessor and \"snad\" adds a doubt absent from the French"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Z ohledu na' renders en faveur de clearly; B's 'pro' is terse and somewhat ambiguous; C invents an intercession and adds 'snad'."
+  },
+  {
+   "id": "058.0082",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "\"světla, jež bloumala, skla, jež se chvěla\" is stilted, and bare \"skla\" does not say window panes"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and C are clear and keep the parallel relative clauses; B's switch to jež and the vague 'skla' sound contrived."
+  },
+  {
+   "id": "058.0084",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "\"pozorovatelským pohledem\" is not idiomatic; the quotation cut off by a comma and dash is awkward"
+      },
+      {
+       "type": "modernism",
+       "note": "\"by se spekulovalo\" sounds like modern journalism"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's 'byly by z toho dohady' and 'zkoumavým pohledem' flow naturally; C's 'spřádali by domněnky' is a little ornate and lacks a clear subject; A is clumsy."
+  },
+  {
+   "id": "058.0086",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The Czech idiom is 'mnoho bych dala za to'; 'mnohé' means many particular things. A small difference."
+  },
+  {
+   "id": "058.0087",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A's 'hromů hromských' reproduces the comic doubling of 'bigre de bigre'; B is idiomatic but plainer and milder."
+  },
+  {
+   "id": "058.0088",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "\"Navštívily jsme\": the party includes Altamura and Walitsky, so \"navštívili\""
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "\"Navštívily jsme\": the party includes Altamura and Walitsky, so \"navštívili\""
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B has the correct mixed-gender agreement, 'mohutné' for massive and the smoothest syntax; A has the slightly calqued 'Park je něco obdivuhodného', and C is choppy with dashes."
+  },
+  {
+   "id": "058.0089",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Lze-li se tak vyjádřit' and 'lze-li tak říct' are equally good; nothing else differs in substance."
+  },
+  {
+   "id": "058.0091",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "\"moderní stavitelé\" narrows \"les modernes\" to builders"
+      },
+      {
+       "type": "unnatural",
+       "note": "\"stavitelé staví\" is a clumsy repetition"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A keeps 'Ne že bych…' for ce n'est pas que and the single breathless question; B splits the question and is a little flatter; C narrows les modernes to builders."
+  },
+  {
+   "id": "058.0093",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Ochočí' is exactly apprivoiser, in either construction; B's 'zkrotí' suggests subduing something wild rather than making it feel at home."
+  },
+  {
+   "id": "058.0094",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B keeps the casual 'on lui a dit de venir'; A condenses it into a more formal invitation with a clipped 'a pozvaly'."
+  },
+  {
+   "id": "058.0095",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "\"velmi slušných pánů\" means decent or well-behaved, not socially distinguished"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The point of très bien is social standing, which C states best and which makes 'vždyť' logical; B's 'distingovaných' is close, but 'malý Muliterno' may suggest a child; A's 'slušných' misses it."
+  },
+  {
+   "id": "058.0096",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "The versions differ only in punctuation and in holou/plešatou; no preference is worth defending."
+  },
+  {
+   "id": "058.0097",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Causer is 'povídat si', to chat; A's bare 'povídala jsem' feels incomplete. A small difference."
+  },
+  {
+   "id": "058.0098",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "\"v oblacích\" suggests bliss, not the haziness of \"dans le vague\""
+      },
+      {
+       "type": "mistranslation",
+       "note": "\"Bylo to\" changes the present \"C'est très drôle\" to the past"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A is closest, with a natural 'jako v mlze' and Marie's abrupt repetition intact; B adds a linking 'A' and has the weaker 'v oparu'; C shifts the sense and the tense."
+  },
+  {
+   "id": "058.0100",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "opening the paragraph with a dash makes the continuation look like a new line of dialogue or a list item"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A continues the interrupted sentence simply, as in the French; B's paired dashes, one opening the paragraph, are awkward."
+  },
+  {
+   "id": "058.0101",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Znamená všimnout si ho' has the natural clitic position; B's 'znamená si ho všimnout' is clumsier after the dash."
+  },
+  {
+   "id": "058.0103",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "Marie's own gloss on buggia is placed inside Pietro's quoted speech"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 3,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "convention",
+       "note": "Marie's own gloss on buggia is placed inside Pietro's quoted speech"
+      },
+      {
+       "type": "mistranslation",
+       "note": "\"nevěřím\" for the future \"je ne vous croirai pas\""
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "All three keep the bougies/buggia slip as svíčky and rely on the gloss and footnote. A keeps Marie's gloss outside Pietro's speech and has the lively 'samé svíčky'; B and C put the gloss in his mouth, and C also changes the tense."
+  },
+  {
+   "id": "058.0105",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 4,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B's fluent 'ach ne!' and C's broken 'ach! ne!' are both good; A's 'ah!' is less Czech. The differences are slight."
+  },
+  {
+   "id": "058.0106",
+   "versions": {
+    "A": {
+     "accuracy": 3,
+     "natural": 2,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "\"říká se vždy svíčky\" does not agree and reads as if one says the word \"svíčky\""
+      },
+      {
+       "type": "unnatural",
+       "note": "\"není spojení\" suggests a missing train or telephone line, not unreturned feeling"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "\"není spojení\" suggests a missing train or telephone line, not unreturned feeling"
+      }
+     ]
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "C"
+    ],
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "The joke reuses bougies for lies: C's 'říkáte vždy svíčky' echoes Pietro's phrase and 'žádná odezva' makes the lack of reciprocity clear. B keeps the joke grammatically but has the opaque 'spojení'; A garbles both."
+  },
+  {
+   "id": "058.0107",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "\"otupení dokonávám cigaretami\" is a stiff nominal construction"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A and B differ only in punctuation and end naturally; C's nominal ending is stilted for a tipsy, hasty confession."
+  },
+  {
+   "id": "058.0108",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "A has the more literal 'špinavost', B the more idiomatic 'není znát'; the merits balance."
+  }
+ ]
+}

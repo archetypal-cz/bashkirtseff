@@ -1,0 +1,360 @@
+{
+ "entry": "099/1883-05-17",
+ "items": [
+  {
+   "id": "099.0465",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„přepracovávala“ – těžkopádné, úřední sloveso pro prosté „refaisais“"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 5,
+     "errors": [
+      {
+       "type": "omission",
+       "note": "„ce soir“ – vypuštěno „večer“ (jen „Dnes večeřím“)"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "Identical except the verb and 'večer': B is complete and uses the natural 'předělávala'; C drops 'ce soir' (largely implied by 'večeřím'); A's 'přepracovávala' is clumsy."
+  },
+  {
+   "id": "099.0466",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "„vedle něj“ – vysvětlující vsuvka, která ve francouzštině není; vtip je dopovězen za Marii"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "addition",
+       "note": "„vedle něj“ – vysvětlující vsuvka"
+      },
+      {
+       "type": "register",
+       "note": "„roztomilá“ za „aimable“ – posun od zdvořilé vlídnosti ke koketnosti"
+      },
+      {
+       "type": "unnatural",
+       "note": "„Rámě do jídelny mi … nabízí“ – nepřirozený slovosled"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Wordplay (sourd / je ne le suis presque pas): B keeps Marie's dry ellipsis 'takže já skoro ne' without glossing; A and C land the joke but explain it with an added 'vedle něj'; C further shifts 'aimable' to 'roztomilá' and has an awkward opening."
+  },
+  {
+   "id": "099.0467",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 5,
+     "voice": 4,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "A"
+    ],
+    [
+     "B",
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Zkalený' renders the image of 'ternie' (dulled, tarnished) in a literary register; 'pošramocený' means battered and is more colloquial. 'aniž se' vs 'aniž by se' is taste."
+  },
+  {
+   "id": "099.0468",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„kluky mít nemohu“ – kalk „avoir les gamins“; česky sehnat / dostat"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Nelze sehnat' is the idiomatic, impersonal rendering of 'impossible d'avoir'; A's 'kluky mít nemohu' is a calque. B/C word order difference is too small to defend."
+  },
+  {
+   "id": "099.0470",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 3,
+     "voice": 3,
+     "errors": [
+      {
+       "type": "unnatural",
+       "note": "„a to s dostatečnou umírněností, aby to bylo uvěřitelné“ – těžký jmenný styl"
+      },
+      {
+       "type": "register",
+       "note": "„předstírám, že kritizuji … a to s dostatečnou umírněností“ – úředně strnulé"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B",
+     "C"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Naoko kritizuji … dost umírněně' is light and exact for 'affecte de critiquer … avec assez de modération'; A is nominal and stiff. B and C differ only in taste (dalo věřit / uvěřitelné; když / kdy)."
+  },
+  {
+   "id": "099.0471",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "softened",
+       "note": "„a není tomu tak…“ – uhlazuje a dopovídá Mariino utržené „et ça n'est pas…“"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "grammar",
+       "note": "„na možnost, sama o sobě lhostejnou“ – má být „samu o sobě“ (akuzativ)"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": true,
+   "reason": "Wordplay possibilité/impossibilité is kept identically by all (možnost/nemožnost; Jean/Jacques kept). B alone renders the cleft 'c'est ça qui' ('právě to') and has clean grammar; A smooths the broken-off clause; C's terse 'a to není…' is faithful but it has a case error ('sama')."
+  },
+  {
+   "id": "099.0473",
+   "versions": {
+    "A": {
+     "accuracy": 4,
+     "natural": 4,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„Takřka ho pokřivit“ – „pour ainsi dire“ není „téměř“; má být „takříkajíc“"
+      },
+      {
+       "type": "softened",
+       "note": "„mrzí mě“ za „je suis vexée“"
+      },
+      {
+       "type": "mistranslation",
+       "note": "„nějakého Cazina“ – „un Cazin“ = někdo formátu Cazina, ne „nějaký“ (znevažující)"
+      }
+     ]
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    },
+    "C": {
+     "accuracy": 4,
+     "natural": 3,
+     "voice": 4,
+     "errors": [
+      {
+       "type": "mistranslation",
+       "note": "„Takřka ho zkreslit“ – viz „pour ainsi dire“"
+      },
+      {
+       "type": "softened",
+       "note": "„mrzí mě“ za „vexée“"
+      },
+      {
+       "type": "mistranslation",
+       "note": "„nějakého Cazina“"
+      },
+      {
+       "type": "unnatural",
+       "note": "„Oč mi jde, je vytvořit si“ – kalk vytýkací konstrukce; „něco se porouchá“; „když by předtím v sobotu povečeřely“"
+      }
+     ]
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ],
+    [
+     "C"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "B gets the three points the others miss ('takříkajíc', 'takového Cazina', 'zlobí mě' for vexée) and reads naturally; A shares the misses but is otherwise fluent; C adds calqued, clumsy syntax."
+  },
+  {
+   "id": "099.0474",
+   "versions": {
+    "A": {
+     "accuracy": 5,
+     "natural": 4,
+     "voice": 5,
+     "errors": []
+    },
+    "B": {
+     "accuracy": 5,
+     "natural": 5,
+     "voice": 5,
+     "errors": []
+    }
+   },
+   "ranking": [
+    [
+     "B"
+    ],
+    [
+     "A"
+    ]
+   ],
+   "wordplay": false,
+   "reason": "'Přijít vniveč' is the Czech idiom; 'je všechno vniveč' is slightly off. The triple parallel is identical in both and well kept."
+  }
+ ]
+}
