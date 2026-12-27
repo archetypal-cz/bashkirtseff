@@ -60,9 +60,18 @@
   outline-offset: 2px;
 }
 @media (pointer: coarse) {
-  .design-bar button { min-height: 2.25rem; min-width: 2.25rem; }
+  .design-bar button { min-height: 2.75rem; min-width: 2.75rem; }
 }
-@media (max-width: 480px) {
+/* Phones: under the masthead, top right — clear of the end-of-entry actions
+   and other bottom controls (the footnote popover and the drawer stack above
+   it anyway). */
+@media (max-width: 639.98px) {
+  .design-bar {
+    top: calc(3.5rem + 0.5rem);
+    bottom: auto;
+    left: auto;
+    right: max(0.5rem, env(safe-area-inset-right));
+  }
   .design-bar__label { display: none; }
   .design-bar button { padding: 0 0.625rem; }
 }
