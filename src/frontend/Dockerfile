@@ -17,7 +17,7 @@ COPY src/shared/ ./src/shared/
 COPY src/frontend/package.json ./src/frontend/
 
 # Install all workspace dependencies from root
-RUN npm ci --workspace=@bashkirtseff/shared --workspace=bashkirtseff-frontend --legacy-peer-deps
+RUN npm ci --workspace=@bashkirtseff/shared --workspace=bashkirtseff-frontend
 
 # Build shared package first
 RUN npm run build -w @bashkirtseff/shared
