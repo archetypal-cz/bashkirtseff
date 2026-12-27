@@ -15,13 +15,14 @@
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/vue": "7.1.1",
     "@bashkirtseff/shared": "*",
-    "@fontsource-variable/cormorant": "^5.2.8",
-    "@fontsource-variable/inter": "^5.2.8",
-    "@fontsource/old-standard-tt": "^5.2.8",
+    "@fontsource-variable/cormorant": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/old-standard-tt": "^6.0.1",
     "@tailwindcss/vite": "^4.3.0",
     "@vite-pwa/astro": "^1.2.0",
+    "@vue/devtools-api": "^8.2.1",
     "astro": "7.4.1",
-    "pinia": "^3.0.4",
+    "pinia": "^4.1.1",
     "tailwindcss": "^4.3.0",
     "vue": "^3.5.45",
     "vue-i18n": "^11.4.18",
@@ -31,6 +32,6 @@
     "node": ">=22.12.0"
   },
   "devDependencies": {
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   }
 }

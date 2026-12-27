@@ -65,7 +65,7 @@ function entryCountLabel(count: number): string {
     </header>
 
     <!-- Letter navigation -->
-    <nav class="mb-8 flex flex-wrap gap-2" aria-label={t('a11y.alphabetNav')}>
+    <nav class="dz-letter-nav mb-8 flex flex-wrap gap-2" aria-label={t('a11y.alphabetNav')}>
       {allLetters.map(l => (
         <a
           href={withTrailingSlash(`${basePath}/${glossaryLetterSlug(l)}`)}
@@ -82,7 +82,7 @@ function entryCountLabel(count: number): string {
     </nav>
 
     <!-- Entries for this letter -->
-    <div class="grid gap-3">
+    <div class="dz-letter-list grid gap-3">
       {entries.map(entry => (
         <a
           href={withTrailingSlash(`${basePath}/${entry.id}`)}

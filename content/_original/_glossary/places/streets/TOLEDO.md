@@ -32,7 +32,7 @@ The Via Toledo is the old main shopping street of Naples, about 1.2 km long, run
 ## Not to be confused with
 
 %% GLO_TOLEDO.0006 %%
-Toledo in Spain, which Marie visits in October 1881 and spells "Tolède" (carnet 093). It is a different place.
+[Toledo in Spain](../cities/TOLEDO_SPAIN.md), which Marie visits in October 1881 and spells "Tolède" (carnet 093). It is a different place.
 
 %% GLO_TOLEDO.0007 %%
 ## Sources

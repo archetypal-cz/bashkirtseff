@@ -74,7 +74,7 @@ const worksPreview = getMarieWorks(lang.contentPath)
 
 <ReadingLayout title={`${t('glossary.title')} — ${t('diary.pageTitle')}`} lang={lang.urlPath}>
   <div class="max-w-4xl mx-auto">
-    <header class="summary-card rounded-lg p-5 mb-8">
+    <header class="dz-gloss-head summary-card rounded-lg p-5 mb-8">
       <nav class="mb-4 text-sm text-muted" aria-label={t('a11y.breadcrumb')}>
         <a href={withTrailingSlash(`/${lang.urlPath}`)} class="hover:text-accent">{diaryLabel}</a>
         <span class="mx-2">&rsaquo;</span>
@@ -124,7 +124,7 @@ const worksPreview = getMarieWorks(lang.contentPath)
         A&ndash;Z
       </h2>
     </div>
-    <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
+    <div class="dz-alpha-grid grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
       {letterCounts.map(({ letter, count }) => (
         <a
           href={withTrailingSlash(`${basePath}/${glossaryLetterSlug(letter)}`)}

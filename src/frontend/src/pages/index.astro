@@ -36,9 +36,12 @@ const homes = [['en', 'en'], ['fr', 'fr'], ['cs', 'cs'], ['uk', 'uk'], ['es', 'e
   <script>
     (function() {
       var saved;
+      // Carry a ?design=… preview switch (BaseLayout pre-paint script) through the redirect.
+      var dz = '';
+      try { var dv = new URLSearchParams(location.search).get('design'); if (dv !== null) dz = '?design=' + encodeURIComponent(dv); } catch(e) {}
       try { saved = localStorage.getItem('ui-language'); } catch(e) {}
       if (saved && ['cs', 'fr', 'en', 'uk', 'es'].indexOf(saved) !== -1) {
-        window.location.replace('/home/' + saved + '/');
+        window.location.replace('/home/' + saved + '/' + dz);
         return;
       }
       var browserLangs = navigator.languages || [navigator.language || navigator.userLanguage];
@@ -52,7 +55,7 @@ const homes = [['en', 'en'], ['fr', 'fr'], ['cs', 'cs'], ['uk', 'uk'], ['es', 'e
           break;
         }
       }
-      window.location.replace('/home/' + targetLang + '/');
+      window.location.replace('/home/' + targetLang + '/' + dz);
     })();
   </script>
   <noscript>
