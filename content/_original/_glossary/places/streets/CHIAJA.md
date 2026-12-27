@@ -24,7 +24,7 @@ The Riviera di Chiaia is the long street along the Naples seafront, lined with a
 
 %% GLO_CHIAJA.0004 %%
 - **April 1876.** "Nous demeurons sur la Chiaia, la promenade des Anglais de Naples" (058.0050).
-- **February-April 1877.** The family's hotel looks on to it, and much of the Larderel story happens in view of the windows: his carriage at the carnival corso (068.1143, 068.1325), the message "si avant onze heures tu seras à la Chiaja il t'arrivera tu sais quoi" (069.0641), the royal visit of 6 April with the street watered for the occasion (070.0152).
+- **February-April 1877.** The family's hotel looks on to it (068.1325), and much of the Larderel story happens there: he drives past in the February crowd (068.1143), her wager with herself, "si avant onze heures tu seras à la Chiaja il t'arrivera tu sais quoi" (069.0641), the royal visit of 6 April with the street watered for the occasion (070.0152).
 - **23 April 1877.** She watches it empty at dawn, then filling with mounted *carabinieri* and goats with bells (070.0844-0850).
 - **29 April 1877.** From Florence it looks "si débraillée malgré la Villa-Reale" (071.0067). In 1882 the name alone brings Naples back: "o Chiaja, o Opera !" (094.0389).
 

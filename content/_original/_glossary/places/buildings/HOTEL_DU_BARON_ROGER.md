@@ -16,7 +16,7 @@ last_updated: 2026-12-27
 
 %% GLO_HOTEL_DU_BARON_ROGER.0002 %%
 %% 2026-12-27T13:05:00 RSR: Identified from fr.wikipedia «Hôtel de Massa» (owners' list, 1853 and 1857). %%
-The Hôtel de Massa was an eighteenth-century town house on the Champs-Élysées, at the corner of the present rue La Boétie. In 1853 it was sold for 800,000 francs to the banker baron André Hélène Roger, whose wife was the widow of a Régnier de Massa; from 1857 her son, the third duc de Massa, and their son, the younger baron Roger, lived there. In 1928 the house was moved stone by stone to 38, rue du Faubourg-Saint-Jacques (Wikipedia, "Hôtel de Massa" and "Rue La Boétie").
+The Hôtel de Massa was an eighteenth-century town house on the Champs-Élysées, at the corner of the present rue La Boétie. In 1853 it was sold for 800,000 francs to the banker baron André Hélène Roger, whose wife was the widow of a Régnier de Massa; from 1857 her son, the third duc de Massa, and their son, the younger baron Roger, lived there. It was given to the State in 1928 for the Société des gens de lettres and moved stone by stone in 1929 to a plot by the Observatory gardens, 38, rue du Faubourg-Saint-Jacques (French Wikipedia, "Hôtel de Massa").
 
 %% GLO_HOTEL_DU_BARON_ROGER.0003 %%
 ## In Marie's Diary

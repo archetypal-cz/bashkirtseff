@@ -21,7 +21,7 @@ Fernande Hortense Cécile de Mertens (Brussels, 9 May 1850 - Marseille, 24 Janua
 
 %% GLO_FERNANDE_DE_MERTENS.0004 %%
 %% 2026-12-27T13:05:00 RSR: Salon catalogue read in the archive.org text of explicationdesou1877soci; search for «Mertens» and «Armstrong» in both archive.org copies (…soci, …salo) gives this one entry. %%
-Marie says the niece "a exposé au dernier salon" (073.0047, 18 July 1877). The catalogue of the 1877 Salon has a single exhibitor of the name: "MERTENS (Mlle Fernande de), née à Bruxelles, élève de M. Magaud", living in Marseille, no. 1485, a portrait (*Explication des ouvrages ... Salon de 1877*). No Armstrong is listed, which rules out the baroness's other niece, Blanche d'Armstrong, as the exhibitor.
+Marie says the niece "a exposé au dernier salon" (073.0047, 18 July 1877). The catalogue of the 1877 Salon has a single exhibitor of the name: "MERTENS (Mlle Fernande de), née à Bruxelles, élève de M. Magaud", living in Marseille, no. 1485, a portrait. It also gives a Paris address, "chez M. Carpentier, rue Halévy, 6", so she had a base in the city where Marie meets the niece (*Explication des ouvrages ... Salon de 1877*). No Armstrong is listed, which rules out the baroness's other niece, Blanche d'Armstrong, as the exhibitor.
 
 %% GLO_FERNANDE_DE_MERTENS.0005 %%
 ## In Marie's Diary

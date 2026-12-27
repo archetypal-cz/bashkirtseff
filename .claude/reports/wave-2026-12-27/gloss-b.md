@@ -30,7 +30,7 @@ Start-of-run check of 040–078 in cz, uk, en, fr: 0 broken links; tags equal to
 ## B-36
 - Done: MASSA covered three things. MASSA.md is now the town only (Massa Lubrense); new M_MASSA (the young man, tagged 060.0152, 060.0166, 062.0814; identity uncertain) and MASSA_CHAPEAUX (the hat house). CASTELLAMARE, CHIAJA, SCHININA written from the diary. «Chiaia» tagged at 058.0050, 058.0092, 058.0208, 059.0088. `dad13e00a5`
 - Open: (5) the «poète russe», «Mortes», the marquis, «le général». The last two are unnamed in the text.
-- Outside the slice: 019, 020, 021 still tag MASSA for the hat house (019.0253; 021.0043, 0068, 0159, 0173, 0327, 0545; 020.0504 is untagged). Retag to MASSA_CHAPEAUX.
+- Done after review (outside the slice, at the lead's request): 019.0253, 020.0504 and 021.0043, 0068, 0159, 0173, 0327, 0545 now tag MASSA_CHAPEAUX in all five trees.
 
 ## B-37
 - Done: GETTATURA.md written; tag added at its first mention, 069.0305. `f378dc5d05`, `6ed2ac9b34`
