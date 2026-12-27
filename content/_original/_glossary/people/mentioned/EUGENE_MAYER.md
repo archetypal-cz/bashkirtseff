@@ -6,7 +6,7 @@ aliases:
   - Meyer (Jacques)
   - le Meyer (Jacques)
 type: Person
-category: people/politicians
+category: people/mentioned
 research_status: Basic
 identity_uncertain: true
 last_updated: 2026-12-27
@@ -16,7 +16,7 @@ last_updated: 2026-12-27
 ## Overview
 
 %% GLO_EUGENE_MAYER.0002 %%
-%% 2026-12-27T12:31:17 RSR: New entry (B-48), split from MEYER, where this Paris journalist shared a file with an elderly man of Nice. Marcère's fall and La Lanterne: fr.wikipedia, «Eugène Mayer» and «Émile de Marcère». Mon Journal t.13 index: «Meyer (Jacques) : 148». Confidence 0.8. «Le Meyer (Jacques) qui a fait tomber M. de Marcère» (087.0015) is very probably Eugène Mayer (1843–1923), founder and director of the radical Paris daily *La Lanterne*. The newspaper's campaign against the Prefecture of Police forced the resignation of the Interior Minister, [Émile de Marcère](../mentioned/M_DE_MARCERE.md), on 3 March 1879 (French Wikipedia, «Eugène Mayer» and «Émile de Marcère»). %%
+%% 2026-12-27T12:31:17 RSR: New entry (B-48), split from MEYER, where this Paris journalist shared a file with an elderly man of Nice. Marcère's fall and La Lanterne: fr.wikipedia, «Eugène Mayer» and «Émile de Marcère». Mon Journal t.13 index: «Meyer (Jacques) : 148». Confidence 0.8. «Le Meyer (Jacques) qui a fait tomber M. de Marcère» (087.0015) is very probably Eugène Mayer (1843–1923), founder and director of the radical Paris daily *La Lanterne*. The newspaper's campaign against the Prefecture of Police forced the resignation of the Interior Minister, [Émile de Marcère](M_DE_MARCERE.md), on 3 March 1879 (French Wikipedia, «Eugène Mayer» and «Émile de Marcère»). %%
 ## In Marie's diary
 
 %% GLO_EUGENE_MAYER.0003 %%
