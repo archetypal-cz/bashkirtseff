@@ -12,7 +12,7 @@ aliases:
 type: Culture
 category: culture/literature
 research_status: Moderate
-last_updated: 2026-11-10
+last_updated: 2026-12-27
 languages:
   - fr
 full_text:
@@ -53,7 +53,7 @@ Marie reads Dumas's travel books at three moments, in three different volumes.
 
 %% GLO_IMPRESSIONS_DE_VOYAGE_DUMAS.0005 %%
 - **27 August 1873, on the journey from Paris to Nice** (008.0224): "Je lis, n'ayant rien d'autre, *Impression de voyage en Russie* par Dumas. Il y a des absurdités ! Il décrit Pierre le Grand comme un demi-dieu. Voilà un homme dont j'ai été amoureuse !" This is *Impressions de voyage. En Russie*, the only book she has with her.
-- **24 September 1876, Gavrontsi** (066.0422): "Je vais retrouver Rome par Dumas", a book she had not read before writing the pages on Rome. The book is not named. Dumas wrote about Naples and Pompeii in *Le Corricolo*, which fits her next sentence ("Pompeï et Naples"), but Rome is not specific to that volume; the identification is not settled.
+- **24 September 1876, Gavrontsi** (066.0422): "Je vais retrouver Rome par Dumas", a book she had not read before writing the pages on Rome. The book is not named. It is probably *Le Corricolo* (0.75): Naples and Pompeii fill most of it, which fits her next sentence ("Pompeï et Naples"), and its last chapters go on to Rome ("Route de Rome", "Une Visite à sa sainteté le pape Grégoire XVI"; contents of the Project Gutenberg text linked above).
 - **29 May 1877, Nice** (071.0486): "en lisant les voyages d'Alexandre Dumas j'ai trouvé que cet homme d'esprit était du même avis que moi" about the Medici Venus, "deux ans avant de lire la « Villa Palmieri »". The reference is to chapter VII of *La Villa Palmieri*, on the Uffizi, where Dumas says that anyone who does not admire the Medici Venus "jusqu'à l'idolâtrie" is regarded as an atheist or a heretic, and prefers the Apollino to her (fr.wikisource, *La Villa Palmieri*, ch. VII). Marie's own verdict was written in Florence on 15 September 1875 (043.0200) and is quoted in the research note at 071.0486.
 
 %% GLO_IMPRESSIONS_DE_VOYAGE_DUMAS.0006 %%
