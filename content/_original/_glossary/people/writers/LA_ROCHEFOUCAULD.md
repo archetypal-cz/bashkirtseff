@@ -14,7 +14,7 @@ last_updated: 2026-12-27
 ## Overview
 
 %% GLO_LA_ROCHEFOUCAULD.0002 %%
-%% 2026-12-27T12:44:29 RSR: Stub replaced (B-77). Mon Journal t.10 index «La Rochefoucauld (François, duc de), 293». Only the moralist belongs here; the tag at 104.0263 (a ball given by the La Rochefoucaulds in 1884) was removed. 073.0342 and 073.0347 also mean the family and still carry the tag. François, duc de La Rochefoucauld (1613–1680), author of the *Maximes*. Marie reads him at Nice in 1874–76 and is struck by how often he has said what she thinks. %%
+%% 2026-12-27T12:44:29 RSR: Stub replaced (B-77). Mon Journal t.10 index «La Rochefoucauld (François, duc de), 293». Only the moralist belongs here; the tag at 104.0263 (a ball given by the La Rochefoucaulds in 1884) was removed. 073.0342 and 073.0347 also mean the family; they are retagged in the parallel wave gloss-b (PR #25). François, duc de La Rochefoucauld (1613–1680), author of the *Maximes*. Marie reads him at Nice in 1874–76 and is struck by how often he has said what she thinks. %%
 ## In Marie's diary
 
 %% GLO_LA_ROCHEFOUCAULD.0003 %%

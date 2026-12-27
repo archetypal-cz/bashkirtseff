@@ -81,8 +81,8 @@ Branch `wave/2026-12-27-gloss-c`. The numbers in brackets are confidence. The we
 4. Should passages where Marie names herself carry a tag for the diarist? No policy found (B-77).
 
 ## For the other ranges
-- 073.0022 «une espèce de Séraphin» is tagged SERAPHINE; it is not her.
-- 073.0342 and 073.0347 mean the La Rochefoucauld family but are tagged with the moralist.
+- Done by gloss-b (PR #25): 073.0022 «une espèce de Séraphin» now tags SERAPHIN.
+- Done by gloss-b (PR #25): 073.0342 and 073.0347 now tag a new LA_ROCHEFOUCAULD_FAMILY. After both PRs are merged, 104.0263 (the family's ball, untagged here) can take that tag too.
 - 006.0195: «Marie Bogdanovna» is not Solominka (see B-92).
 
 ## Noticed, not changed
