@@ -14,7 +14,7 @@ last_updated: 2026-10-21
 
 ## Overview
 
-The Bashkirtseff–Babanine family's old gardener in Russia. Not the elderly Italian Meyer of Nice society in 1874 ([#Meyer](../mentioned/MEYER.md)).
+The Bashkirtseff–Babanine family's old gardener in Russia. Not the elderly Italian Meyer of Nice society in 1874 ([#Fritz_Meyer](../mentioned/FRITZ_MEYER.md)).
 
 ## References in Diary
 

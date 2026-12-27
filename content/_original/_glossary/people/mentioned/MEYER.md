@@ -6,24 +6,13 @@ aliases:
 type: Person
 category: people/mentioned
 research_status: Basic
-last_updated: 2026-03-06
+last_updated: 2026-12-27
+status: retired
+replaced_by: FRITZ_MEYER
 ---
-# Meyer
 
-**Research Status**: Basic
-**Last Updated**: 2025-07-05
-**Diary Coverage**: Up to 1874-01-24
+%% GLO_MEYER.0001 %%
+**Retired.** Merged into [#FRITZ_MEYER](FRITZ_MEYER.md) (`people/mentioned/FRITZ_MEYER.md`); use that entry instead.
 
-## Identity
-Elderly Italian gentleman in Nice society.
-
-## Diary References
-
-### 1874
-- **January 24**: At Beaux-Arts benefit, described as "le vieux Italien Meyer" (old Italian Meyer). Part of male contingent with Souvoroff group.
-
-## Context
-- Italian member of international society
-- Advanced age noted
-- Regular at social events
-- Associated with Souvoroff circle
+%% GLO_MEYER.0002 %%
+%% 2026-12-27T12:31:17 RSR: Retired by glossary-merge; content and links moved to FRITZ_MEYER. replaced_by: people/mentioned/FRITZ_MEYER.md. %%
