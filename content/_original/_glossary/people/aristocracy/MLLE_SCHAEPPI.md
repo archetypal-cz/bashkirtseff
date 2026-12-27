@@ -13,4 +13,4 @@ replaced_by: SCHAEPPI
 ---
 
 %% GLO_MLLE_SCHAEPPI.0001 %%
-**Retired.** Merged into [#SCHAEPPI](../mentioned/SCHAEPPI.md) (`people/mentioned/SCHAEPPI.md`); use that entry instead.
+**Retired.** Merged into [#SCHAEPPI](../artists/SCHAEPPI.md) (`people/mentioned/SCHAEPPI.md`); use that entry instead.

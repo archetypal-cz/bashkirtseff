@@ -121,7 +121,7 @@ Breslau's career shows what women artists could reach in the 1880s through the A
 - [#Rodolphe_Julian](../recurring/RODOLPHE_JULIAN.md) - school director who managed the rivalry
 - [#Robert_fleury](ROBERT_FLEURY.md) - Tony Robert-Fleury, teacher of both
 - [#Amelie](../mentioned/AMELIE_BEAURY_SAUREL.md) - Amélie Beaury-Saurel, fellow student ("d'Artagnan")
-- [#Schaeppi](../mentioned/SCHAEPPI.md) - Sophie Schaeppi, Swiss friend ("Porthos")
+- [#Schaeppi](SCHAEPPI.md) - Sophie Schaeppi, Swiss friend ("Porthos")
 - [#Sarah_Purser](../mentioned/SARAH_PURSER.md) - Irish student who reconciled them in 1879
 - [#Bastien_Lepage](../recurring/BASTIEN_LEPAGE.md) - painter both women admired
 - [#Mme_cartwright](../mentioned/MME_CARTWRIGHT.md) - patron who played them against each other
