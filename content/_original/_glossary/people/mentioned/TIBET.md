@@ -6,31 +6,13 @@ aliases:
 type: Person
 category: people/mentioned
 research_status: Basic
-last_updated: 2026-03-06
+last_updated: 2026-12-27
+status: retired
+replaced_by: TEBBITT
 ---
-# Tibet
 
-**Research Status**: Basic
-**Last Updated**: 2025-07-05
-**Diary Coverage**: Up to 1874-01-09
+%% GLO_TIBET.0001 %%
+**Retired.** Merged into [#TEBBITT](TEBBITT.md) (`people/mentioned/TEBBITT.md`); use that entry instead.
 
-## Overview
-
-Young man at the Howards' children's matinee who shows attention to Marie.
-
-## Social Activities
-
-- Attends the Howards' children's ball
-- Fans Marie during the cotillion
-- Part of the boys who stay late after the younger children leave
-
-## Name
-
-Unusual name - possibly a nickname or surname.
-
-## Research Needed
-
-- Full name
-- Nationality
-- Age
-- Family background
+%% GLO_TIBET.0002 %%
+%% 2026-12-27T12:29:34 RSR: Retired by glossary-merge; content and links moved to TEBBITT. replaced_by: people/mentioned/TEBBITT.md. %%

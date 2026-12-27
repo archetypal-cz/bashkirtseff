@@ -1,84 +1,40 @@
 ---
 id: SOLOMINKA
-name: Solominka
+name: Solominka (Mme Markevitch)
 aliases:
   - Markevitch
   - Mme Markevitch
   - Solominka
 type: Person
 category: people/mentioned
-research_status: Basic
-last_updated: 2026-10-03
+research_status: Moderate
+last_updated: 2026-12-27
 ---
-# Solominka
 
-**Research Status**: Basic
-**Last Updated**: 2025-06-30
-**Diary Coverage**: Up to 1874-01-01
+%% GLO_SOLOMINKA.0001 %%
+# Solominka (Mme Markevitch)
 
-## Overview
+%% GLO_SOLOMINKA.0002 %%
+%% 2026-12-27T12:30:02 RSR: rewritten from Marie's own text (B-09); the earlier stub guessed at a paid companion of unknown sex and nationality. Forename: the Mon Journal t.1 and t.2 indexes give «Markevitch (Mme Marie Bogdanovna), [Solominka]», but her telegram of 23 October 1873 is signed «Barbe Markevitch» (011.0208). Not settled. %%
+Mme Markevitch, a Russian lady of the Nice colony and an almost daily guest of the family from February 1873 to May 1875. Marie calls her *Solominka*, «straw» in Russian. Ten years later she explains the name herself: «la baronne Derschau qui n'est autre que Mme Markevitch dont j'ai souvent parlé en 1873 et 74 à Nice. Je l'appelais Solominka, ce qui veut dire brin de paille, elle était affreusement maigre» (102.0060, 24 October 1883). By then she was Baroness Derschau and lived in St Petersburg.
 
-Solominka appears frequently in Marie Bashkirtseff's 1873 diary as a regular companion and member of their social circle in Nice. The name suggests Russian or Eastern European origins, fitting with the expatriate community around the Bashkirtseffs.
+%% GLO_SOLOMINKA.0003 %%
+## In Marie's Diary
 
-## Role in Marie's Life
+%% GLO_SOLOMINKA.0004 %%
+- **February to June 1873.** She calls on Marie's mother (002.0037, 19 February), dines, goes to the theatre with the family, and on 4 April is «devenue un membre de la famille, bonne nature» (003.0189). In May she lodges on the floor below (004.0289). She talks to Marie of Miloradovitch as a match (004.0256). On 15 June she leaves for Russia with the Berlikoff family (005.0282).
+- **October 1873 to February 1874.** She was to winter in Pau, could not bear it for more than two days, and came back to Nice on 25 October (011.0254, 011.0255), staying with the family at first (011.0274). Pitou the monkey tears up her hats and she moves to Mme Daniloff's (012.0112). A margin note settles an abbreviation: «S veut dire Solominka ou Mme Markevitch» (013.0008). She leaves on 18 February 1874 in tears, and Marie, who had found her stupid, is sorry (016.0329).
+- **November 1874 to May 1875.** She is back by 16 November 1874 (025.0253). She brings the family the gossip about uncle Georges (027.0121) and news from Poltava (030.0221), and leaves Nice on 14 May 1875 (032.0437).
 
-Solominka appears to be:
-- **Regular Companion**: Frequently accompanies the family on outings
-- **Peer or Dependent**: Unclear if friend, relative, or companion
-- **Trusted Presence**: Included in family activities and discussions
+%% GLO_SOLOMINKA.0005 %%
+## Marie's changing opinion
 
-## Key Appearances
+%% GLO_SOLOMINKA.0006 %%
+Marie's kind words are often struck down by her own later margin notes: «Grande canaille, rusée et lâche, méchante vipère que cette Markevitch» (003.0190), «Vipère stupide que cette Solominka» (011.0290). In March 1874 she accuses her of slandering the family «pour toutes nos bontés» (017.0192), and in November she writes: «je me défie du serpent» (025.0262).
 
-### Social Activities
-- **December 15, 1873**: "maman, ma tante, moi, Dina, Solominka" - listed as part of the family group
-- **December 25, 1873**: Present during Christmas activities
-- **October 31, 1873**: Mentioned during the Halloween period
-- **November periods**: Regular presence in family activities
+%% GLO_SOLOMINKA.0007 %%
+## Tormosoff
 
-### Daily Life
-Solominka participates in:
-- Shopping expeditions
-- Social visits
-- Family outings
-- Holiday celebrations
-
-## Social Position
-
-The frequent casual mentions suggest Solominka was:
-- **Part of the Household**: More than a visitor
-- **Social Equal or Near-Equal**: Included in family activities
-- **Possible Companion**: May have been a paid companion or poor relation
-
-## Name Analysis
-
-"Solominka" (Соломинка in Russian) means "little straw" or "blade of straw":
-- Could be a nickname
-- Might indicate slight build or blonde hair
-- Possibly a diminutive of a longer name
-
-## Relationship Dynamics
-
-Solominka's position appears comfortable but subordinate:
-- Always listed after family members
-- Included but not central to decisions
-- Present but rarely the focus of entries
-
-## Historical Context
-
-In 19th century aristocratic households, it was common to have:
-- **Paid Companions**: Genteel women who provided company
-- **Poor Relations**: Family members taken in and supported
-- **Long-term Guests**: Friends in reduced circumstances
-
-Such figures occupied an ambiguous position:
-- Higher than servants
-- Lower than family
-- Included in daily life but dependent
-
-## Questions for Further Research
-
-- Was Solominka a first name, last name, or nickname?
-- What was their exact relationship to the Bashkirtseff family?
-- Were they Russian or of another nationality?
-- Did they remain with the family in later years?
-- Gender identity (the name could apply to either gender)
+%% GLO_SOLOMINKA.0008 %%
+%% [#Tormosoff](TORMOSOFF.md) %%
+In the winter of 1873–1874 she and M. Tormosoff are inseparable; Marie finds her «très inconvenante» with him (014.0137). In January 1876 Marie's mother recalls the end of the affair: he left her for «l'Américaine», and when he came back she would no longer know him (051.0342).
