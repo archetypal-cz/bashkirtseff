@@ -399,6 +399,43 @@ html[data-design="next"] header.site-header nav a { white-space: nowrap; }
 }
 /* The drawer is as tall as the visible viewport (mobile URL bar, PWA). */
 html[data-design="next"] .um-panel { height: 100dvh; }
+@media (min-width: 768px) {
+  /* From 768px the drawer floats (top 56px, 16px clearance below). */
+  html[data-design="next"] .um-panel { height: calc(100dvh - 72px); }
+}
+
+/* Drawer: contrast. The dark theme repainted the current entry's label in
+   parchment on the accent fill (~3.5:1); entry numbers sat at half opacity. */
+html[data-design="next"] .um-panel .contents-entry.is-current,
+html[data-design="next"] .um-panel .contents-entry.is-current:hover {
+  background: var(--accent-fill);
+  color: #fff;
+}
+html[data-design="next"] .um-panel .contents-entry.is-current .entry-title { color: #fff; }
+html[data-design="next"] .um-panel .entry-number { opacity: 1; color: var(--text-muted); }
+html[data-design="next"] .um-panel .contents-entry.is-current .entry-number { color: inherit; }
+html[data-design="next"] .um-panel .settings-preview { opacity: 1; color: var(--text-muted); }
+/* Edition swatches: paint the diagonal under the border too, so the 2px
+   border no longer shows a repeated sliver of the gradient. */
+html[data-design="next"] .um-panel .brand-btn {
+  background-origin: border-box;
+  background-repeat: no-repeat;
+}
+html[data-design="next"] .locale-dropdown { min-width: 11rem; }
+/* Paragraph sheet: signed-out actions lost their muted colour in the dark
+   theme (the theme rule outranked the modifier). */
+html[data-design="next"] .sheet-content .menu-item.menu-item--muted { color: var(--text-muted); }
+html[data-design="next"] .sheet-content { max-height: 80dvh; }
+@media (pointer: coarse) {
+  html[data-design="next"] .um-panel .font-btn,
+  html[data-design="next"] .um-panel .theme-btn,
+  html[data-design="next"] .um-panel .brand-btn,
+  html[data-design="next"] .um-panel .um-search-input { min-height: var(--dz-touch); }
+  html[data-design="next"] .um-panel .font-btn { min-width: var(--dz-touch); }
+  html[data-design="next"] .locale-dropdown .locale-option { min-height: var(--dz-touch); }
+  html[data-design="next"] .sheet-content .menu-item { min-height: var(--dz-touch); }
+  html[data-design="next"] .sheet-content { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}
 
 /* ============================================================================
    4. HOME
@@ -410,7 +447,8 @@ html[data-design="next"] .um-panel { height: 100dvh; }
     width: min(13rem, 62%);
     margin: 0 auto 1.5rem;
   }
-  html[data-design="next"] .dz-home-hero { padding-block: 2.75rem 2.25rem; }
+  html[data-design="next"] .dz-home-hero { padding-block: 2.75rem 1.5rem; }
+  html[data-design="next"] .dz-home-intro.dz-home-intro { padding-top: 1.25rem; }
   html[data-design="next"] .dz-home-intro,
   html[data-design="next"] .dz-home-carnets,
   html[data-design="next"] .dz-home-features,
@@ -422,8 +460,8 @@ html[data-design="next"] .um-panel { height: 100dvh; }
   html[data-design="next"] .dz-home-cta > a { width: min(100%, 16rem); text-align: center; }
 }
 @media (min-width: 640px) {
-  html[data-design="next"] .dz-home-hero { padding-block: 4.5rem 3.5rem; }
-  html[data-design="next"] .dz-home-intro { padding-block: 3rem; }
+  html[data-design="next"] .dz-home-hero { padding-block: 4.5rem 2.5rem; }
+  html[data-design="next"] .dz-home-intro { padding-block: 2rem 3rem; }
   html[data-design="next"] .dz-home-today { padding-block: 1rem 3.5rem; }
 }
 html[data-design="next"] .dz-home-hero h1,
@@ -534,3 +572,82 @@ html[data-design="next"] .glossary-report__btn {
 @media (pointer: coarse) {
   html[data-design="next"] .glossary-report__btn { min-height: var(--dz-touch); }
 }
+
+/* ============================================================================
+   7. STATIC PAGES & GLOSSARY, second pass
+   ============================================================================ */
+/* About / Marie / privacy / glossary article: the title, breadcrumb and
+   closing navigation were 768px wide around a 65ch prose column, so the
+   heading started ~92px left of the text it introduces. One reading axis. */
+@media (min-width: 768px) {
+  html[data-design="next"] article.max-w-3xl:has(> header.pb-6:first-child + .prose-diary),
+  html[data-design="next"] article.max-w-3xl:has(> .glossary-intro) {
+    max-width: min(65ch, 100%);
+    font-family: var(--font-serif); /* so 65ch measures as it does in .prose-diary */
+  }
+}
+html[data-design="next"] article.max-w-3xl:has(> header.pb-6:first-child + .prose-diary) > header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+html[data-design="next"] article.max-w-3xl:has(> header.pb-6:first-child + .prose-diary) > header > h1 {
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+/* Links in static prose were told apart by colour alone. */
+html[data-design="next"] article.max-w-3xl > header.pb-6:first-child + .prose-diary a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+/* Glossary index: three framed boxes in a row before the search. The intro
+   loses its card; the search takes the full column. */
+html[data-design="next"] .dz-gloss-head {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+html[data-design="next"] .dz-gloss-head::before { content: none; }
+html[data-design="next"] .dz-gloss-head ~ div > .glossary-search { max-width: none; }
+html[data-design="next"] .works-hub-card { margin-bottom: 1.25rem; }
+
+/* Glossary article: the notice, aliases, category and two outlined buttons
+   came before the subject. Quieter notice, one outlined action, larger title. */
+html[data-design="next"] .glossary-intro {
+  background: transparent;
+  border-left: 2px solid var(--border-color);
+  border-radius: 0;
+  padding-block: 0.25rem;
+  padding-left: 0.75rem;
+  color: var(--text-muted);
+}
+html[data-design="next"] .glossary-intro ~ header h1 {
+  font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.125rem);
+  line-height: 1.2;
+}
+html[data-design="next"] .glossary-report__btn {
+  border-color: transparent;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+html[data-design="next"] .glossary-filter-count { opacity: 1; }
+@media (pointer: coarse) {
+  html[data-design="next"] .glossary-search .clear-btn {
+    width: var(--dz-touch);
+    height: var(--dz-touch);
+    right: 3px;
+    display: grid;
+    place-items: center;
+  }
+  html[data-design="next"] .glossary-search .search-input { padding-right: 3.25rem; }
+  html[data-design="next"] .glossary-filter-btn { min-height: var(--dz-touch); }
+}
+
+/* Preview bar: on phones it sits under the masthead, where the UI-language
+   dropdown opens; step aside while that is open. */
+html[data-design-bar]:has(.locale-dropdown) .design-bar { visibility: hidden; }
