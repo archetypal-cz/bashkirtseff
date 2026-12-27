@@ -12,7 +12,7 @@ replaced_by: HOMER
 ---
 
 %% GLO_HOMERE.0001 %%
-**Retired.** Merged into [#HOMER](../writers/HOMER.md) (`people/mentioned/HOMER.md`); use that entry instead.
+**Retired.** Merged into [#HOMER](../writers/HOMER.md) (`people/writers/HOMER.md`); use that entry instead.
 
 %% GLO_HOMERE.0002 %%
-%% 2026-12-27T12:39:18 RSR: Retired by glossary-merge; content and links moved to HOMER. replaced_by: people/mentioned/HOMER.md. %%
+%% 2026-12-27T12:39:18 RSR: Retired by glossary-merge; content and links moved to HOMER. replaced_by: people/writers/HOMER.md. %%

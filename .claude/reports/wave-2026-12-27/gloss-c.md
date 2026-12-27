@@ -44,7 +44,7 @@ Branch `wave/2026-12-27-gloss-c`. The numbers in brackets are confidence. The we
 - Open, outside my range: GRAND_HOTEL tags that are probably the Paris hotel: 010.0145, 019.0178, 019.0228, 019.0388, 024.0123, 064.0227, 064.0394, 064.0533.
 
 ### B-67: sub-point 6 done (b1d1a32c3f)
-- MORGAN now means only the English schoolboy of 1874–75. 28 tags of 1878–84 moved to M_DE_MORGAN («Morgan de Mauricourt» in the indexes).
+- MORGAN now means only the English schoolboy of 1874–75. 28 tags of 1878–84 moved to M_DE_MORGAN (full name «de Morgan de Mauricourt», 078.0456; the duplicate M_DE_MORGAN_DE_MAURICOURT is merged into it).
 - HOMERE merged into HOMER, which moved to people/writers. MME_ARNAUD_DE_L_ARIEGE written.
 
 ### B-69: nothing changed; the moves and merges checked were already done
@@ -87,7 +87,7 @@ Branch `wave/2026-12-27-gloss-c`. The numbers in brackets are confidence. The we
 
 ## Noticed, not changed
 - Persons filed in culture/literature: LOUISE_MICHEL, MARY_STUART, MILORADOVITCH, M_OUSTIMOVITCH, LARCHER.
-- `just glossary-merge` leaves a duplicate tag in the translation trees when a paragraph already had the target tag (075.0119); `just tag-reconcile LANG CARNET --scope all --write` removes it.
+- `just glossary-merge` leaves a duplicate tag when a paragraph already had the target tag (075.0119, in `_original` and the translations). `just tag-reconcile` cleans only the translations; `_original` needs a hand fix.
 
 ## Gates
 - `just check-links-repo`: 0 broken. `just glossary-missing`: 0.

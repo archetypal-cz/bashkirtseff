@@ -13,4 +13,4 @@ replaced_by: REPUBLIQUE
 ---
 
 %% GLO_REPUBLIQUE_FRANCAISE.0001 %%
-**Retired.** Merged into [#REPUBLIQUE](../../culture/history/REPUBLIQUE.md) (`people/mentioned/REPUBLIQUE.md`); use that entry instead.
+**Retired.** Merged into [#REPUBLIQUE](../../culture/history/REPUBLIQUE.md) (`culture/history/REPUBLIQUE.md`); use that entry instead.
