@@ -28,10 +28,5 @@
   "license": "MIT",
   "dependencies": {
     "yaml": "^2.7.1"
-  },
-  "overrides": {
-    "@vite-pwa/astro": {
-      "astro": "7.4.1"
-    }
   }
 }
