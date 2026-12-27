@@ -40,5 +40,5 @@ Victor Emmanuel II of Savoy (1820-1878), King of Sardinia from 1849 and first Ki
 ## Sources
 
 %% GLO_VICTOR_EMMANUEL_II.0008 %%
-- Wikipedia, "Victor Emmanuel II".
+- Wikipedia, "Victor Emmanuel II" and "Rosa Vercellana".
 - Diary paragraphs as cited.
