@@ -247,7 +247,10 @@ just glossary-entry-report DINA    # Detailed report for an entry
 just glossary-stats                # Usage statistics
 just glossary-orphaned             # List entries with no references
 just glossary-missing              # List referenced entries that don't exist
+just check-links-repo              # Broken links in every tree; also warns about entries whose Overview renders empty
 ```
+
+**Reader prose goes outside `%% … %%`.** The site drops everything between two markers, so an Overview written inside an RSR note disappears without an error. `just check-links-repo` lists such entries as a `WARN` (it does not fail the run).
 
 ### Moving Entries (Recategorization)
 
@@ -268,11 +271,13 @@ The script:
 
 ### Merging Duplicate Entries
 
-Merge two glossary entries about the same entity. Uses Claude to intelligently combine content:
+Merge two glossary entries about the same entity. By default Claude combines the two bodies:
 
 ```bash
-just glossary-merge SOPHIE SOPHIE_DOLGIKOFF              # Merge (AI-powered content merge)
+just glossary-merge SOPHIE SOPHIE_DOLGIKOFF              # Merge (AI-powered content merge), source file deleted
 just glossary-merge SOPHIE SOPHIE_DOLGIKOFF --dry-run    # Dry run
+just glossary-merge SOPHIE SOPHIE_DOLGIKOFF --retire --simple --clean  # No AI; source kept as a retired stub
+just glossary-merge SOPHIE SOPHIE_DOLGIKOFF --retire --no-body         # Source is an empty auto-stub
 just glossary-duplicates                                 # Find potential duplicates
 ```
 
@@ -282,12 +287,20 @@ The script:
 1. Renames all `[#SOURCE]` links to `[#TARGET]` across all content files
 2. Updates frontmatter entity lists
 3. Calls `claude -p` to intelligently merge the content (deduplicates, preserves all facts)
-4. Deletes the source file
+4. Deletes the source file (unless `--retire` or `--no-delete`)
 
 Options:
-- `--simple` — Skip AI merge, use mechanical append instead
-- `--no-delete` — Keep source file after merge
+- `--retire` — Rewrite the source as a retired stub instead of deleting it: its frontmatter gains `status: retired` and `replaced_by: TARGET`, its body becomes "**Retired.** Merged into …". Old links and glossary URLs that still name the source keep working. Wins over the delete step. Prefer it when the source has been published or other branches may still link to it
+- `--simple` — Skip the AI merge; append the source body to the target mechanically. The same append is the fallback when the AI merge fails
+- `--clean` — Affects only that mechanical append, so use it with `--simple`: drops the source's `# Title`, renumbers its `GLO_SOURCE.NNNN` markers to continue the target's `GLO_TARGET` sequence, and leaves out the `---` rule before the merge note
+- `--no-body` — Keep none of the source's body and skip the AI merge; the target gets only a one-line RSR merge note. For empty stubs: the note says "no content kept: empty stub", so read the source first
+- `--no-delete` — Leave the source file as it is after the merge
 - `--verbose` — Show detailed output
+
+After a merge:
+- Read the target: an appended body can bring a second `## Overview` or repeat facts.
+- A paragraph that carried both tags can now carry the target twice. On each touched carnet run `just tag-reconcile LANG CARNET --scope all` (dry run), then with `--write`; it matches the tree's tags to `_original` and removes doubles. Fix doubles in `_original` by hand.
+- If the merge crosses people/places/culture, the id stays under its old key in `entities:`. Run `just entities-sync --apply --strict --carnet NNN,NNN` on the touched carnets.
 
 ### Format Maintenance
 
