@@ -3,7 +3,6 @@ id: LE_PAYS
 name: Le Pays
 aliases:
   - Le Pays
-  - ""le Pays""
   - journal de Paul de Cassagnac
 type: Culture
 category: culture/newspapers
