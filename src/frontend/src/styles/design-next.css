@@ -1,0 +1,659 @@
+/* ============================================================================
+   design-next.css — the `?design=next` preview
+   ============================================================================
+   A refinement pass over the current identity (same palette, same faces),
+   switched on by <html data-design="next"> — see the pre-paint script in
+   layouts/BaseLayout.astro. EVERY rule below is scoped to that attribute (or
+   to the preview bar, which is `hidden` outside preview mode), so the default
+   site is untouched. Selectors start with `html[data-design="next"]` so they
+   outrank component-scoped styles; the file is unlayered, so it also outranks
+   Tailwind utilities.
+
+   Hooks: classes prefixed `dz-` in the markup exist only for this file and
+   carry no style in the default design.
+   ============================================================================ */
+
+/* ── Preview bar (shown only in preview mode; not part of any design) ─────── */
+.design-bar {
+  position: fixed;
+  left: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  opacity: 0.92;
+}
+.design-bar__label {
+  padding: 0 0.375rem 0 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.625rem;
+  opacity: 0.7;
+}
+.design-bar button {
+  min-height: 2rem;
+  min-width: 2rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.design-bar button[aria-pressed="true"] {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.design-bar button:focus-visible {
+  outline: 2px solid var(--bg-primary);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .design-bar button { min-height: 2.75rem; min-width: 2.75rem; }
+}
+/* Phones: under the masthead, top right — clear of the end-of-entry actions
+   and other bottom controls (the footnote popover and the drawer stack above
+   it anyway). */
+@media (max-width: 639.98px) {
+  .design-bar {
+    top: calc(3.5rem + 0.5rem);
+    bottom: auto;
+    left: auto;
+    right: max(0.5rem, env(safe-area-inset-right));
+  }
+  .design-bar__label { display: none; }
+  .design-bar button { padding: 0 0.625rem; }
+}
+@media print {
+  .design-bar { display: none !important; }
+}
+
+/* ============================================================================
+   1. TOKENS
+   ============================================================================ */
+html[data-design="next"] {
+  /* The chapter head grows a little with the viewport (was a fixed 1.7rem). */
+  --entry-date-heading-size: clamp(1.75rem, 1.45rem + 1.3vw, 2.125rem);
+  /* Controls that sit in the text column: readable at rest, not only on hover. */
+  --dz-control-ink: var(--text-muted);
+  --dz-touch: 2.75rem; /* 44px */
+}
+
+/* ============================================================================
+   2. ENTRY — the reading page
+   ============================================================================ */
+
+/* 2.1 Arrival: less furniture between the masthead and Marie's first line. */
+html[data-design="next"] .dz-crumbs { margin-bottom: 0.875rem; }
+html[data-design="next"] .dz-entry-head { margin-bottom: 1rem; }
+html[data-design="next"] .dz-entry-bar { margin-bottom: 0.5rem; }
+html[data-design="next"] .entry-date-heading,
+html[data-design="next"] .prose-diary .entry-date-heading {
+  margin: 0.25rem 0 1.5rem;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+html[data-design="next"] .dz-entry-nav a {
+  min-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.25em;
+}
+/* Five edition chips + prev/carnet/next do not fit one row on small phones. */
+html[data-design="next"] .dz-entry-bar { flex-wrap: wrap; row-gap: 0.25rem; column-gap: 0.5rem; }
+html[data-design="next"] .dz-entry-nav { margin-left: auto; }
+@media (pointer: coarse) {
+  html[data-design="next"] .dz-entry-nav { gap: 0.5rem; }
+  html[data-design="next"] .dz-entry-nav > a,
+  html[data-design="next"] .dz-entry-nav > span {
+    min-height: var(--dz-touch);
+    min-width: var(--dz-touch);
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.25em;
+  }
+}
+
+@media (max-width: 639.98px) {
+  html[data-design="next"] .dz-crumbs { margin-bottom: 0.375rem; }
+  html[data-design="next"] .dz-entry-bar { margin-bottom: 0.125rem; }
+  html[data-design="next"] .dz-entry-head { margin-bottom: 0.5rem; }
+  html[data-design="next"] .entry-date-heading,
+  html[data-design="next"] .prose-diary .entry-date-heading { margin: 0 0 1rem; }
+  /* The carnet link repeats the breadcrumb; without it the edition chips and
+     the prev/next arrows share one row on a phone. */
+  html[data-design="next"] .dz-entry-nav > a:not([data-key-nav]) { display: none; }
+}
+@media (pointer: coarse) {
+  html[data-design="next"] .language-switcher .lang-link,
+  html[data-design="next"] .language-switcher .lang-current,
+  html[data-design="next"] .language-switcher .lang-unavailable {
+    min-width: 2.5rem;
+    min-height: var(--dz-touch);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* 2.2 Paragraph tools.
+   Wide screens: the pair moves out of the text block into the right margin,
+   level with the paragraph's first line, so nothing sits between paragraphs.
+   Narrow / touch: one right-aligned row with finger-sized targets; the
+   paragraph gap shrinks to pay for it. The flip control reads as the language
+   it leads to ("FR") instead of an ornament. */
+html[data-design="next"] .paragraph-toolbar-container .toolbar {
+  opacity: 1;
+  gap: 0.125rem;
+}
+html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__btn {
+  color: var(--dz-control-ink);
+  opacity: 1;
+}
+html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__btn:hover,
+html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__btn:focus-visible,
+html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__btn--active,
+html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__btn--has-tags {
+  color: var(--accent);
+  opacity: 1;
+}
+html[data-design="next"] .toolbar__fleur-glyph { display: none; }
+html[data-design="next"] .toolbar .toolbar__flip-label {
+  display: inline;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__btn--fleur {
+  font-size: 0.6875rem;
+  padding-inline: 0.375rem;
+}
+html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__btn--active {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@media (min-width: 800px) {
+  /* The toolbar row used to be the paragraph gap; a half-line of padding takes
+     its place (≈ one blank line between paragraphs with the 1.25rem margin). */
+  html[data-design="next"] .prose-diary .paragraph-toolbar-container {
+    padding-top: 0.625rem;
+  }
+  html[data-design="next"] .prose-diary .paragraph-toolbar-container .toolbar {
+    position: absolute;
+    top: calc(0.625rem + 0.1em);
+    right: auto;
+    left: calc(100% + 0.75rem);
+    min-height: 0;
+    flex-direction: row;
+  }
+  html[data-design="next"] .prose-diary .paragraph-toolbar-container .toolbar .toolbar__btn {
+    min-width: 2rem;
+    min-height: 2rem;
+    width: auto;
+    height: auto;
+    opacity: 1;
+  }
+}
+@media (min-width: 800px) {
+  /* A sentence split across paragraph IDs flows as one paragraph (para-join):
+     its parts' tools stack in the margin, one pair per part. */
+  html[data-design="next"] .prose-diary .para-join:not(:has(.is-flipped)) .paragraph-toolbar-container {
+    position: static;
+    padding-top: 0;
+  }
+  html[data-design="next"] .prose-diary .para-join:not(:has(.is-flipped)) .toolbar {
+    top: calc(var(--join-index, 0) * 2.125rem);
+    right: auto;
+  }
+}
+@media (max-width: 799.98px) and (pointer: coarse) {
+  html[data-design="next"] .prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont .toolbar {
+    right: calc(var(--join-index, 1) * 6rem);
+  }
+}
+@media (min-width: 800px) and (pointer: coarse) {
+  html[data-design="next"] .prose-diary .paragraph-toolbar-container .toolbar { gap: 0; left: calc(100% + 0.5rem); }
+  html[data-design="next"] .prose-diary .paragraph-toolbar-container .toolbar .toolbar__btn {
+    min-width: var(--dz-touch);
+    min-height: var(--dz-touch);
+  }
+  /* joined parts: one 44px pair per part, no overlapping targets */
+  html[data-design="next"] .prose-diary .para-join:not(:has(.is-flipped)) .toolbar {
+    top: calc(var(--join-index, 0) * 2.875rem);
+  }
+}
+@media (max-width: 799.98px) {
+  html[data-design="next"] .prose-diary .paragraph-toolbar-container .toolbar .toolbar__btn {
+    min-width: 2rem;
+    min-height: 1.75rem;
+    width: auto;
+    height: auto;
+  }
+}
+@media (max-width: 799.98px) and (pointer: coarse) {
+  html[data-design="next"] .prose-diary .paragraph-toolbar-container .toolbar {
+    margin-right: -0.5rem;
+  }
+  html[data-design="next"] .prose-diary .paragraph-toolbar-container .toolbar .toolbar__btn {
+    min-width: var(--dz-touch);
+    min-height: var(--dz-touch);
+  }
+  /* The 44px row replaces most of the old paragraph gap (20px + 32px row). */
+  html[data-design="next"] .prose-diary > .paragraph-container > div,
+  html[data-design="next"] .prose-diary > .para-kind-group > .para-chain > .paragraph-container > div {
+    margin-bottom: 0.125rem;
+  }
+}
+
+@media (max-width: 799.98px) {
+  /* The flipped slip rises into the tool row: no painted square on top of it. */
+  html[data-design="next"] .paragraph-toolbar-container .toolbar .toolbar__btn--active {
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* Editors' notes: a slim rule marks the editorial voice as an aside (a run
+   of notes grouped by the renderer gets one continuous rule). */
+html[data-design="next"] .prose-diary .para-kind-editorial {
+  border-inline-start: 2px solid color-mix(in srgb, var(--text-muted) 30%, transparent);
+  padding-inline-start: 0.875rem;
+}
+
+/* 2.3 End of entry: continuing to the next day is the obvious action. */
+html[data-design="next"] .dz-entry-endnav {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+html[data-design="next"] .dz-entry-endnav > a {
+  min-height: var(--dz-touch);
+  display: inline-flex;
+  align-items: center;
+}
+html[data-design="next"] .dz-endnav-next {
+  padding: 0 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--accent-fill, var(--accent));
+  color: #fff;
+  font-weight: 500;
+  justify-content: center;
+}
+html[data-design="next"] .dz-endnav-next:hover {
+  color: #fff;
+  filter: brightness(1.08);
+}
+html[data-design="next"] .dz-endnav-prev { color: var(--text-secondary); }
+html[data-design="next"] .dz-endnav-prev:hover { color: var(--accent); }
+@media (max-width: 639.98px) {
+  html[data-design="next"] .dz-entry-endnav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  html[data-design="next"] .dz-entry-endnav > .dz-endnav-next {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 3.25rem;
+    font-size: 1rem;
+  }
+  html[data-design="next"] .dz-entry-endnav > .dz-endnav-prev { grid-column: 1; grid-row: 2; }
+  html[data-design="next"] .dz-entry-endnav > .dz-endnav-up { grid-column: 2; grid-row: 2; justify-content: flex-end; text-align: right; }
+  html[data-design="next"] .dz-entry-endnav > div { display: none; }
+}
+
+/* 2.4 Footnotes: a marker you can see and hit, a popover you can close. */
+html[data-design="next"] .footnote-ref {
+  font-weight: 600;
+  font-size: 0.8em;
+  padding: 4px 3px;
+}
+@media (pointer: coarse) {
+  html[data-design="next"] .footnote-ref::after { inset: -10px -12px; }
+}
+html[data-design="next"] .footnote-popover {
+  max-width: min(28rem, calc(100vw - 2rem));
+}
+html[data-design="next"] .footnote-popover-body {
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+html[data-design="next"] .footnote-popover-content { padding-right: 2rem; }
+html[data-design="next"] .fn-close {
+  top: 0;
+  right: 0;
+  width: var(--dz-touch);
+  height: var(--dz-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.375rem;
+}
+
+/* ============================================================================
+   3. HEADER & MENU
+   ============================================================================ */
+
+/* The 5-item nav wrapped ("O projektu" on two lines) between 768 and ~900px. */
+html[data-design="next"] header.site-header nav a { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 959.98px) {
+  html[data-design="next"] header.site-header nav { gap: 0.875rem; font-size: 0.9375rem; }
+  html[data-design="next"] #site-title { font-size: 1.0625rem; }
+  html[data-design="next"] header.site-header .site-title-dates { display: none; }
+}
+/* Phone: the title sets on two tidy lines instead of crowding the controls. */
+@media (max-width: 479.98px) {
+  html[data-design="next"] #site-title {
+    display: block;
+    max-width: 9.5rem;
+    font-size: 1rem;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}
+/* Finger-sized masthead controls. */
+@media (pointer: coarse) {
+  html[data-design="next"] header.site-header .locale-toggle,
+  html[data-design="next"] header.site-header .offline-status-btn {
+    min-height: var(--dz-touch);
+    min-width: var(--dz-touch);
+    justify-content: center;
+  }
+  html[data-design="next"] header.site-header .unified-menu-toggle {
+    height: var(--dz-touch);
+    min-width: var(--dz-touch);
+    border-radius: 999px;
+    justify-content: center;
+  }
+  html[data-design="next"] .um-panel .um-close {
+    width: var(--dz-touch);
+    height: var(--dz-touch);
+    margin-right: -0.375rem;
+  }
+  html[data-design="next"] .um-panel .um-section-header { min-height: 3rem; }
+  html[data-design="next"] .um-panel .um-nav-link,
+  html[data-design="next"] .um-panel .contents-entry,
+  html[data-design="next"] .um-panel .history-item { min-height: var(--dz-touch); align-items: center; }
+}
+/* The drawer is as tall as the visible viewport (mobile URL bar, PWA). */
+html[data-design="next"] .um-panel { height: 100dvh; }
+@media (min-width: 768px) {
+  /* From 768px the drawer floats (top 56px, 16px clearance below). */
+  html[data-design="next"] .um-panel { height: calc(100dvh - 72px); }
+}
+
+/* Drawer: contrast. The dark theme repainted the current entry's label in
+   parchment on the accent fill (~3.5:1); entry numbers sat at half opacity. */
+html[data-design="next"] .um-panel .contents-entry.is-current,
+html[data-design="next"] .um-panel .contents-entry.is-current:hover {
+  background: var(--accent-fill);
+  color: #fff;
+}
+html[data-design="next"] .um-panel .contents-entry.is-current .entry-title { color: #fff; }
+html[data-design="next"] .um-panel .entry-number { opacity: 1; color: var(--text-muted); }
+html[data-design="next"] .um-panel .contents-entry.is-current .entry-number { color: inherit; }
+html[data-design="next"] .um-panel .settings-preview { opacity: 1; color: var(--text-muted); }
+/* Edition swatches: paint the diagonal under the border too, so the 2px
+   border no longer shows a repeated sliver of the gradient. */
+html[data-design="next"] .um-panel .brand-btn {
+  background-origin: border-box;
+  background-repeat: no-repeat;
+}
+html[data-design="next"] .locale-dropdown { min-width: 11rem; }
+/* Paragraph sheet: signed-out actions lost their muted colour in the dark
+   theme (the theme rule outranked the modifier). */
+html[data-design="next"] .sheet-content .menu-item.menu-item--muted { color: var(--text-muted); }
+html[data-design="next"] .sheet-content { max-height: 80dvh; }
+@media (pointer: coarse) {
+  html[data-design="next"] .um-panel .font-btn,
+  html[data-design="next"] .um-panel .theme-btn,
+  html[data-design="next"] .um-panel .brand-btn,
+  html[data-design="next"] .um-panel .um-search-input { min-height: var(--dz-touch); }
+  html[data-design="next"] .um-panel .font-btn { min-width: var(--dz-touch); }
+  html[data-design="next"] .locale-dropdown .locale-option { min-height: var(--dz-touch); }
+  html[data-design="next"] .sheet-content .menu-item { min-height: var(--dz-touch); }
+  html[data-design="next"] .sheet-content { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}
+
+/* ============================================================================
+   4. HOME
+   ============================================================================ */
+@media (max-width: 639.98px) {
+  /* The floated portrait left ~175px for prose: two-word lines, hyphen stacks. */
+  html[data-design="next"] .dz-home-portrait {
+    float: none;
+    width: min(13rem, 62%);
+    margin: 0 auto 1.5rem;
+  }
+  html[data-design="next"] .dz-home-hero { padding-block: 2.75rem 1.5rem; }
+  html[data-design="next"] .dz-home-intro.dz-home-intro { padding-top: 1.25rem; }
+  html[data-design="next"] .dz-home-intro,
+  html[data-design="next"] .dz-home-carnets,
+  html[data-design="next"] .dz-home-features,
+  html[data-design="next"] .dz-home-closing { padding-block: 2.5rem; }
+  html[data-design="next"] .dz-home-today { padding-block: 0.5rem 2.5rem; }
+  html[data-design="next"] .dz-home-carnets h2,
+  html[data-design="next"] .dz-home-features h2 { margin-bottom: 1.5rem; }
+  html[data-design="next"] .dz-home-cta { gap: 0.75rem; }
+  html[data-design="next"] .dz-home-cta > a { width: min(100%, 16rem); text-align: center; }
+}
+@media (min-width: 640px) {
+  html[data-design="next"] .dz-home-hero { padding-block: 4.5rem 2.5rem; }
+  html[data-design="next"] .dz-home-intro { padding-block: 2rem 3rem; }
+  html[data-design="next"] .dz-home-today { padding-block: 1rem 3.5rem; }
+}
+html[data-design="next"] .dz-home-hero h1,
+html[data-design="next"] .dz-home-hero p { text-wrap: balance; }
+
+/* ============================================================================
+   5. YEARS OVERVIEW · YEAR · CARNET
+   ============================================================================ */
+/* A finished year needs no progress bar: twelve identical full bars hid the
+   two years that are not complete. Unfinished years keep a thinner one. */
+html[data-design="next"] .dz-year-progress[data-dz-complete] > div:first-child { display: none; }
+html[data-design="next"] .dz-year-progress[data-dz-complete] { margin-top: 0.375rem; }
+html[data-design="next"] .dz-year-progress > div:first-child { height: 3px; }
+html[data-design="next"] .dz-year-card { padding: 1.25rem 1.5rem; }
+
+@media (max-width: 639.98px) {
+  /* Bring the first year (the reason for the page) into the first screen. */
+  html[data-design="next"] .dz-years-summary { padding: 1rem; margin-bottom: 1rem; }
+  html[data-design="next"] .dz-years-summary h1 { font-size: 1.625rem; margin-bottom: 0.5rem; }
+  html[data-design="next"] .dz-years-summary > p { font-size: 0.9375rem; line-height: 1.5; margin-bottom: 0.875rem; }
+  html[data-design="next"] .dz-years-summary > div { margin-bottom: 0.75rem; }
+  html[data-design="next"] .dz-years-summary > div:last-child { margin-bottom: 0; }
+  html[data-design="next"] .dz-lang-chips { gap: 0.375rem; }
+  html[data-design="next"] .dz-lang-chips > a,
+  html[data-design="next"] .dz-lang-chips > span { padding: 0.5rem 0.75rem; min-height: var(--dz-touch); }
+  html[data-design="next"] .dz-preface-card { padding: 1rem; margin-bottom: 1rem; }
+  html[data-design="next"] .dz-year-card { padding: 1rem 1.125rem; }
+
+  html[data-design="next"] .dz-carnet-summary { padding: 1rem; }
+  html[data-design="next"] .dz-entry-list > a { padding: 0.875rem 1rem; }
+}
+/* Calendar: finger-sized days on touch screens. */
+@media (pointer: coarse) {
+  html[data-design="next"] .calendar-compact .calendar-day { height: var(--dz-touch); font-size: 0.8125rem; }
+  html[data-design="next"] .carnet-calendar .calendar-compact { max-width: 21rem; flex: 1 1 19.5rem; }
+}
+
+/* ============================================================================
+   6. GLOSSARY
+   ============================================================================ */
+/* Letter page: the single implicit grid column grew to the longest (truncated)
+   name and pushed the page ~200px wider than a phone. */
+html[data-design="next"] .dz-letter-list { grid-template-columns: minmax(0, 1fr); }
+/* Entry page: an unbroken source URL in the image credit overflowed by 9px. */
+html[data-design="next"] .glossary-figure-credit,
+html[data-design="next"] .glossary-figure figcaption { overflow-wrap: anywhere; }
+
+@media (pointer: coarse) {
+  html[data-design="next"] .dz-letter-nav { gap: 0.375rem; }
+  html[data-design="next"] .dz-letter-nav > a { width: var(--dz-touch); height: var(--dz-touch); font-size: 1rem; }
+  html[data-design="next"] .glossary-intro__close { width: var(--dz-touch); height: var(--dz-touch); top: 0; right: 0; }
+  html[data-design="next"] .glossary-intro { padding-right: 2.75rem; }
+}
+@media (max-width: 639.98px) {
+  html[data-design="next"] .dz-gloss-head { padding: 1rem; margin-bottom: 1.25rem; }
+  html[data-design="next"] .dz-gloss-head h1 { font-size: 1.625rem; margin-bottom: 0.375rem; }
+  html[data-design="next"] .dz-alpha-grid { grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr)); gap: 0.375rem; }
+  html[data-design="next"] .glossary-intro { font-size: 0.8125rem; padding-block: 0.625rem; margin-bottom: 1rem; }
+}
+/* Paragraph "⋮" on glossary entries sat on the last word of the first line;
+   it moves into the margin where there is one, and gets a real target. */
+html[data-design="next"] .dz-gloss-tools { opacity: 1; }
+html[data-design="next"] .dz-gloss-tools .menu-toggle { min-width: 2rem; min-height: 2rem; justify-content: center; }
+@media (min-width: 800px) {
+  html[data-design="next"] .dz-gloss-tools { top: -0.125rem; right: -2.5rem; }
+}
+@media (pointer: coarse) {
+  html[data-design="next"] .dz-gloss-tools .menu-toggle { min-width: var(--dz-touch); min-height: var(--dz-touch); }
+}
+@media (max-width: 799.98px) and (pointer: coarse) {
+  html[data-design="next"] .dz-gloss-tools { top: -2rem; right: -0.875rem; }
+}
+
+/* Works gallery: wider than the prose column, and works with no surviving
+   image are plain catalogue cards instead of rows of empty frames. */
+html[data-design="next"] .works-gallery-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: 1rem;
+}
+@media (max-width: 479.98px) {
+  html[data-design="next"] .works-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+}
+@media (min-width: 1080px) {
+  html[data-design="next"] .works-gallery {
+    width: min(62rem, calc(100vw - 4rem));
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+html[data-design="next"] .works-card-image:has(.works-card-placeholder) { display: none; }
+html[data-design="next"] .works-card:not(:has(img)) {
+  background: transparent;
+  box-shadow: none;
+  border-style: solid;
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+html[data-design="next"] .works-card:not(:has(img)) .works-card-title { font-size: 1.0625rem; line-height: 1.3; }
+
+/* "Report a problem" on glossary entries used the light-theme ink token and
+   all but vanished in the dark theme. */
+html[data-design="next"] .glossary-report__btn {
+  color: var(--text-secondary);
+  border-color: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  opacity: 1;
+  min-height: 2.25rem;
+}
+@media (pointer: coarse) {
+  html[data-design="next"] .glossary-report__btn { min-height: var(--dz-touch); }
+}
+
+/* ============================================================================
+   7. STATIC PAGES & GLOSSARY, second pass
+   ============================================================================ */
+/* About / Marie / privacy / glossary article: the title, breadcrumb and
+   closing navigation were 768px wide around a 65ch prose column, so the
+   heading started ~92px left of the text it introduces. One reading axis. */
+@media (min-width: 768px) {
+  html[data-design="next"] article.max-w-3xl:has(> header.pb-6:first-child + .prose-diary),
+  html[data-design="next"] article.max-w-3xl:has(> .glossary-intro) {
+    max-width: min(65ch, 100%);
+    font-family: var(--font-serif); /* so 65ch measures as it does in .prose-diary */
+  }
+}
+html[data-design="next"] article.max-w-3xl:has(> header.pb-6:first-child + .prose-diary) > header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+html[data-design="next"] article.max-w-3xl:has(> header.pb-6:first-child + .prose-diary) > header > h1 {
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+/* Links in static prose were told apart by colour alone. */
+html[data-design="next"] article.max-w-3xl > header.pb-6:first-child + .prose-diary a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+/* Glossary index: three framed boxes in a row before the search. The intro
+   loses its card; the search takes the full column. */
+html[data-design="next"] .dz-gloss-head {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+html[data-design="next"] .dz-gloss-head::before { content: none; }
+html[data-design="next"] .dz-gloss-head ~ div > .glossary-search { max-width: none; }
+html[data-design="next"] .works-hub-card { margin-bottom: 1.25rem; }
+
+/* Glossary article: the notice, aliases, category and two outlined buttons
+   came before the subject. Quieter notice, one outlined action, larger title. */
+html[data-design="next"] .glossary-intro {
+  background: transparent;
+  border-left: 2px solid var(--border-color);
+  border-radius: 0;
+  padding-block: 0.25rem;
+  padding-left: 0.75rem;
+  color: var(--text-muted);
+}
+html[data-design="next"] .glossary-intro ~ header h1 {
+  font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.125rem);
+  line-height: 1.2;
+}
+html[data-design="next"] .glossary-report__btn {
+  border-color: transparent;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+html[data-design="next"] .glossary-filter-count { opacity: 1; }
+@media (pointer: coarse) {
+  html[data-design="next"] .glossary-search .clear-btn {
+    width: var(--dz-touch);
+    height: var(--dz-touch);
+    right: 3px;
+    display: grid;
+    place-items: center;
+  }
+  html[data-design="next"] .glossary-search .search-input { padding-right: 3.25rem; }
+  html[data-design="next"] .glossary-filter-btn { min-height: var(--dz-touch); }
+}
+
+/* Preview bar: on phones it sits under the masthead, where the UI-language
+   dropdown opens; step aside while that is open. */
+html[data-design-bar]:has(.locale-dropdown) .design-bar { visibility: hidden; }
+/* …and reserve its strip under the masthead in preview mode, so at the top of
+   a phone page it sits in empty space instead of on the breadcrumb. Applies
+   only while the bar is shown (either design); closing it (×) removes the gap. */
+@media (max-width: 639.98px) {
+  html[data-design-bar] .site-header { margin-bottom: 3.75rem; }
+}
