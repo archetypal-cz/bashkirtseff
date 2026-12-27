@@ -13,8 +13,9 @@ import '@fontsource-variable/inter/index.css';            // UI sans (latin/ext 
 // is global, but the binary downloads lazily, only when the brand renders with it.
 import '@fontsource-variable/cormorant/index.css';        // riviera display (light garamond, cyrillic)
 import '../styles/global.css';
-import '../styles/design-next.css';                        // ?design=next preview — inert without <html data-design>
 import { pwaInfo } from 'virtual:pwa-info';
+import DesignPreviewBar from '../components/layout/DesignPreviewBar.astro';
+import { DESIGN_VARIANTS } from '../lib/design-variants';
 import { withTrailingSlash } from '../lib/url';
 import { createT, contentPathToLocale, type SupportedLocale } from '../i18n/astro';
 
@@ -180,6 +181,9 @@ const resolvedAlternates = (alternates ?? []).map(a => ({
       <script is:inline defer src={`${umamiUrl}/script.js`} data-website-id={umamiWebsiteId}></script>
     )}
 
+    <!-- Design preview variants for the pre-paint script below (lib/design-variants.ts) -->
+    <script is:inline define:vars={{ designVariants: DESIGN_VARIANTS }}>window.__designVariants = designVariants;</script>
+
     <!-- Apply theme + locale before first paint to prevent flash -->
     <script is:inline>
       (function() {
@@ -202,26 +206,30 @@ const resolvedAlternates = (alternates ?? []).map(a => ({
         } catch (e) {}
         var b = localStorage.getItem('reading-brand');
         if (b && brands.indexOf(b) !== -1) document.documentElement.setAttribute('data-brand', b);
-        // Design preview: ?design=<name> persists to 'reading-design' and sets
-        // data-design (styles/design-next.css — every rule there is scoped to
-        // that attribute, so without it the site is unchanged). ?design=default
-        // shows the current design but keeps the comparison bar; ?design=off
-        // (or any unknown value) leaves preview mode. The parameter is removed
-        // from the address afterwards so reloads, shares and the offline cache
-        // use the clean URL.
-        var designs = ['next'];
+        // Design previews: ?design=<name> persists to 'reading-design' and sets
+        // <html data-design="<name>"> for the variants listed in
+        // lib/design-variants.ts (none while no experiment runs — see "Design
+        // previews" in src/frontend/CLAUDE.md). ?design=default shows the
+        // normal design but keeps the comparison bar; ?design=off, or any
+        // unknown name, leaves preview mode. A stored name that is no longer
+        // a variant (a retired experiment) is cleared: no attribute, no bar.
+        // The parameter is removed from the address afterwards so reloads,
+        // shares and the offline cache use the clean URL.
+        var designs = window.__designVariants || [];
         try {
           var q = new URLSearchParams(location.search), d = q.get('design');
           if (d !== null) {
             if (designs.indexOf(d) !== -1) { localStorage.setItem('reading-design', d); localStorage.setItem('reading-design-bar', '1'); }
-            else if (d === 'default') { localStorage.removeItem('reading-design'); localStorage.setItem('reading-design-bar', '1'); }
+            else if (d === 'default' && designs.length) { localStorage.removeItem('reading-design'); localStorage.setItem('reading-design-bar', '1'); }
             else { localStorage.removeItem('reading-design'); localStorage.removeItem('reading-design-bar'); }
             q.delete('design');
             var qs = q.toString();
             history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
           }
           var dn = localStorage.getItem('reading-design');
-          if (dn && designs.indexOf(dn) !== -1) document.documentElement.setAttribute('data-design', dn);
+          if (dn !== null && designs.indexOf(dn) === -1) { localStorage.removeItem('reading-design'); localStorage.removeItem('reading-design-bar'); dn = null; }
+          if (!designs.length) localStorage.removeItem('reading-design-bar');
+          if (dn) document.documentElement.setAttribute('data-design', dn);
           if (localStorage.getItem('reading-design-bar')) document.documentElement.setAttribute('data-design-bar', '');
         } catch (e) {}
         // M2: only sync document lang to the UI-language preference on pages
@@ -242,42 +250,8 @@ const resolvedAlternates = (alternates ?? []).map(a => ({
     <a href="#main" class="skip-link" data-t="a11y.skipToContent">{t('a11y.skipToContent')}</a>
     <slot />
 
-    <!-- Design preview bar: rendered hidden; shown only in preview mode
-         (<html data-design-bar>, set by the pre-paint script after ?design=…). -->
-    <div id="design-bar" class="design-bar" hidden data-print="hide">
-      <span class="design-bar__label">Design</span>
-      <button type="button" data-design-set="default">current</button>
-      <button type="button" data-design-set="next">next</button>
-      <button type="button" data-design-set="off" aria-label="Leave design preview" title="Leave design preview">&times;</button>
-    </div>
-    <script is:inline>
-      (function() {
-        var bar = document.getElementById('design-bar');
-        var root = document.documentElement;
-        if (!bar || !root.hasAttribute('data-design-bar')) return;
-        bar.hidden = false;
-        function paint() {
-          var cur = root.getAttribute('data-design') || 'default';
-          bar.querySelectorAll('[data-design-set]').forEach(function(b) {
-            b.setAttribute('aria-pressed', b.getAttribute('data-design-set') === cur ? 'true' : 'false');
-          });
-        }
-        bar.addEventListener('click', function(e) {
-          var b = e.target.closest('[data-design-set]');
-          if (!b) return;
-          var v = b.getAttribute('data-design-set');
-          try {
-            if (v === 'off') { localStorage.removeItem('reading-design'); localStorage.removeItem('reading-design-bar'); }
-            else if (v === 'default') localStorage.removeItem('reading-design');
-            else localStorage.setItem('reading-design', v);
-          } catch (err) {}
-          if (v === 'off') { root.removeAttribute('data-design'); root.removeAttribute('data-design-bar'); bar.hidden = true; return; }
-          if (v === 'default') root.removeAttribute('data-design'); else root.setAttribute('data-design', v);
-          paint();
-        });
-        paint();
-      })();
-    </script>
+    <!-- Design preview bar — only while a variant exists (lib/design-variants.ts) -->
+    {DESIGN_VARIANTS.length > 0 && <DesignPreviewBar variants={DESIGN_VARIANTS} />}
 
     <!-- Offline toast: appears when connection is lost on an already-loaded page -->
     <div id="offline-toast" role="status" aria-live="polite" style="display:none;position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:200;background:#451a03;color:#fbbf24;padding:0.5rem 1.25rem;border-radius:0.5rem;font-family:var(--font-sans,system-ui);font-size:0.875rem;box-shadow:0 4px 12px rgba(0,0,0,0.2);transition:opacity 0.3s;pointer-events:none;"></div>

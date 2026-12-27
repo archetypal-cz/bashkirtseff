@@ -69,6 +69,15 @@ const cards = works.map(entry => {
     margin: 0.5rem 0 2.5rem;
   }
 
+  /* Wide screens: the gallery is wider than the prose column it sits in. */
+  @media (min-width: 1080px) {
+    .works-gallery {
+      width: min(62rem, calc(100vw - 4rem));
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
   .works-gallery-count {
     font-size: 0.875rem;
     color: var(--text-muted);
@@ -80,8 +89,15 @@ const cards = works.map(entry => {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-    gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: 1rem;
+  }
+
+  @media (max-width: 479.98px) {
+    .works-gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
   }
 
   /* The gallery sits inside .prose-diary, whose list styles must not apply. */
@@ -106,6 +122,18 @@ const cards = works.map(entry => {
   .works-card:focus-visible {
     border-color: var(--color-accent);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Works with no surviving image are plain catalogue cards (a rule above,
+     no frame) instead of rows of empty picture frames. */
+  .works-card:not(:has(img)) {
+    background: transparent;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+
+  .works-card-image:has(.works-card-placeholder) {
+    display: none;
   }
 
   /* Fixed-height frame, picture contained rather than cropped: these are
@@ -148,6 +176,11 @@ const cards = works.map(entry => {
     color: var(--text-primary);
     /* Titles are names: break between words, never inside them */
     hyphens: manual;
+  }
+
+  .works-card:not(:has(img)) .works-card-title {
+    font-size: 1.0625rem;
+    line-height: 1.3;
   }
 
   .works-card:hover .works-card-title {

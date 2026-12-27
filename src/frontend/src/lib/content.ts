@@ -2546,6 +2546,16 @@ function getGlossaryEntryFromPath(filePath: string, category: string, language: 
   return parseGlossaryEntryFromPath(filePath, category, language);
 }
 
+/**
+ * True for a glossary body line that is bookkeeping rather than prose: a
+ * "- Key: value" metadata bullet or a whole-line "[placeholder]".
+ */
+export function isGlossaryMetadataLine(line: string): boolean {
+  const s = line.trim();
+  return /^[-*]\s+\*{0,2}(Type|Status|Category|Research status|Last updated|First mentioned|Key entries)\*{0,2}:/i.test(s)
+    || /^\[[^\]]*\]$/.test(s);
+}
+
 function parseGlossaryEntryFromPath(filePath: string, category: string, language: string = 'original'): GlossaryEntry | null {
   if (!fs.existsSync(filePath)) {
     return null;
@@ -2593,6 +2603,11 @@ function parseGlossaryEntryFromPath(filePath: string, category: string, language
       inMetadata = false;
       continue;
     }
+    // Stub entries open with a metadata list ("- Type: people - mentioned",
+    // "- Status: Stub entry …") and bracketed placeholders ("[No description
+    // available …]"): neither is a summary — they showed up raw in the
+    // letter pages, the category browser and search results.
+    if (isGlossaryMetadataLine(line)) continue;
     if (!inMetadata && line.trim()) {
       summary = line.trim();
       break;

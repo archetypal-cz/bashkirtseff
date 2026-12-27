@@ -112,7 +112,7 @@ const { alternates: indexAlternates, canonicalUrl } = diarySeoLinks(lang.urlPath
   <div class="max-w-4xl mx-auto">
     {lang.isTranslation ? (
       /* Translation page: intro + language tabs + year grid */
-      <header class="dz-years-summary mb-10 summary-card p-6 rounded-lg">
+      <header class="years-summary mb-10 summary-card p-6 rounded-lg">
         <h1 class="text-3xl font-normal text-ink mb-4" style="font-family: var(--font-display);" data-t="translation.heading">
           {t('translation.heading')}
         </h1>
@@ -125,7 +125,7 @@ const { alternates: indexAlternates, canonicalUrl } = diarySeoLinks(lang.urlPath
           <h2 class="lit-label mb-3" data-t="translation.chooseLanguage">
             {t('translation.chooseLanguage')}
           </h2>
-          <div class="dz-lang-chips flex flex-wrap gap-2">
+          <div class="lang-chips flex flex-wrap gap-2">
             {allTranslations.map(tr => {
               const isActive = activePaths.has(tr.urlPath);
               const isCurrent = tr.urlPath === lang.urlPath;
@@ -214,7 +214,7 @@ const { alternates: indexAlternates, canonicalUrl } = diarySeoLinks(lang.urlPath
       </header>
     ) : (
       /* Original page: classic header */
-      <header class="dz-years-summary mb-12 text-center summary-card p-6 rounded-lg">
+      <header class="years-summary mb-12 text-center summary-card p-6 rounded-lg">
         <h1 class="text-3xl font-normal text-ink mb-4" style="font-family: var(--font-display);" data-t="diary.heading">
           {t('diary.heading')}
         </h1>
@@ -249,7 +249,7 @@ const { alternates: indexAlternates, canonicalUrl } = diarySeoLinks(lang.urlPath
     <!-- Preface link -->
     <a
       href={withTrailingSlash(`${basePath}/000`)}
-      class="dz-preface-card block p-6 rounded-lg border bg-parchment border-ink/10 hover:border-accent hover:shadow-lg transition-all mb-8"
+      class="block p-4 sm:p-6 rounded-lg border bg-parchment border-ink/10 hover:border-accent hover:shadow-lg transition-all mb-4 sm:mb-8"
     >
       <div class="flex items-center justify-between">
         <div>
@@ -274,7 +274,7 @@ const { alternates: indexAlternates, canonicalUrl } = diarySeoLinks(lang.urlPath
         <a
           href={withTrailingSlash(`${basePath}/${year.year}`)}
           data-filter-year={year.year}
-          class={`dz-year-card block p-6 rounded-lg border transition-all ${
+          class={`block px-[1.125rem] py-4 sm:px-6 sm:py-5 rounded-lg border transition-all ${
             lang.isTranslation && !isCurrentComplete && !year.hasTranslations
               ? 'bg-sepia/30 border-ink/5 hover:border-ink/20'
               : 'bg-parchment border-ink/10 hover:border-accent hover:shadow-lg'
@@ -305,13 +305,17 @@ const { alternates: indexAlternates, canonicalUrl } = diarySeoLinks(lang.urlPath
           </div>
 
           {lang.isTranslation && !isCurrentComplete && (
-            <div class="dz-year-progress mt-3" data-dz-complete={year.entryCount > 0 && year.translatedCount === year.entryCount ? '' : undefined}>
-              <div class="h-1.5 bg-ink/10 rounded-full overflow-hidden">
-                <div
-                  class="h-full bg-accent rounded-full transition-all duration-300"
-                  style={`width: ${year.entryCount > 0 ? (year.translatedCount / year.entryCount) * 100 : 0}%`}
-                />
-              </div>
+            /* A finished year needs no bar: twelve identical full bars hid the
+               years that are not complete. Unfinished years keep a thin one. */
+            <div class={year.entryCount > 0 && year.translatedCount === year.entryCount ? 'mt-1.5' : 'mt-3'}>
+              {!(year.entryCount > 0 && year.translatedCount === year.entryCount) && (
+                <div class="h-[3px] bg-ink/10 rounded-full overflow-hidden">
+                  <div
+                    class="h-full bg-accent rounded-full transition-all duration-300"
+                    style={`width: ${year.entryCount > 0 ? (year.translatedCount / year.entryCount) * 100 : 0}%`}
+                  />
+                </div>
+              )}
               <p class="text-xs text-muted mt-1">
                 {year.translatedCount}/{year.entryCount} <span data-t="diary.translated">{t('diary.translated')}</span>
                 {year.entryCount > 0 && (
@@ -344,6 +348,38 @@ const { alternates: indexAlternates, canonicalUrl } = diarySeoLinks(lang.urlPath
 </ReadingLayout>
 
 <style>
+  /* Phones: bring the first year (the reason for the page) into the first
+     screen — a tighter summary card and finger-sized language chips. */
+  @media (max-width: 639.98px) {
+    .years-summary {
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .years-summary h1 {
+      font-size: 1.625rem;
+      margin-bottom: 0.5rem;
+    }
+    .years-summary > p {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      margin-bottom: 0.875rem;
+    }
+    .years-summary > div {
+      margin-bottom: 0.75rem;
+    }
+    .years-summary > div:last-child {
+      margin-bottom: 0;
+    }
+    .lang-chips {
+      gap: 0.375rem;
+    }
+    .lang-chips > a,
+    .lang-chips > span {
+      padding: 0.5rem 0.75rem;
+      min-height: var(--touch-target);
+    }
+  }
+
   /* "Complete!" badge in the ornament colour — the old Tailwind green was the
      only green on the site. */
   .badge-complete {

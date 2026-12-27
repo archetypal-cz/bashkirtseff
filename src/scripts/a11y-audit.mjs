@@ -46,7 +46,7 @@ if (ONLY) for (const k of Object.keys(PAGES)) if (!ONLY.includes(k)) delete PAGE
 // Flip up to three paragraphs that carry an original; returns how many flipped.
 async function flipParagraphs(page) {
   const n = await page.evaluate(() => {
-    const btns = [...document.querySelectorAll('.toolbar__btn--fleur')].slice(0, 3);
+    const btns = [...document.querySelectorAll('.toolbar__btn--flip')].slice(0, 3);
     btns.forEach(b => b.click());
     return btns.length;
   });

@@ -106,27 +106,27 @@ const homeAlternates = [
 
   <main id="main" class="flex-grow">
     <!-- Hero Section -->
-    <section class="dz-home-hero bg-gradient-to-b from-sepia to-parchment py-16 md:py-24">
+    <section class="bg-gradient-to-b from-sepia to-parchment pt-11 pb-6 sm:pt-18 sm:pb-10">
       <div class="max-w-4xl mx-auto px-4 text-center">
-        <h1 class="text-ink mb-6" style="font-family: var(--font-display);">
+        <h1 class="text-ink mb-6 text-balance" style="font-family: var(--font-display);">
           <span class="block text-5xl md:text-6xl font-bold">{t('nav.diary')}</span>
           <span class="block text-3xl md:text-4xl font-normal mt-1">Marie Bashkirtseff</span>
         </h1>
-        <p class="text-xl md:text-2xl text-ink-light italic mb-8" style="font-family: var(--font-serif);">
+        <p class="text-xl md:text-2xl text-ink-light italic mb-8 text-balance" style="font-family: var(--font-serif);">
           {quote(t('quotes.interestingBook'), lang!)}
         </p>
         {t('quotes.interestingBookOriginal') && (
-          <p class="text-muted text-sm mb-8 -mt-6">
+          <p class="text-muted text-sm mb-8 -mt-6 text-balance">
             {t('quotes.interestingBookOriginal')}
           </p>
         )}
 
-        <div class="dz-home-cta flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
           <ContinueReadingGlobal client:load />
-          <a href={withTrailingSlash(`/${diaryPath}/000`)} class="btn btn-primary text-lg px-8 py-3">
+          <a href={withTrailingSlash(`/${diaryPath}/000`)} class="btn btn-primary text-lg px-8 py-3 max-sm:w-[min(100%,16rem)] max-sm:text-center">
             {t('home.startReading')}
           </a>
-          <a href={withTrailingSlash(`/${lang}/about`)} class="btn btn-secondary text-lg px-8 py-3">
+          <a href={withTrailingSlash(`/${lang}/about`)} class="btn btn-secondary text-lg px-8 py-3 max-sm:w-[min(100%,16rem)] max-sm:text-center">
             {t('home.aboutMarie')}
           </a>
         </div>
@@ -134,11 +134,12 @@ const homeAlternates = [
     </section>
 
     <!-- Introduction with portrait -->
-    <section class="dz-home-intro py-16 bg-parchment">
+    <section class="pt-5 pb-10 sm:pt-8 sm:pb-12 bg-parchment">
       <div class="max-w-3xl mx-auto px-4">
         <div class="prose-diary">
           <!-- Self-portrait -->
-          <figure class="dz-home-portrait float-right ml-6 mb-4 w-40 md:w-56">
+          <!-- Phones: the portrait stands alone above the text (floated, it left ~175px for prose) -->
+          <figure class="mx-auto mb-6 w-[min(13rem,62%)] sm:float-right sm:mx-0 sm:ml-6 sm:mb-4 sm:w-40 md:w-56">
             <img
               src="/images/marie/self-portrait.jpg"
               alt={t('marie.selfPortraitAlt')}
@@ -167,7 +168,7 @@ const homeAlternates = [
     </section>
 
     <!-- This Day in Marie's Life -->
-    <section class="dz-home-today py-12 bg-parchment border-b border-ink/10">
+    <section class="pt-2 pb-10 sm:pt-4 sm:pb-14 bg-parchment border-b border-ink/10">
       <div class="max-w-3xl mx-auto px-4">
         <ThisDayEntry
           client:load
@@ -182,9 +183,9 @@ const homeAlternates = [
     </section>
 
     <!-- Carnets Grid -->
-    <section class="dz-home-carnets py-16 bg-sepia/50">
+    <section class="py-10 sm:py-16 bg-sepia/50">
       <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-2xl font-normal text-ink text-center mb-12" style="font-family: var(--font-display);">
+        <h2 class="text-2xl font-normal text-ink text-center mb-6 sm:mb-12" style="font-family: var(--font-display);">
           {t('home.diaryVolumes')}
         </h2>
 
@@ -213,9 +214,9 @@ const homeAlternates = [
     </section>
 
     <!-- Current State -->
-    <section class="dz-home-features py-16 bg-parchment">
+    <section class="py-10 sm:py-16 bg-parchment">
       <div class="max-w-5xl mx-auto px-4">
-        <h2 class="text-2xl font-normal text-ink text-center mb-12" style="font-family: var(--font-display);">
+        <h2 class="text-2xl font-normal text-ink text-center mb-6 sm:mb-12" style="font-family: var(--font-display);">
           {t('home.currentState')}
         </h2>
 
@@ -261,7 +262,7 @@ const homeAlternates = [
     </section>
 
     <!-- CTA -->
-    <section class="dz-home-closing py-16 bg-ink text-parchment">
+    <section class="py-10 sm:py-16 bg-ink text-parchment">
       <div class="max-w-3xl mx-auto px-4 text-center">
         <blockquote class="text-2xl md:text-3xl italic mb-6" style="font-family: var(--font-serif);">
           {quote(t('quotes.live'), lang!)}

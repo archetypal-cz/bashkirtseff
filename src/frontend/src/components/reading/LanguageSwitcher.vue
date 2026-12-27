@@ -214,4 +214,17 @@ onUnmounted(() => {
   height: 1rem;
   stroke-width: 1.5;
 }
+
+/* Touch screens: finger-sized edition chips */
+@media (pointer: coarse) {
+  .lang-link,
+  .lang-current,
+  .lang-unavailable {
+    min-width: 2.5rem;
+    min-height: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
 </style>

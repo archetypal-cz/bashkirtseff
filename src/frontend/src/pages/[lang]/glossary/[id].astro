@@ -187,7 +187,7 @@ const description = descSource.length > 160
 ---
 
 <ReadingLayout title={`${displayName} — ${t('glossary.title')}`} description={description} lang={lang.urlPath} alternates={glossaryAlternates} canonicalUrl={canonicalUrl} image={leadImage?.src} sourcePath={glossarySourcePath} noindex={entry.retired}>
-  <article class="max-w-3xl mx-auto">
+  <article class="article-column mx-auto">
     <nav class="mb-6 text-sm text-muted" aria-label={t('a11y.breadcrumb')}>
       <a href={withTrailingSlash(`/${lang.urlPath}`)} class="hover:text-accent">{diaryLabel}</a>
       <span class="mx-2">&rsaquo;</span>
@@ -217,7 +217,7 @@ const description = descSource.length > 160
     </script>
 
     <header class="mb-8 pb-6 border-b border-ink/10">
-      <h1 class="text-2xl md:text-3xl font-normal text-ink mb-2" style="font-family: var(--font-display);">
+      <h1 class="text-[length:clamp(1.75rem,1.5rem_+_1.2vw,2.125rem)] leading-[1.2] font-normal text-ink mb-2" style="font-family: var(--font-display);">
         {displayName}
       </h1>
 
@@ -340,7 +340,7 @@ const description = descSource.length > 160
             )}
 
             {/* Paragraph menu */}
-            <div class="dz-gloss-tools absolute -top-3 right-0 opacity-50 hover:opacity-100 group-hover:opacity-100 transition-opacity z-10">
+            <div class="glossary-para-tools absolute z-10">
               <ParagraphMenu
                 client:visible
                 paragraphId={paragraph.id}
@@ -446,7 +446,6 @@ const description = descSource.length > 160
   .glossary-filter-count {
     font-size: 0.75rem;
     font-weight: 400;
-    opacity: 0.8;
   }
 
   [data-theme="dark"] .glossary-filter-btn {
@@ -459,17 +458,22 @@ const description = descSource.length > 160
     color: var(--bg-primary);
   }
 
+  /* A quiet aside before the subject: hairline rule, muted text. */
   .glossary-intro {
+    position: relative;
     margin-bottom: 1.5rem;
-    padding: 0.75rem 1rem;
+    padding: 0.25rem 2.25rem 0.25rem 0.75rem;
     font-size: 0.9rem;
     line-height: 1.5;
-    color: var(--text-secondary, inherit);
-    border-left: 3px solid var(--color-accent);
-    background: color-mix(in srgb, var(--color-accent) 6%, transparent);
-    border-radius: 0 0.375rem 0.375rem 0;
+    color: var(--text-muted);
+    border-left: 2px solid var(--border-color);
   }
-  .glossary-intro { position: relative; padding-right: 2.25rem; }
+  @media (max-width: 639.98px) {
+    .glossary-intro {
+      margin-bottom: 1rem;
+      font-size: 0.8125rem;
+    }
+  }
   .glossary-intro[hidden] { display: none; }
   .glossary-intro a { color: var(--color-accent); text-decoration: underline; }
   .glossary-intro__close {
@@ -489,6 +493,49 @@ const description = descSource.length > 160
   }
   .glossary-intro__close:hover,
   .glossary-intro__close:focus-visible { opacity: 1; color: var(--color-accent); }
+  @media (pointer: coarse) {
+    .glossary-intro {
+      padding-right: 2.75rem;
+    }
+    .glossary-intro__close {
+      top: 0;
+      right: 0;
+      width: var(--touch-target);
+      height: var(--touch-target);
+    }
+    .glossary-filter-btn {
+      min-height: var(--touch-target);
+    }
+  }
+  /* Per-paragraph "⋮": in the margin where there is one, above the paragraph's
+     corner on phones; a real target either way. */
+  .glossary-para-tools {
+    top: -0.75rem;
+    right: 0;
+  }
+  .glossary-para-tools button.menu-toggle {
+    min-width: 2rem;
+    min-height: 2rem;
+    justify-content: center;
+  }
+  @media (min-width: 50em) {
+    .glossary-para-tools {
+      top: -0.125rem;
+      right: -2.5rem;
+    }
+  }
+  @media (pointer: coarse) {
+    .glossary-para-tools button.menu-toggle {
+      min-width: var(--touch-target);
+      min-height: var(--touch-target);
+    }
+  }
+  @media (max-width: 49.99em) and (pointer: coarse) {
+    .glossary-para-tools {
+      top: -2rem;
+      right: -0.875rem;
+    }
+  }
   .glossary-fulltext {
     margin-top: 1rem;
     font-size: 0.95rem;

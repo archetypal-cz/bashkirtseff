@@ -232,8 +232,8 @@ function getIconColor(category?: string): string {
 .glossary-search {
   position: relative;
   width: 100%;
-  max-width: 500px;
   margin-bottom: 1.5rem;
+  max-width: 500px;
 }
 
 .search-input-wrapper {
@@ -295,6 +295,21 @@ function getIconColor(category?: string): string {
 
 .clear-btn:hover {
   color: var(--text-primary, #2C1810);
+}
+
+/* Touch screens: a finger-sized clear button, and room for it in the field */
+@media (pointer: coarse) {
+  .clear-btn {
+    right: 3px;
+    display: grid;
+    place-items: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+
+  .search-input {
+    padding-right: 3.25rem;
+  }
 }
 
 [data-theme="dark"] .clear-btn:hover {

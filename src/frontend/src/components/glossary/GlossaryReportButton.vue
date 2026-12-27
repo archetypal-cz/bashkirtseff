@@ -55,7 +55,7 @@ onMounted(() => {
       </svg>
       {{ t('report.reportPage') }}
     </button>
-    <button v-else type="button" class="glossary-report__btn glossary-report__btn--muted" @click="signInToReport">
+    <button v-else type="button" class="glossary-report__btn" @click="signInToReport">
       <svg class="glossary-report__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2z" />
       </svg>
@@ -69,16 +69,22 @@ onMounted(() => {
 .glossary-report {
   margin-top: 1rem;
 }
+/* A secondary action: reads as a text link, so "Show in diary" stays the
+   one outlined button in the entry header. */
 .glossary-report__btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0;
   font-size: 0.875rem;
-  color: var(--color-ink-light, inherit);
+  color: var(--text-secondary);
   background: transparent;
-  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border: 1px solid transparent;
   border-radius: 0.375rem;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
 }
@@ -87,8 +93,10 @@ onMounted(() => {
   color: var(--color-accent, inherit);
   border-color: currentColor;
 }
-.glossary-report__btn--muted {
-  opacity: 0.8;
+@media (pointer: coarse) {
+  .glossary-report__btn {
+    min-height: var(--touch-target);
+  }
 }
 .glossary-report__icon {
   width: 1rem;

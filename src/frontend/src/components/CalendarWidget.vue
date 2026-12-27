@@ -266,6 +266,14 @@ const calendarWeeks = computed(() => {
   height: 1.625rem;
 }
 
+/* Touch screens: finger-sized days */
+@media (pointer: coarse) {
+  .calendar-compact .calendar-day {
+    height: var(--touch-target);
+    font-size: 0.8125rem;
+  }
+}
+
 .calendar-compact .entry-indicator {
   width: 3px;
   height: 3px;

@@ -184,7 +184,15 @@
     color: var(--text-primary);
     font-size: calc(var(--entry-date-heading-size) * (1 + (var(--reading-font-scale) - 1) * 0.5));
     line-height: 1.2;
-    margin: 0.5rem 0 1.75rem;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+    margin: 0.25rem 0 1.5rem;
+  }
+  @media (max-width: 639.98px) {
+    .prose-diary .entry-date-heading,
+    .entry-date-heading {
+      margin: 0 0 1rem;
+    }
   }
   /* The French date line on the back of a flipped paragraph
      (lib/original-html.ts) gets the same chapter-head treatment, so the flip
@@ -381,7 +389,31 @@ footer.site-footer {
 /* Site title in the display face */
 #site-title {
   font-family: var(--font-display) !important;
+  font-size: 1.125rem;
+  line-height: 1.25;
   letter-spacing: 0.01em;
+}
+/* Phone: the title sets on two tidy lines instead of crowding the controls. */
+@media (max-width: 479.98px) {
+  #site-title {
+    display: block;
+    max-width: 9.5rem;
+    font-size: 1rem;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+}
+/* 768–959px: title and navigation step down so the five items stay on one
+   line (HeaderNav.vue tightens its gap in the same range). */
+@media (min-width: 768px) {
+  #site-title {
+    font-size: 1.0625rem;
+  }
+}
+@media (min-width: 960px) {
+  #site-title {
+    font-size: 1.25rem;
+  }
 }
 .site-title-dates {
   font-family: var(--font-sans);
@@ -495,6 +527,20 @@ footer.site-footer {
 
 /* Component utilities */
 @layer components {
+  /* Article pages (about, Marie, privacy, glossary entries): from 768px the
+     whole article — breadcrumb, title, prose, closing navigation — shares the
+     65ch reading column, so a heading starts where its text starts. The serif
+     face is set here so that 65ch measures as it does in .prose-diary. */
+  .article-column {
+    max-width: 48rem;
+  }
+  @media (min-width: 768px) {
+    .article-column {
+      max-width: min(65ch, 100%);
+      font-family: var(--font-serif);
+    }
+  }
+
   .btn {
     @apply px-4 py-2 rounded transition-colors duration-200;
   }
@@ -710,7 +756,14 @@ footer.site-footer {
     letter-spacing: 0.02em;
   }
 
-  /* Editors' note on the physical manuscript: an aside, not diary text */
+  /* Editors' note on the physical manuscript: an aside, not diary text.
+     A slim rule marks the editorial voice (a run of notes grouped by the
+     renderer gets one continuous rule). */
+  .prose-diary .para-kind-editorial {
+    border-inline-start: 2px solid color-mix(in srgb, var(--text-muted) 30%, transparent);
+    padding-inline-start: 0.875rem;
+  }
+
   .para-kind-editorial .para-kind-body {
     font-family: var(--font-sans);
     font-size: 0.8em;
@@ -782,8 +835,9 @@ footer.site-footer {
   /* Footnote references */
   .footnote-ref {
     @apply text-accent hover:text-accent-light no-underline;
-    font-size: 0.85em;
-    padding: 4px 2px;
+    font-size: 0.8em;
+    font-weight: 600;
+    padding: 4px 3px;
     cursor: pointer;
     position: relative;
   }
@@ -794,6 +848,11 @@ footer.site-footer {
     content: '';
     position: absolute;
     inset: -6px -9px;
+  }
+  @media (pointer: coarse) {
+    .footnote-ref::after {
+      inset: -10px -12px;
+    }
   }
 
   /* Footnotes section — set like a book's notes: the text face at note size
@@ -856,7 +915,7 @@ footer.site-footer {
   .footnote-popover {
     position: fixed;
     z-index: 9999;
-    max-width: 400px;
+    max-width: min(28rem, calc(100vw - 2rem));
     filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
   }
 
@@ -864,11 +923,11 @@ footer.site-footer {
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    padding: 12px 16px;
+    padding: 0.875rem 1rem;
     font-family: var(--font-serif);
-    font-size: var(--base-footnote-size);
-    color: var(--text-secondary);
-    line-height: 1.5;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    line-height: 1.55;
     position: relative;
   }
 
@@ -878,16 +937,21 @@ footer.site-footer {
 
   .footnote-popover-content {
     display: block;
-    padding-right: 20px;
+    padding-right: 2rem;
   }
 
   .fn-close {
     position: absolute;
-    top: 6px;
-    right: 8px;
+    top: 0;
+    right: 0;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: none;
     border: none;
-    font-size: 1.2rem;
+    font-size: 1.375rem;
     line-height: 1;
     color: var(--text-muted);
     cursor: pointer;
@@ -993,6 +1057,24 @@ footer.site-footer {
   }
 }
 
+/* Static prose (about, Marie, privacy): links are underlined, not told apart
+   by colour alone. Unlayered so it holds against utility classes on links. */
+.prose-links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+/* Touch screens below 800px: each paragraph carries a finger-sized tool row
+   (ParagraphToolbar.vue), which replaces most of the paragraph gap.
+   Unlayered, like the joined-paragraph rules below. */
+@media (max-width: 49.99em) and (pointer: coarse) {
+  .prose-diary > .paragraph-container > div,
+  .prose-diary > .para-kind-group > .para-chain > .paragraph-container > div {
+    margin-bottom: 0.125rem;
+  }
+}
+
 /* A sentence split across paragraph IDs inside a run (open item C-36,
    lib/paragraph-kind.ts continuesSentence): the chain flows as one
    paragraph. Each part keeps its own container (anchor, data-paragraph-id),
@@ -1041,10 +1123,36 @@ footer.site-footer {
 .prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont.is-starred {
   position: static;
 }
-.prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont .toolbar {
-  position: absolute;
-  top: 0;
-  right: calc(var(--join-index, 1) * 4.5rem);
+/* Narrow screens: the parts' tools share the row above the text, stepping
+   leftwards (wider steps for finger-sized buttons). */
+@media (max-width: 49.99em) {
+  .prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont .toolbar {
+    position: absolute;
+    top: 0;
+    right: calc(var(--join-index, 1) * 4.5rem);
+  }
+}
+@media (max-width: 49.99em) and (pointer: coarse) {
+  .prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont .toolbar {
+    right: calc(var(--join-index, 1) * 6rem);
+  }
+}
+/* Wide screens: the tools live in the right margin (ParagraphToolbar.vue);
+   a joined paragraph's pairs stack there, one per part, measured from the
+   top of the whole paragraph. */
+@media (min-width: 50em) {
+  .prose-diary .para-join:not(:has(.is-flipped)) .paragraph-toolbar-container {
+    position: static;
+    padding-top: 0;
+  }
+  .prose-diary .para-join:not(:has(.is-flipped)) .toolbar {
+    top: calc(var(--join-index, 0) * 2.125rem);
+  }
+}
+@media (min-width: 50em) and (pointer: coarse) {
+  .prose-diary .para-join:not(:has(.is-flipped)) .toolbar {
+    top: calc(var(--join-index, 0) * 2.875rem);
+  }
 }
 .prose-diary .para-join:not(:has(.is-flipped)) .para-join-cont .star-marker {
   position: static;

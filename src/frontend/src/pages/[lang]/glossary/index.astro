@@ -74,14 +74,14 @@ const worksPreview = getMarieWorks(lang.contentPath)
 
 <ReadingLayout title={`${t('glossary.title')} — ${t('diary.pageTitle')}`} lang={lang.urlPath}>
   <div class="max-w-4xl mx-auto">
-    <header class="dz-gloss-head summary-card rounded-lg p-5 mb-8">
+    <header class="mb-6">
       <nav class="mb-4 text-sm text-muted" aria-label={t('a11y.breadcrumb')}>
         <a href={withTrailingSlash(`/${lang.urlPath}`)} class="hover:text-accent">{diaryLabel}</a>
         <span class="mx-2">&rsaquo;</span>
         <span class="text-ink">{t('glossary.title')}</span>
       </nav>
 
-      <h1 class="text-3xl font-normal text-ink mb-3" style="font-family: var(--font-display);">
+      <h1 class="text-3xl max-sm:text-[1.625rem] font-normal text-ink mb-3 max-sm:mb-1.5" style="font-family: var(--font-display);">
         {t('glossary.title')}
       </h1>
       <p class="text-ink-light mb-3">
@@ -93,7 +93,7 @@ const worksPreview = getMarieWorks(lang.contentPath)
     </header>
 
     <!-- Featured: Marie's own works (culture/art hub entry with a generated gallery) -->
-    <a href={glossaryUrl(lang, 'MARIE_BASHKIRTSEFF_WORKS')} class="works-hub-card mb-8">
+    <a href={glossaryUrl(lang, 'MARIE_BASHKIRTSEFF_WORKS')} class="works-hub-card mb-5">
       {worksPreview.length > 0 && (
         <span class="works-hub-thumbs" aria-hidden="true">
           {worksPreview.map(src => <img src={src} alt="" loading="lazy" decoding="async" />)}
@@ -124,7 +124,7 @@ const worksPreview = getMarieWorks(lang.contentPath)
         A&ndash;Z
       </h2>
     </div>
-    <div class="dz-alpha-grid grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-1.5 sm:grid-cols-6 sm:gap-2 md:grid-cols-8 lg:grid-cols-10">
       {letterCounts.map(({ letter, count }) => (
         <a
           href={withTrailingSlash(`${basePath}/${glossaryLetterSlug(letter)}`)}

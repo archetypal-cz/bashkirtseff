@@ -152,6 +152,13 @@ onUnmounted(() => {
   transition: color 0.2s;
 }
 
+@media (pointer: coarse) {
+  .offline-status-btn {
+    min-height: var(--touch-target);
+    min-width: var(--touch-target);
+  }
+}
+
 .offline-status-btn:hover {
   color: var(--color-accent, #9A4707);
 }
