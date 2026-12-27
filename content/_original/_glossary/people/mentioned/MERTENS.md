@@ -8,7 +8,7 @@ type: Person
 category: people/mentioned
 research_status: Moderate
 identity_uncertain: true
-last_updated: 2026-10-23
+last_updated: 2026-12-27
 ---
 # Mertens
 
@@ -25,10 +25,8 @@ Marie writes «le baron Adolphe de Mertens» (075.0116, 1 October 1877), and the
 - October 1877: the baron comes to claim what Georges owes him and writes slanders about Marie to Nice (075.0109); «le baron Adolphe de Mertens me calomnie» (075.0116).
 
 ## Identity uncertain
-We have not traced the couple outside the diary: the Belgian baronial family Mertens (en.wikipedia «Fernande de Mertens», daughter of baron Edouard Mertens) names no Adolphe, though baron Edouard Mertens had three brothers (en.wikipedia «Fernande de Mertens»). The niece who «a exposé au dernier salon» (073.0047, July 1877), «Melle de Mertens», may be Edouard's daughter, the painter Fernande de Mertens (born 1850), but the Musée d'Orsay dates her first Salon to 1879 (0.4); Kernberger (2013, glossary) has «Mertens, Mlle: niece of preceding, student at Julian's». If you can identify them, we would be glad to hear from you.
-
-## Duplicates
-- BARON_DE_MERTENS (retired, replaced_by MERTENS); DE_MERTENS (086/1879-11-05, one tag) is the same name and should be merged here (reported to the lead).
+We have not traced the couple outside the diary: the Belgian baronial family Mertens (en.wikipedia «Fernande de Mertens», daughter of baron Edouard Mertens) names no Adolphe, though baron Edouard Mertens had three brothers (en.wikipedia «Fernande de Mertens»). The niece who «a exposé au dernier salon» (073.0047, July 1877) is very probably Edouard's daughter, the painter [Fernande de Mertens](../artists/FERNANDE_DE_MERTENS.md), the only Mertens in the 1877 Salon catalogue (0.85). That would make Adolphe one of baron Edouard's brothers, but no source names him. If you can identify them, we would be glad to hear from you.
 
 ## Research Notes
 %% 2026-10-22T15:05:00 RSR: «Adolphe» per Marie (075.0116) and the t.11 index; t.10 «Alphonse» recorded as a probable slip. Quotes checked in 063.0206, 064.0021, 064.0074, 067.1231, 072.0289, 072.0360, 073.0456, 075.0109, 075.0116, 091.0342, 092.0350. %%
+%% 2026-12-27T13:05:00 RSR: Niece identified from the 1877 Salon catalogue (see FERNANDE_DE_MERTENS). %%
