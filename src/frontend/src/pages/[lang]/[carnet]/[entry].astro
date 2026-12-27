@@ -200,7 +200,7 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
 
   <article class="max-w-3xl mx-auto">
     <!-- Breadcrumb -->
-    <nav class="mb-6 text-sm text-muted" aria-label={t('a11y.breadcrumb')}>
+    <nav class="dz-crumbs mb-6 text-sm text-muted" aria-label={t('a11y.breadcrumb')}>
       <a href={withTrailingSlash(`/${lang.urlPath}`)} class="hover:text-accent">
         {lang.isTranslation ? (
           <span data-t="diary.diary">{diaryLabel}</span>
@@ -215,8 +215,8 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
     </nav>
 
     <!-- Entry Header: language + navigation bar -->
-    <header class="mb-6">
-      <div class="flex items-center justify-between mb-3" data-print="hide">
+    <header class="dz-entry-head mb-6">
+      <div class="dz-entry-bar flex items-center justify-between mb-3" data-print="hide">
         {/* Language Switcher with scroll preservation */}
         <LanguageSwitcher
           client:load
@@ -228,7 +228,7 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
         />
 
         {/* Compact entry navigation */}
-        <nav class="flex items-center gap-3 text-sm" aria-label={t('a11y.entryNavCompact')}>
+        <nav class="dz-entry-nav flex items-center gap-3 text-sm" aria-label={t('a11y.entryNavCompact')}>
           {nav.prev ? (
             <a
               href={withTrailingSlash(`/${lang.urlPath}/${carnet}/${nav.prev}`)}
@@ -338,11 +338,11 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
     )}
 
     {/* Entry Navigation */}
-    <nav class="mt-12 pt-8 border-t border-ink/10 flex justify-between items-center" aria-label={t('a11y.entryNav')}>
+    <nav class="dz-entry-endnav mt-12 pt-8 border-t border-ink/10 flex justify-between items-center" aria-label={t('a11y.entryNav')}>
       {nav.prev ? (
         <a
           href={withTrailingSlash(`/${lang.urlPath}/${carnet}/${nav.prev}`)}
-          class="flex items-center gap-2 text-accent hover:text-accent-light transition-colors"
+          class="dz-endnav-prev flex items-center gap-2 text-accent hover:text-accent-light transition-colors"
           data-track-nav="prev"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -354,14 +354,14 @@ const diaryLabel = lang.isTranslation ? t('diary.diary') : 'Journal';
         <div />
       )}
 
-      <a href={withTrailingSlash(`/${lang.urlPath}/${carnet}`)} class="text-muted hover:text-ink transition-colors" data-t="diary.carnetOverview">
+      <a href={withTrailingSlash(`/${lang.urlPath}/${carnet}`)} class="dz-endnav-up text-muted hover:text-ink transition-colors" data-t="diary.carnetOverview">
         {t('diary.carnetOverview')}
       </a>
 
       {nav.next ? (
         <a
           href={withTrailingSlash(`/${lang.urlPath}/${carnet}/${nav.next}`)}
-          class="flex items-center gap-2 text-accent hover:text-accent-light transition-colors"
+          class="dz-endnav-next flex items-center gap-2 text-accent hover:text-accent-light transition-colors"
           data-track-nav="next"
         >
           <span data-t="diary.nextEntry">{t('diary.nextEntry')}</span>

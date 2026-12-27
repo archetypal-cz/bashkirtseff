@@ -228,6 +228,14 @@ function handleSignInToReport() {
 // Computed: has any glossary tags
 const hasGlossaryTags = computed(() => props.glossaryTags && props.glossaryTags.length > 0);
 const hasOriginal = computed(() => !!props.originalHtml);
+// ?design=next shows the flip control as the code of the language a tap leads
+// to (the original's language, usually FR; the edition's own code to come back) instead of the
+// fleur-de-lis; hidden in the default design (see .toolbar__flip-label).
+const flipTargetCode = computed(() => {
+  if (isFlipped.value) return (props.translationLang || props.language || '').toUpperCase();
+  const code = originalLangAttr.value.slice(0, 2).toUpperCase();
+  return props.language === 'fr' && code === 'FR' ? 'ORIG' : code;
+});
 </script>
 
 <template>
@@ -257,7 +265,7 @@ const hasOriginal = computed(() => !!props.originalHtml);
         :aria-pressed="isFlipped"
         :aria-label="flipLabel"
         :title="flipLabel"
-      >&#x269C;</button>
+      ><span class="toolbar__fleur-glyph">&#x269C;</span><span class="toolbar__flip-label" aria-hidden="true">{{ flipTargetCode }}</span></button>
     </div>
 
     <!-- Paragraph content with flip animation -->
@@ -474,6 +482,12 @@ const hasOriginal = computed(() => !!props.originalHtml);
 
 .toolbar__btn--fleur.toolbar__btn--active {
   color: var(--color-accent, #9A4707);
+}
+
+/* Text label for the flip control — only the ?design=next preview shows it
+   (styles/design-next.css); the default design keeps the fleur-de-lis. */
+.toolbar__flip-label {
+  display: none;
 }
 
 /* Three-dot button */
