@@ -140,6 +140,7 @@ locales, feature flags). `DIARY_LANGUAGES` drives `getStaticPaths`.
 | `/{lang}/carnets/` | Flat list of all carnets (translations only) |
 | `/{lang}/glossary/` | Glossary index |
 | `/{lang}/glossary/NICE/` | Glossary entry |
+| `/{lang}/glossary/a/` | Glossary letter page (letters and name order: `src/lib/glossary-index.ts`) |
 
 **Internal links end in `/`.** Pages are built as directories, so a slash-less
 link costs a server redirect per click, and hreflang targets must be the final

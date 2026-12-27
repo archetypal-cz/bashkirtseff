@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
+import { compareGlossaryNames } from '../../lib/glossary-index';
 import { useI18n } from '../../i18n';
 import { getCategoryIcon, getCategoryColor } from '../../lib/glossary-categories';
 
@@ -89,7 +90,7 @@ const scoredResults = computed(() => {
 
   scored.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
-    return a.entry.name.localeCompare(b.entry.name);
+    return compareGlossaryNames(a.entry.name, b.entry.name);
   });
 
   return scored;

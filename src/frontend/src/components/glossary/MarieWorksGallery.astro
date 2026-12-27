@@ -8,6 +8,7 @@
  * `thumbs/` when one exists), title, year · medium, and where the work is.
  */
 import { getMarieWorks } from '../../lib/content';
+import { stripLeadingPunctuation } from '../../lib/glossary-index';
 import { thumbnailSrc } from '../../lib/thumbnail';
 import { glossaryUrl, type DiaryLanguageConfig } from '../../lib/diary-lang-config';
 import { createT } from '../../i18n/astro';
@@ -47,7 +48,7 @@ const cards = works.map(entry => {
             {card.thumb ? (
               <img src={card.thumb} alt="" loading="lazy" decoding="async" />
             ) : (
-              <span class="works-card-placeholder" aria-hidden="true">{card.name.replace(/^[«"“„(]+/, '').charAt(0)}</span>
+              <span class="works-card-placeholder" aria-hidden="true">{stripLeadingPunctuation(card.name).charAt(0)}</span>
             )}
           </div>
           <div class="works-card-body">

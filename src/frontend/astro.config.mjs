@@ -162,6 +162,13 @@ export default defineConfig({
     '/cz/02': '/cz/002/',
     // Redirect bare /glossary/ to /original/glossary/
     '/glossary': '/original/glossary/',
+    // Glossary index pages of the stray "letters" the A–Z index had before
+    // src/lib/glossary-index.ts: accents and Cyrillic to the letter that holds
+    // those entries now, punctuation to the glossary index. Remove the uk
+    // Cyrillic ones if the Ukrainian glossary ever gets a Cyrillic index.
+    ...Object.fromEntries(['cz', 'en', 'fr', 'original', 'uk'].flatMap(l =>
+      Object.entries({ 'é': 'e/', 'î': 'i/', 'з': 'z/', 'г': 'g/', '"': '', '«': '', '(': '' })
+        .map(([from, to]) => [`/${l}/glossary/${from}`, `/${l}/glossary/${to}`]))),
     ...renumberRedirects(),
     // Overrides of content/_renumber/redirects.json (written by rebuild-carnet;
     // kept here so a regenerated file cannot drop them). The range stub
