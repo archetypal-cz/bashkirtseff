@@ -9,7 +9,7 @@ import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
 import { execSync } from 'child_process';
 import { readFileSync } from 'fs';
-import AstroPWA from '@vite-pwa/astro';
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 
 // Workbox PrecacheFallbackPlugin: a page that is neither online nor cached
 // opens the precached offline page instead of the browser's blank error.
@@ -233,7 +233,9 @@ export default defineConfig({
       mode: 'production',
       base: '/',
       scope: '/',
-      includeAssets: ['favicon.svg'],
+      // BaseLayout registers the worker through virtual:pwa-register; without
+      // this, v2 also emits (and precaches) an unused registerSW.js.
+      injectRegister: false,
       includeManifestIcons: false,
       registerType: 'autoUpdate',
       manifest: {
@@ -263,7 +265,7 @@ export default defineConfig({
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ]
       },
-      workbox: {
+      generateSW: {
         // NO navigateFallback here: with Workbox generateSW it registers a
         // NavigationRoute BEFORE the runtimeCaching routes, which serves the
         // fallback for EVERY navigation (even online) on a multi-page site.
@@ -272,6 +274,8 @@ export default defineConfig({
         // below instead: Workbox serves it only when the network fails AND the
         // page is not cached (OFFLINE_FALLBACK).
         navigateFallback: null,
+        // v1 defaulted this to true, v2 does not
+        cleanupOutdatedCaches: true,
         // offline/index.html: the page OFFLINE_FALLBACK serves, so it must be precached
         globPatterns: ['**/*.{css,js,svg,png,ico,txt,woff,woff2}', 'offline/index.html'],
         // Keep the 512px PWA icons out of the precache (~280 KB that every

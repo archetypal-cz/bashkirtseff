@@ -26,14 +26,12 @@ Deployment is automatic via GitHub Actions on push to `main`.
 
 ## Technical Stack
 
-> **Astro is pinned to an exact 7.4.1** (frontend `package.json` and the root
-> `overrides` for `@vite-pwa/astro`): it is the newest release outside the
-> 2026 advisory range (`astro <=7.3.1`) that runs on the workspace's Node
-> 22.22; astro ≥7.4.2 and `@astrojs/vue` ≥7.1.2 need Node ≥22.23.4. Move both
-> pins together once every build host has that Node. Install with
-> `--legacy-peer-deps` (as the Dockerfile does): `@vite-pwa/astro` 1.x still
-> declares astro ≤5 as its peer, and its 2.x major is the fix for the remaining
-> advisories (workbox-build, fast-uri, serialize-javascript).
+> **Astro is pinned to an exact 7.4.1** and `@astrojs/vue` to 7.1.1 in the
+> frontend `package.json`: astro ≥7.4.2 and `@astrojs/vue` ≥7.1.2 need Node
+> ≥22.23.4, and the workspace runs Node 22.22. Move both pins together once
+> every build host has that Node (astro ≥7.4.7 also clears the two astro
+> advisories `npm audit` still lists). A plain `npm ci` resolves without
+> `--legacy-peer-deps` since `@vite-pwa/astro` 2.
 
 | Component | Technology |
 |-----------|------------|
@@ -42,7 +40,7 @@ Deployment is automatic via GitHub Actions on push to `main`.
 | State | **Pinia** (`src/stores/`) |
 | i18n | Own tiny `useI18n()` for islands (`src/i18n/index.ts`) + build-time `createT()` for `.astro` (`src/i18n/astro.ts`), both resolving through `src/i18n/messages.ts` (CLDR plurals). `vue-i18n` is a dependency but unused. |
 | Styling | **Tailwind CSS v4** via `@tailwindcss/vite` (no `tailwind.config.*`) + `src/styles/branding.css` design tokens |
-| PWA | **`@vite-pwa/astro`** (Workbox `generateSW`) |
+| PWA | **`@vite-pwa/astro` 2** (`generateSW`, on the `@vite-pwa/workbox-*` fork) |
 | Auth | Custom GoTrue-style client (`src/lib/auth.ts`) against `PUBLIC_AUTH_URL` (default `https://auth.bashkirtseff.org`) — used only for the "report an issue" feature. **No `@supabase/supabase-js` SDK.** |
 
 There is **no Supabase JS client, no AdSense / ad system, and no React** in this
@@ -249,7 +247,8 @@ Prebuilt data also lives in `public/data/` — do not hand-edit.
 
 ## PWA (`@vite-pwa/astro`)
 
-Configured in `astro.config.mjs` (`AstroPWA({...})`, Workbox `generateSW`).
+Configured in `astro.config.mjs` (`AstroPWA({...})`, `generateSW` options; the
+v1 name of that key was `workbox`).
 Registration happens in **`BaseLayout.astro`** via the virtual module:
 
 ```js
@@ -274,7 +273,7 @@ the exact mistake that produced the dead-PWA bug — don't.
 > `offline/index.html` is in `globPatterns` so the fallback is precached.
 
 Runtime caching routes (diary index/entry/section pages, `/data/*.json`, fonts)
-are in `astro.config.mjs` `workbox.runtimeCaching`. The offline-download feature
+are in `astro.config.mjs` `generateSW.runtimeCaching`. The offline-download feature
 (`stores/offline.ts`, `lib/offline.ts`) writes into the same `diary-entries-cache`
 so the SW serves those pages offline.
 
