@@ -42,6 +42,6 @@ Branch `wave/2026-12-27-gloss-a`. Tag changes were made per paragraph in `_origi
 ## Met on the way, not fixed
 
 - 014.0108 has broken italics, `dan*s la boutique* orientale`; the t.2 scan (PDF p. 240) prints «dans *la boutique* orientale», italic, no stars. 007/1873-07-23 has a similar `*dans un salon nat*urellement` (scan not checked).
-- Solominka's first name: the indexes say Marie Bogdanovna, her telegram is signed «Barbe» (011.0208).
+- Solominka's first name is most probably Barbe (her signature, 011.0208). The indexes' «Marie Bogdanovna» comes from 006.0195, written while she was away from Nice; that woman is untagged, perhaps Mlle Marie Bogdanovna Anitchkoff (0.7).
 - `just setup` rewrites `package-lock.json` (`dev` → `devOptional`); reverted here.
 - The glossary skill describes `glossary-merge` without `--retire`, `--no-body` and `--clean`, which the script has and which keep old links alive.
