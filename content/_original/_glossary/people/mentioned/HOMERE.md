@@ -6,16 +6,13 @@ aliases:
 type: Person
 category: people/mentioned
 research_status: Basic
-last_updated: 2026-03-06
+last_updated: 2026-12-27
+status: retired
+replaced_by: HOMER
 ---
-# Homere
 
-## Basic Information
-- Type: people - mentioned
-- Status: Stub entry (automatically generated)
+%% GLO_HOMERE.0001 %%
+**Retired.** Merged into [#HOMER](../writers/HOMER.md) (`people/mentioned/HOMER.md`); use that entry instead.
 
-## Description
-[No description available - stub entry created from diary references]
-
-## References in Diary
-[Multiple references found - needs research]
+%% GLO_HOMERE.0002 %%
+%% 2026-12-27T12:39:18 RSR: Retired by glossary-merge; content and links moved to HOMER. replaced_by: people/mentioned/HOMER.md. %%
