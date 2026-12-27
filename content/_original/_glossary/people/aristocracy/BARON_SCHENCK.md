@@ -28,4 +28,4 @@ He presents himself at the ball at Soden on 3 August 1878, where Marie refuses t
 ## Identity uncertain
 
 %% GLO_BARON_SCHENCK.0005 %%
-We are not sure who this is. The diary gives a surname, a title and a high local post held very young «par la bonté de l'Empereur», but no first name and no exact office, and Marie herself does not know what he is. If you can identify him, we would be glad to hear from you.
+We are not sure who this is. The diary gives a surname, a title and a high local post held very young, thanks to «la bonté de l'Empereur», but no first name and no exact office, and Marie herself does not know what he is. If you can identify him, we would be glad to hear from you.
