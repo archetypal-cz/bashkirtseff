@@ -6,7 +6,7 @@ aliases:
 type: Person
 category: people/mentioned
 research_status: Basic
-last_updated: 2026-10-22
+last_updated: 2026-12-27
 ---
 # Olga Anitchkoff
 
@@ -20,6 +20,9 @@ Olga Anitchkoff, a small daughter of Nicolas and Nina Anitchkoff, Russians of th
 The «Olga Anitchkoff» of April 1874 is the same child (0.85): the t.3 index gives one «Mlle Olga» throughout (pp. 14 to 229, including pp.165-166 of the passage), and in those weeks Marie describes Mme Anitchkoff's small children as unruly: «la bonne et les sales enfants» (017.0015), «les trois horreurs de Mme Anitchkoff, ils ont crié, se sont conduits d'une manière impossible» (018.0226, 11 April 1874). When Marie says that maman «a parfois des sorties comme Olga Anitchkoff» (018.0319) and «fait comme Olga, comme une enragée, comme une folle» (018.0321), she is comparing her mother to a child's tantrums, not to an adult woman's conduct.
 
 ## Diary References
+
+### 1873
+- **July 23** (007.0119): «Aujourd'hui c'est la fête d'Olga, on nous l'a dit seulement à dîner.» The day is St Olga's in the Orthodox calendar (11 July Old Style). The Anitchkoffs spend that day and evening with the family, while the Sapogenikoffs, with the other Olga of the circle, are in Geneva (0.85; the Mon Journal t.1 index lists the page under both girls).
 
 ### 1874
 - **April 19** (018.0319, 018.0321): Marie's mother has «sorties comme Olga Anitchkoff» (outbursts like the child Olga's): she walks out without a word; Marie adds that she behaves «comme Olga, comme une enragée, comme une folle».
